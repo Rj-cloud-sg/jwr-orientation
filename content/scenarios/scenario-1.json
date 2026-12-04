@@ -1,0 +1,13 @@
+{
+  "id": "scenario-1",
+  "title": "Placeholder scenario",
+  "quiz": {
+    "questions": [
+      {"id": "q1", "prompt": "Placeholder question 1?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "B", "explanation": "Placeholder explanation."},
+      {"id": "q2", "prompt": "Placeholder question 2?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "C", "explanation": "Placeholder explanation."},
+      {"id": "q3", "prompt": "Placeholder question 3?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "A", "explanation": "Placeholder explanation."},
+      {"id": "q4", "prompt": "Placeholder question 4?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "B", "explanation": "Placeholder explanation."},
+      {"id": "q5", "prompt": "Placeholder question 5?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "A", "explanation": "Placeholder explanation."}
+    ]
+  }
+}
