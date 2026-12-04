@@ -23,3 +23,12 @@
 |---|---|---|
 | 1 | Setup commands, skeleton code, test, config | [fill in what you ran and verified] |
 | 2 (so far) | Stub for grade_quiz | [fill in] |
+
+### [Concept] Validate before you score
+- What the function does, in my words: [two sentences: what goes in, what is
+  checked, what comes out]
+- Why validation has to come first: [your words. Hint: what happens to
+  answers[q] if a question is missing?]
+- What the tests protect against: [pick two from the table, in your words]
+- What I'd say in an interview: [one sentence]
+- Evidence: [commit link and pytest output]
