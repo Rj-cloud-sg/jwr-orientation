@@ -4,3 +4,8 @@ __pycache__/
 .env
 *.db
 .pytest_cache/
+
+docs/notes.md
+
+docs/star-stories.md
+docs/interview-notes.md
