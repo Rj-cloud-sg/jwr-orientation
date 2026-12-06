@@ -50,3 +50,11 @@ class PublicQuiz(BaseModel):
     scenario_id: str
     title: str
     questions: list[PublicQuestion]
+
+
+class AttemptReview(BaseModel):
+    attempt_id: int
+    scenario_id: str
+    correct: int
+    total: int
+    review: list[ReviewItemOut]

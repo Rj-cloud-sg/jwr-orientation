@@ -4,9 +4,18 @@ from sqlalchemy.orm import Session
 
 from app.models import Attempt
 from app.services.content import DEFAULT_CONTENT_DIR, answer_key, load_scenario
-from app.services.grading import GradeResult, grade_quiz
+from app.services.grading import GradeResult, InvalidSubmissionError, grade_quiz
+from app.services.review import ReviewItem, build_review
 
 PASS_THRESHOLD = 0.8
+
+
+class AttemptNotFoundError(Exception):
+    """No such attempt, or it belongs to a different learner."""
+
+
+class ReviewUnavailableError(Exception):
+    """The attempt exists but its review can't be built."""
 
 
 def submit_attempt(
@@ -26,7 +35,29 @@ def submit_attempt(
         correct=result.correct,
         total=result.total,
         pass_threshold_used=PASS_THRESHOLD,
+        answers=dict(answers),
     )
     db.add(attempt)
     db.commit()
     return attempt, result
+
+
+def get_attempt_review(
+    db: Session,
+    learner_id: int,
+    attempt_id: int,
+    content_dir: Path = DEFAULT_CONTENT_DIR,
+) -> tuple[Attempt, list[ReviewItem]]:
+    attempt = db.get(Attempt, attempt_id)
+    # Someone else's attempt looks exactly like one that doesn't exist.
+    if attempt is None or attempt.learner_id != learner_id:
+        raise AttemptNotFoundError(attempt_id)
+    if attempt.answers is None:
+        raise ReviewUnavailableError("This attempt has no saved answers.")
+
+    scenario = load_scenario(attempt.scenario_id, content_dir)
+    try:
+        result = grade_quiz(attempt.answers, answer_key(scenario), attempt.pass_threshold_used)
+    except InvalidSubmissionError as exc:
+        raise ReviewUnavailableError("The quiz has changed since this attempt.") from exc
+    return attempt, build_review(scenario, attempt.answers, result.missed)

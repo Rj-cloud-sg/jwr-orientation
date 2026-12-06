@@ -148,3 +148,36 @@ def test_quiz_endpoint_never_exposes_answers(client):
 def test_quiz_endpoint_unknown_scenario_is_404(client):
     r = client.get("/scenarios/nope/quiz", headers=login_headers(client))
     assert r.status_code == 404
+
+
+
+
+def test_review_endpoint_returns_saved_review(client):
+    headers = login_headers(client)
+    submitted = client.post(
+        "/attempts",
+        json={"scenario_id": "scenario-1", "answers": dict(KEY, q5="C")},
+        headers=headers,
+    ).json()
+    r = client.get(f"/attempts/{submitted['attempt_id']}/review", headers=headers)
+    assert r.status_code == 200
+    assert [item["question_id"] for item in r.json()["review"]] == ["q5"]
+
+
+def test_review_endpoint_requires_login(client):
+    assert client.get("/attempts/1/review").status_code == 401
+
+
+def test_review_of_another_learners_attempt_is_404(client):
+    submitted = client.post(
+        "/attempts",
+        json={"scenario_id": "scenario-1", "answers": KEY},
+        headers=login_headers(client),
+    ).json()
+    with Session(client.engine) as s:
+        s.add(Learner(employee_number="TEST-2", access_code_hash=hash_access_code("222222")))
+        s.commit()
+    other = client.post("/login", json={"employee_number": "TEST-2", "access_code": "222222"})
+    other_headers = {"Authorization": f"Bearer {other.json()['access_token']}"}
+    r = client.get(f"/attempts/{submitted['attempt_id']}/review", headers=other_headers)
+    assert r.status_code == 404

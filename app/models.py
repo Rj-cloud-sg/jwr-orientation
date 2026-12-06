@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, String, func
+from sqlalchemy import JSON, DateTime, Float, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -27,6 +27,7 @@ class Attempt(Base):
     correct: Mapped[int]
     total: Mapped[int]
     pass_threshold_used: Mapped[float] = mapped_column(Float)
+    answers: Mapped[dict | None] = mapped_column(JSON)
     submitted_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
