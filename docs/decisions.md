@@ -1,68 +1,246 @@
+cat > docs/decisions.md <<'EOF'
 # Decisions
 
+Each entry: the requirement, the options, the trade-off, what I chose, why,
+what would make me change my mind, and where it stands. "My reason" is my own
+reasoning (tightened); "Reason" is the design rationale for a choice I made.
+
 ### [Decision] Attempt storage: append-only attempts
-- Requirement: Need latest score, best score, pass status, and a one-time badge
-  per employee and scenario. JWR hasn't decided whether repeated failures
-  trigger a supervisor follow-up.
-- Options: (A) append-only attempts, derive status when read; (B) one mutable
-  progress row per employee and scenario.
-- Tradeoff: A keeps history and avoids update-logic bugs but needs more query
-  work; B makes HR reads simple but loses history.
-- Decision: A. My reason: [drafted with Claude, edit to your own words]
-  I chose append-only attempts because JWR may want to act on repeated
-  failures, and deriving best score and badge from the saved history means
-  there's no update code that could accidentally lose a better score or a badge.
-- Revisit if: reads become slow, or JWR wants a different retention rule.
-- Status: decided. Not built or measured yet.
+- Requirement: need latest score, best score, pass status, and a one-time
+  Perfect Score badge per employee and scenario. JWR hasn't decided whether
+  repeated failures trigger a supervisor follow-up.
+- Options: (A) append-only: every submission is saved as a new row and never
+  changed; (B) one progress row per employee and scenario, overwritten on
+  each attempt.
+- Trade-off: A keeps the full history and a later attempt can never take
+  anything away, but reading "best score" means looking through all of a
+  learner's attempts. B makes reads a single field but loses history and
+  needs update code that can go wrong.
+- Decision: A.
+- My reason: an attempt that passed, or earned the badge, should keep
+  counting. The row that earned the badge is never deleted, so a later lower
+  score can't take it away.
+- What else it gives: best score, latest score, badge, and pass/fail are all
+  worked out when reading, and HR keeps a history of what happened and when.
+- Cost accepted: more work on each read, and the table only grows. At this
+  size (about 30 learners x 5 scenarios x a few retries) that is a few
+  hundred rows.
+- Revisit if: reads get slow because the data grows. I would keep the rows
+  and add a summary table (best score and badge per learner and scenario,
+  updated on each new attempt) or an index, not abandon append-only. Also
+  revisit if JWR wants a retention rule.
+- Status: built. Verified on real Postgres: a 5/5 attempt and a later 4/5
+  attempt were both kept.
 
 ### [Decision] Tests alongside features, kept small
-- Requirement: Must be able to say how I know the grading and status rules work.
-- Options: (A) tests with each feature; (B) all tests in the last week.
-- Decision: A. My reason: [your words]
-- Note: reverses my earlier plan to defer tests.
-- Revisit if: I fall behind; then test only grading and status rules.
+- Requirement: be able to say how I know the grading and status rules work.
+- Options: (A) write tests with each feature; (B) write all tests in the last
+  week.
+- Decision: A. Reverses my earlier plan to defer tests.
+- Reason: each rule has a test the moment it exists, so mistakes show up
+  immediately. It also caught a misnamed test file that pytest was silently
+  skipping, which I spotted from the "collected N items" line.
+- Revisit if: I fall behind; then test only the grading and status rules.
+- Status: 45 tests passing at the time of writing. They run in seconds and
+  need no server.
 
 ### [Decision] Package-style imports (app.something)
-- Requirement: Folder layout that Docker, CI, uvicorn, and pytest all resolve
-  the same way.
+- Requirement: a folder layout that Docker, CI, uvicorn, and pytest all
+  resolve the same way.
 - Options: (A) project root on the path, import as app.main; (B) app/ on the
   path, import as main.
-- Tradeoff: B shortens imports but lets my modules shadow built-ins (an
-  app/email.py would hide Python's email), and every tool needs the extra
-  path setting. A needs no setup and avoids both.
-- Decision: A. My reason: [your words]
+- Trade-off: B shortens imports but lets my modules shadow built-ins (an
+  app/email.py would hide Python's email), and every tool needs the extra path
+  setting. A needs no extra setup and avoids both problems.
+- Decision: A.
+- Reason: it works the same everywhere with one line in pytest.ini
+  (pythonpath = .).
 - Revisit if: almost never at this size.
+- Status: built.
 
 ### [Decision] Validate the whole submission before scoring
-- Requirement: A submission must match the quiz's questions exactly, and a
-  malformed one must never be graded.
-- Options: (1) validate everything first, then score; (2) fail fast inside one
-  grading loop.
-- Decision: Option 1. My reason: Option 2 mixes validation and scoring, which
-  adds more to keep track of. For a small company I'd rather keep them separate.
-- Cost I accepted: a few more lines and two small sets built per submission.
-- Revisit if: validation moves to the API layer, so the grader's check
-  becomes a safety net.
-- Status: built; pytest [N] passed. [fill in after you run it]
-
-- Revisit if: the API layer starts validating submissions before they reach
+- Requirement: a submission must match the quiz's questions exactly, and a
+  malformed one must never be graded or saved.
+- Options: (1) validate everything first, then score; (2) fail fast inside
+  one grading loop.
+- Decision: Option 1.
+- My reason: Option 2 mixes validation and scoring, which adds more to keep
+  track of. For a small company I would rather keep them separate until the
+  app or the test grows.
+- Cost accepted: a few more lines and two small sets built per submission.
+- Revisit if: the API route starts validating submissions before they reach
   the grader.
   - What that means: today the grader is the only place that checks that a
-    submission has exactly the quiz's question ids. Later the route will check
-    the shape of the request (right fields and types) and may also check the
-    ids against the quiz content before calling the grader.
-  - Why it matters: if the route already guarantees the ids match, the
-    grader's check can never fail on the normal path. It becomes a safety net,
-    a second lock on a door that is already locked.
+    submission has exactly the quiz's question ids. Later the route checks the
+    shape of the request (right fields and types) and may check the ids too.
+  - Why it matters: the grader's check can then never fail on the normal
+    path. It becomes a safety net, a second lock on a door that is already
+    locked.
   - What I would weigh then: keep the safety net (a few lines; protects
     against a bad call from a script or a future route) or simplify. My lean
     is to keep it, because the rules code shouldn't trust its callers.
   - Two kinds of checking: the route checks the shape of what arrived; the
     grader checks that it is consistent with the quiz.
+- Status: built and tested (8 tests in tests/test_grading.py). The API route
+  turns a rejected submission into a 422 and saves nothing, which is also
+  tested.
 
-### [Open question] Store `passed`, or work it out when reading?
-- Issue: if JWR raises the pass mark, a stored `passed` goes stale.
-- Options: store raw facts (correct, total) and derive pass with the current
-  rule; or store raw facts plus the threshold used at the time.
-- Depends on: whether old passes should survive a rule change (JWR's call).
-- Decide at: designing the attempts table.
+### [Decision] Grading result: a frozen dataclass
+- Requirement: the grader returns correct, total, which questions were
+  missed, whether it passed, and whether it was perfect.
+- Decision: a small frozen dataclass (GradeResult), rather than returning a
+  plain tuple or dictionary.
+- My reason: I can create one and be done. In more detail: callers read named
+  fields such as result.passed instead of guessing positions, and because it
+  is frozen the score can't be changed by accident after grading.
+- Revisit if: the result needs to be sent over HTTP as-is. Then the API gets
+  its own response shape instead (the route already does this).
+- Status: built.
+
+### [Decision] Scenario and quiz content lives in files, not the database
+- Requirement: scenarios and quizzes must be editable without changing code,
+  but there is no HR editing screen yet.
+- Options: (A) JSON files in the repo, read by a loader; (B) database tables
+  edited through an admin screen.
+- Trade-off: A is simple, easy to test, and changes are tracked in git, but
+  HR can't edit content without a developer and a redeploy. B lets HR edit
+  directly but needs more tables, migrations, and an admin screen with its
+  own security.
+- Decision: A.
+- My reason: an admin won't need to change content until later in the
+  project, so keep it simple for now.
+- Safety built in: the loader only accepts scenario ids made of lowercase
+  letters, digits, and hyphens (so an id can't walk out of the content folder,
+  e.g. "../../etc/passwd"), and it rejects malformed content at load time (for
+  example a correct answer that is not one of the options).
+- Revisit if: HR needs to edit content themselves. The loader sits behind one
+  function, so switching to the database changes one place.
+- Public repo note: only a placeholder scenario is committed. No JWR text.
+- Status: built and tested (5 tests).
+
+### [Decision] Learners get their own table
+- Requirement: attempts must belong to a known learner, and HR access codes
+  tied to employee numbers need somewhere to live.
+- Options: (A) one attempts table with an employee_number column; (B) a
+  learners table, with attempts pointing to it by foreign key.
+- Trade-off: A is one table but nothing stops a typo from creating a phantom
+  learner, and there is nowhere for access codes. B costs one more table and a
+  join.
+- Decision: B.
+- My reason: I want the data organized and reliable. (Tightened: the foreign
+  key guarantees every attempt belongs to a real learner, and the unique
+  employee number guarantees one learner per employee.)
+- Status: built. Real Postgres enforces the foreign key; the in-memory test
+  database does not, so that rule is not covered by the unit tests.
+
+### [Decision] Store the raw facts and the threshold used; work out "passed" when reading
+- Requirement: JWR may raise the pass mark later.
+- Options: (1) store correct, total, and the pass threshold used for that
+  attempt, and calculate passed when reading; (2) store a passed flag.
+- Trade-off: a stored flag is quick to query but goes stale when the rule
+  changes and doesn't say which rule produced it. Option 1 needs a small
+  calculation on each read.
+- Decision: Option 1.
+- My reason: it solves a future problem. If JWR changes the threshold, nothing
+  stored becomes wrong.
+- What it allows: JWR can choose either policy later. Use the stored
+  threshold and old passes stay passed; use the current threshold and everyone
+  is re-judged. No data rewrite is needed either way.
+- Status: built. The attempts table has correct, total, and
+  pass_threshold_used, and no passed column.
+
+### [Decision] Database sessions come from a per-request dependency
+- Requirement: the submit route needs a database session that is always
+  closed, and tests need to use a different database.
+- Options: (A) FastAPI dependency (get_db) opens one session per request and
+  passes it down to the service; (B) each service opens its own session.
+- Trade-off: A adds a db parameter to service functions and one new concept
+  (dependency injection). B has simpler signatures but is harder to test and
+  makes it easy to forget a close or open two sessions in one request.
+- Decision: A.
+- Reason: the caller chooses the database, so tests swap in an in-memory one
+  without changing any route code, and the session is closed in a finally
+  block even when a request fails.
+- Status: built and tested.
+
+### [Decision] Login: hashed access codes and a signed bearer token
+- Requirement: HR gives each learner an access code tied to their employee
+  number. A learner logs in once, then submits quizzes.
+- Options: (A) a signed token (JWT) that the browser sends in an Authorization
+  header; (B) a signed session cookie.
+- Trade-off: A is a very common pattern but needs JavaScript to attach the
+  token, and any script on the page can read it. B works with plain pages and
+  is harder to steal from, but needs CSRF care.
+- Decision: A, with the token kept in sessionStorage and expiring after 60
+  minutes.
+- My reason: it gives me a standard pattern to explain, and JWR said
+  computer-only use is fine, which removes the Kindle concern that favored B.
+- Also decided: access codes are stored as Argon2 hashes, never in plain text.
+  A wrong code and an unknown employee number get the same response, so the
+  login can't be used to find out which employee numbers exist.
+- A signed token can be read by anyone but only changed by someone with the
+  secret key. A stolen, unchanged token still works until it expires, which
+  is why it expires.
+- Revisit if: the app goes live with real employee data, a security review
+  asks for it, or third-party scripts are added. The production change would be
+  an HttpOnly cookie plus CSRF protection. It touches only the login route and
+  the token-reading dependency.
+- Status: built and tested; used end to end against Postgres.
+
+### [Decision] Creating learners: a script now, an HR screen later
+- Requirement: someone has to create learners so they can log in.
+- Options: (A) a command-line script; (B) an HR-only API endpoint.
+- Decision: A for the demo, B once the HR page is built (that page needs its
+  own HR login anyway).
+- Also decided: learners get an optional full_name column so HR can tell
+  people apart. It is nullable because real names are personal data and the
+  company may prefer to identify people by employee number. Demo data uses
+  fake names only.
+- Reason: the script and a future endpoint both call the same service
+  function (create_learner), so the logic exists in one place.
+- Status: built and tested. Used to create a demo learner on real Postgres.
+
+### [Decision] Supported devices: desktop and laptop browsers
+- Requirement: JWR may want learners on a Kindle, but the exact model is
+  unconfirmed.
+- Decision: support desktop and laptop browsers. Kindle is not supported
+  unless the model is confirmed later.
+- Reason: JWR said computer-only is acceptable. Basic e-ink Kindle browsers
+  struggle with JavaScript apps, and the screens are designed for desktop
+  size.
+- Revisit if: JWR confirms a Fire tablet or asks for e-ink support.
+
+### [Decision] Store each attempt's answers, and serve the review from the database
+- Requirement: the Results screen shows what the learner chose, the correct
+  answer, and why, for questions they missed.
+- Options: (A) don't store answers; return the review once in the submit
+  response; (B) store the answers on the attempt as JSON and serve the review
+  from a GET endpoint.
+- Trade-off: A needs no migration, but the review is lost if the learner
+  refreshes, and HR can't see which questions are commonly missed. B survives
+  a refresh and allows HR insight later, but needs a migration, an endpoint,
+  an "only your own attempt" check, and stores more learner data.
+- Decision: B. (A was built first as a step: the submit response already
+  includes the review.)
+- Reason: the review should survive a refresh, and per-question insight is
+  likely useful to HR.
+- Assumption to confirm with JWR: do they want to see which questions people
+  miss most, or only pass/fail and scores?
+- Cost to know: attempts saved before this exists have no answers and can't
+  be filled in later.
+- Status: decided, not built.
+
+### [Decision] Public repository, with guardrails
+- Requirement: a demo project to show in interviews, with no company data in
+  it.
+- Decision: the GitHub repository is public.
+- My reason: this isn't a formal company project, I'm not employed there, and
+  I can make it private later.
+- Guardrails: no real names or employee numbers; no JWR documents,
+  screenshots, or full scenario text (only placeholder content); no tokens
+  or .env files; no HR contact details; commits use my GitHub noreply
+  address.
+- Revisit if: it touches real company data or JWR asks for it to be private.
+- Status: in force. GitHub push protection once blocked a token that had been
+  pasted into a notes file, and it never reached the repository.
+EOF
