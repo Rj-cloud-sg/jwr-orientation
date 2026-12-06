@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class LoginRequest(BaseModel):
@@ -16,6 +16,18 @@ class SubmitRequest(BaseModel):
     answers: dict[str, str]
 
 
+class ReviewItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    question_id: str
+    prompt: str
+    your_answer: str
+    your_answer_text: str | None
+    correct_answer: str
+    correct_answer_text: str
+    explanation: str
+
+
 class AttemptResult(BaseModel):
     attempt_id: int
     correct: int
@@ -23,3 +35,18 @@ class AttemptResult(BaseModel):
     missed: list[str]
     passed: bool
     perfect: bool
+    review: list[ReviewItemOut]
+
+
+class PublicQuestion(BaseModel):
+    """A question as the browser may see it: no correct answer, no explanation."""
+
+    id: str
+    prompt: str
+    options: dict[str, str]
+
+
+class PublicQuiz(BaseModel):
+    scenario_id: str
+    title: str
+    questions: list[PublicQuestion]

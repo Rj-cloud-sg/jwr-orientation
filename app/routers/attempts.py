@@ -4,10 +4,11 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.deps import get_current_learner
 from app.models import Learner
-from app.schemas import AttemptResult, SubmitRequest
+from app.schemas import AttemptResult, ReviewItemOut, SubmitRequest
 from app.services.attempts import submit_attempt
-from app.services.content import ScenarioNotFoundError
+from app.services.content import ScenarioNotFoundError, load_scenario
 from app.services.grading import InvalidSubmissionError
+from app.services.review import build_review
 
 router = APIRouter()
 
@@ -24,6 +25,10 @@ def create_attempt(
         raise HTTPException(status_code=404, detail="Scenario not found")
     except InvalidSubmissionError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
+
+    # submit_attempt already proved the scenario exists and the answers match it.
+    scenario = load_scenario(body.scenario_id)
+    review = build_review(scenario, body.answers, result.missed)
     return AttemptResult(
         attempt_id=attempt.id,
         correct=result.correct,
@@ -31,4 +36,5 @@ def create_attempt(
         missed=list(result.missed),
         passed=result.passed,
         perfect=result.perfect,
+        review=[ReviewItemOut.model_validate(item) for item in review],
     )

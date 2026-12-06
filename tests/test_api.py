@@ -105,3 +105,46 @@ def test_unknown_scenario_is_404(client):
         headers=login_headers(client),
     )
     assert r.status_code == 404
+
+
+
+
+def test_submit_response_includes_review_for_missed_questions(client):
+    r = client.post(
+        "/attempts",
+        json={"scenario_id": "scenario-1", "answers": dict(KEY, q5="C")},
+        headers=login_headers(client),
+    )
+    review = r.json()["review"]
+    assert [item["question_id"] for item in review] == ["q5"]
+    assert review[0]["correct_answer"] == KEY["q5"]
+    assert review[0]["explanation"]
+
+
+def test_perfect_submission_has_empty_review(client):
+    r = client.post(
+        "/attempts",
+        json={"scenario_id": "scenario-1", "answers": KEY},
+        headers=login_headers(client),
+    )
+    assert r.json()["review"] == []
+
+
+def test_quiz_endpoint_requires_login(client):
+    assert client.get("/scenarios/scenario-1/quiz").status_code == 401
+
+
+def test_quiz_endpoint_never_exposes_answers(client):
+    r = client.get("/scenarios/scenario-1/quiz", headers=login_headers(client))
+    assert r.status_code == 200
+    body = r.json()
+    assert len(body["questions"]) == 5
+    for question in body["questions"]:
+        assert set(question) == {"id", "prompt", "options"}
+    assert "explanation" not in r.text
+    assert '"correct"' not in r.text
+
+
+def test_quiz_endpoint_unknown_scenario_is_404(client):
+    r = client.get("/scenarios/nope/quiz", headers=login_headers(client))
+    assert r.status_code == 404
