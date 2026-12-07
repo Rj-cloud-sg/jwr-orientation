@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -58,3 +60,24 @@ class AttemptReview(BaseModel):
     correct: int
     total: int
     review: list[ReviewItemOut]
+
+
+class HrLoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+class SummaryRowOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    employee_number: str
+    full_name: str | None
+    scenario_id: str
+    attempts: int
+    best_correct: int
+    best_total: int
+    latest_correct: int
+    latest_total: int
+    passed: bool
+    perfect: bool
+    last_attempt_at: datetime

@@ -23,12 +23,16 @@ def verify_access_code(code: str, hashed: str) -> bool:
         return False
 
 
-def create_token(learner_id: int, minutes: int = TOKEN_MINUTES) -> str:
+def create_token(subject_id: int, role: str = "learner", minutes: int = TOKEN_MINUTES) -> str:
+    """Sign a token for a learner or an HR user. The role is part of what is signed."""
     expires = datetime.now(timezone.utc) + timedelta(minutes=minutes)
-    return jwt.encode({"sub": str(learner_id), "exp": expires}, JWT_SECRET, algorithm=ALGORITHM)
+    claims = {"sub": str(subject_id), "role": role, "exp": expires}
+    return jwt.encode(claims, JWT_SECRET, algorithm=ALGORITHM)
 
 
-def read_token(token: str) -> int:
-    """Return the learner id, or raise jwt.InvalidTokenError (expired, tampered, malformed)."""
+def read_token(token: str, role: str = "learner") -> int:
+    """Return the id, or raise jwt.InvalidTokenError (expired, tampered, malformed, wrong role)."""
     payload = jwt.decode(token, JWT_SECRET, algorithms=[ALGORITHM])
+    if payload.get("role") != role:
+        raise jwt.InvalidTokenError("wrong token type")
     return int(payload["sub"])

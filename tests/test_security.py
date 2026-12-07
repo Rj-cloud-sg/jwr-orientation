@@ -27,3 +27,16 @@ def test_tampered_token_is_rejected():
     token = create_token(42)
     with pytest.raises(jwt.InvalidTokenError):
         read_token(token[:-2] + "xx")
+
+def test_hr_token_round_trip():
+    assert read_token(create_token(7, role="hr"), role="hr") == 7
+
+
+def test_hr_token_is_not_a_learner_token():
+    with pytest.raises(jwt.InvalidTokenError):
+        read_token(create_token(1, role="hr"))
+
+
+def test_learner_token_is_not_an_hr_token():
+    with pytest.raises(jwt.InvalidTokenError):
+        read_token(create_token(1), role="hr")

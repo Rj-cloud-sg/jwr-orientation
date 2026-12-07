@@ -1,11 +1,12 @@
 from fastapi import FastAPI
 
-from app.routers import attempts, auth, scenarios
+from app.routers import attempts, auth, hr, scenarios
 
 app = FastAPI(title="JWR Practice")
 app.include_router(auth.router)
 app.include_router(attempts.router)
 app.include_router(scenarios.router)
+app.include_router(hr.router)
 
 
 @app.get("/health")
