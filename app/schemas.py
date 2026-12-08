@@ -76,13 +76,14 @@ class SummaryRowOut(BaseModel):
     full_name: str | None
     scenario_id: str
     attempts: int
-    best_correct: int
-    best_total: int
-    latest_correct: int
-    latest_total: int
+    best_correct: int | None
+    best_total: int | None
+    latest_correct: int | None
+    latest_total: int | None
     passed: bool
     perfect: bool
-    last_attempt_at: datetime
+    last_attempt_at: datetime | None
+    started: bool
 
 
 EmployeeNumber = Annotated[
@@ -103,3 +104,13 @@ class NewAccessCodeOut(BaseModel):
     employee_number: str
     full_name: str | None
     access_code: str
+
+
+class QuestionStatOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    question_id: str
+    prompt: str
+    answered: int
+    missed: int
+    miss_rate: float | None

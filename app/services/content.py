@@ -65,3 +65,7 @@ def load_scenario(scenario_id: str, content_dir: Path = DEFAULT_CONTENT_DIR) -> 
 def answer_key(scenario: Scenario) -> dict[str, str]:
     """The {question id: correct option} dict that grade_quiz expects."""
     return {q.id: q.correct for q in scenario.quiz.questions}
+
+def list_scenario_ids(content_dir: Path = DEFAULT_CONTENT_DIR) -> list[str]:
+    """Ids of every scenario file with a safe name, sorted."""
+    return sorted(p.stem for p in content_dir.glob("*.json") if SAFE_ID.match(p.stem))

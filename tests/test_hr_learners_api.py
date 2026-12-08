@@ -73,3 +73,29 @@ def test_reset_code_unknown_learner_is_404(client):
 def test_learner_token_cannot_reset_codes(client):
     r = client.post("/hr/learners/1/reset-code", headers=learner_headers(client))
     assert r.status_code == 401
+
+
+def test_summary_lists_a_new_learner_as_not_started(client):
+    add(client)
+    rows = client.get("/hr/summary", headers=hr_headers(client)).json()
+    new = next(r for r in rows if r["employee_number"] == "NEW-1")
+    assert new["started"] is False and new["attempts"] == 0
+    assert new["best_correct"] is None
+
+
+def test_question_stats_endpoint(client):
+    from tests.test_hr_api import KEY
+
+    headers = learner_headers(client)
+    client.post("/attempts", json={"scenario_id": "scenario-1", "answers": dict(KEY, q3="C")}, headers=headers)
+    r = client.get("/hr/scenarios/scenario-1/question-stats", headers=hr_headers(client))
+    assert r.status_code == 200
+    stats = r.json()
+    assert stats[0]["question_id"] == "q3" and stats[0]["miss_rate"] == 1.0
+    assert "answers" not in r.text  # aggregate only
+
+
+def test_question_stats_needs_hr_and_a_real_scenario(client):
+    assert client.get("/hr/scenarios/scenario-1/question-stats").status_code == 401
+    assert client.get("/hr/scenarios/scenario-1/question-stats", headers=learner_headers(client)).status_code == 401
+    assert client.get("/hr/scenarios/nope/question-stats", headers=hr_headers(client)).status_code == 404

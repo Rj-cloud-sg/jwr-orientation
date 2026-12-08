@@ -1,7 +1,8 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import Float, case, cast, func, select
+from sqlalchemy import Float, case, cast, exists, func, literal, select, true, union_all
 from sqlalchemy.orm import Session
 
 from app.models import Attempt, Learner
@@ -13,22 +14,27 @@ class SummaryRow:
     full_name: str | None
     scenario_id: str
     attempts: int
-    best_correct: int
-    best_total: int
-    latest_correct: int
-    latest_total: int
+    best_correct: int | None
+    best_total: int | None
+    latest_correct: int | None
+    latest_total: int | None
     passed: bool
     perfect: bool
-    last_attempt_at: datetime
+    last_attempt_at: datetime | None
+    started: bool = True
 
 
-def hr_summary(db: Session) -> list[SummaryRow]:
+def hr_summary(db: Session, scenario_ids: Sequence[str] = ()) -> list[SummaryRow]:
     """One row per learner and scenario, worked out by the database from the attempt rows.
 
     - best and latest: which attempt is best or latest, picked with row_number()
     - passed: true if ANY attempt met the threshold that was in force when it was
       taken (so an old pass stays a pass if the pass mark is later raised)
     - perfect: true if ANY attempt scored full marks
+
+    Also lists a "not started" row for every learner and each id in
+    `scenario_ids` that they have no attempt for, so HR can see who still
+    has to take it.
     """
     # Cast to a decimal first: in SQL, 4 / 5 on two integers can come out as 0.
     ratio = cast(Attempt.correct, Float) / Attempt.total
@@ -70,7 +76,7 @@ def hr_summary(db: Session) -> list[SummaryRow]:
         .order_by(Learner.employee_number, ranked.c.scenario_id)
     )
 
-    return [
+    rows = [
         SummaryRow(
             employee_number=row.employee_number,
             full_name=row.full_name,
@@ -85,4 +91,43 @@ def hr_summary(db: Session) -> list[SummaryRow]:
             last_attempt_at=row.last_attempt_at,
         )
         for row in db.execute(summary)
+    ]
+    rows.extend(_not_started_rows(db, scenario_ids))
+    return sorted(rows, key=lambda r: (r.employee_number, r.scenario_id))
+
+
+def _not_started_rows(db: Session, scenario_ids: Sequence[str]) -> list[SummaryRow]:
+    """Every (learner, scenario) pair with no attempt at all."""
+    if not scenario_ids:
+        return []
+    # A small table of the scenario ids, built from literals so it works the
+    # same on PostgreSQL and SQLite.
+    scenarios = union_all(
+        *[select(literal(scenario_id).label("scenario_id")) for scenario_id in scenario_ids]
+    ).subquery("scenarios")
+    has_attempt = exists().where(
+        Attempt.learner_id == Learner.id, Attempt.scenario_id == scenarios.c.scenario_id
+    )
+    query = (
+        select(Learner.employee_number, Learner.full_name, scenarios.c.scenario_id)
+        .select_from(Learner)
+        .join(scenarios, true())  # every learner paired with every scenario
+        .where(~has_attempt)
+    )
+    return [
+        SummaryRow(
+            employee_number=row.employee_number,
+            full_name=row.full_name,
+            scenario_id=row.scenario_id,
+            attempts=0,
+            best_correct=None,
+            best_total=None,
+            latest_correct=None,
+            latest_total=None,
+            passed=False,
+            perfect=False,
+            last_attempt_at=None,
+            started=False,
+        )
+        for row in db.execute(query)
     ]

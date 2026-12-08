@@ -8,12 +8,15 @@ from app.schemas import (
     CreateLearnerRequest,
     HrLoginRequest,
     NewAccessCodeOut,
+    QuestionStatOut,
     SummaryRowOut,
     TokenResponse,
 )
 from app.security import create_token
+from app.services.content import ScenarioNotFoundError, list_scenario_ids, load_scenario
 from app.services.hr import hr_summary
 from app.services.hr_auth import authenticate_hr
+from app.services.question_stats import question_stats
 from app.services.learners import (
     LearnerExistsError,
     LearnerNotFoundError,
@@ -34,7 +37,7 @@ def hr_login(body: HrLoginRequest, db: Session = Depends(get_db)):
 
 @router.get("/summary", response_model=list[SummaryRowOut])
 def read_summary(db: Session = Depends(get_db), hr_user: HrUser = Depends(get_current_hr)):
-    return [SummaryRowOut.model_validate(row) for row in hr_summary(db)]
+    return [SummaryRowOut.model_validate(row) for row in hr_summary(db, list_scenario_ids())]
 
 
 def _with_code(learner, code: str, response: Response) -> NewAccessCodeOut:
@@ -73,3 +76,16 @@ def reset_code(
     except LearnerNotFoundError:
         raise HTTPException(status_code=404, detail="Learner not found")
     return _with_code(learner, code, response)
+
+
+@router.get("/scenarios/{scenario_id}/question-stats", response_model=list[QuestionStatOut])
+def read_question_stats(
+    scenario_id: str,
+    db: Session = Depends(get_db),
+    hr_user: HrUser = Depends(get_current_hr),
+):
+    try:
+        scenario = load_scenario(scenario_id)
+    except ScenarioNotFoundError:
+        raise HTTPException(status_code=404, detail="Scenario not found")
+    return [QuestionStatOut.model_validate(stat) for stat in question_stats(db, scenario)]
