@@ -1,6 +1,8 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 
 class LoginRequest(BaseModel):
@@ -81,3 +83,23 @@ class SummaryRowOut(BaseModel):
     passed: bool
     perfect: bool
     last_attempt_at: datetime
+
+
+EmployeeNumber = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=32, pattern=r"^[A-Za-z0-9-]+$")
+]
+FullName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+
+
+class CreateLearnerRequest(BaseModel):
+    employee_number: EmployeeNumber
+    full_name: FullName
+
+
+class NewAccessCodeOut(BaseModel):
+    """The only response that ever contains a plain access code."""
+
+    id: int
+    employee_number: str
+    full_name: str | None
+    access_code: str

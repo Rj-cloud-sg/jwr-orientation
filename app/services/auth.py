@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Learner
 from app.security import verify_access_code
+from app.services.access_codes import normalize_access_code
 
 
 def authenticate(db: Session, employee_number: str, access_code: str) -> Learner | None:
@@ -12,6 +13,6 @@ def authenticate(db: Session, employee_number: str, access_code: str) -> Learner
     use the response to discover which employee numbers exist.
     """
     learner = db.scalars(select(Learner).where(Learner.employee_number == employee_number)).one_or_none()
-    if learner is None or not verify_access_code(access_code, learner.access_code_hash):
+    if learner is None or not verify_access_code(normalize_access_code(access_code), learner.access_code_hash):
         return None
     return learner
