@@ -61,3 +61,29 @@ legend { font-weight: 800; font-size: 22px; margin-bottom: 16px; padding: 0; }
 .review li { border-left: 4px solid var(--amber); padding: 4px 0 4px 14px; margin-bottom: 18px; }
 .review p { margin: 4px 0; }
 .why { color: #51636b; }
+.card.wide { max-width: 1040px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.topbar button { margin-top: 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #dbe5e5; vertical-align: middle; }
+thead th { color: #51636b; font-size: 14px; }
+tbody th { font-weight: 700; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 14px; margin-right: 6px; }
+.pill.ok { background: #d9f0e3; color: #17603a; }
+.pill.warn { background: #fde8c8; color: #8a4b00; }
+.pill.idle { background: #e6eeee; color: #51636b; }
+.pill.gold { background: var(--amber); color: var(--text); }
+button.small { padding: 6px 12px; min-height: 36px; font-size: 15px; margin: 2px 4px 2px 0; }
+button.danger { background: #a12626; color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.reveal { border: 3px solid var(--amber); background: #fffaf0; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; }
+.reveal h2 { margin-top: 0; }
+.code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 34px; font-weight: 800; letter-spacing: 6px; margin: 8px 0; }
+.note { color: #51636b; margin-top: 0; }
+select { display: block; margin-top: 6px; padding: 10px; font: inherit; border-radius: 8px; border: 2px solid #b8c7c8; }
+.stats { padding-left: 24px; }
+.stats li { margin-bottom: 18px; }
+.stats p { margin: 4px 0; }
+.bar { height: 14px; background: #e6eeee; border-radius: 7px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--teal); }

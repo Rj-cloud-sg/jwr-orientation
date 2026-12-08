@@ -10,6 +10,7 @@ from app.models import Attempt, Learner
 
 @dataclass(frozen=True)
 class SummaryRow:
+    learner_id: int
     employee_number: str
     full_name: str | None
     scenario_id: str
@@ -59,6 +60,7 @@ def hr_summary(db: Session, scenario_ids: Sequence[str] = ()) -> list[SummaryRow
     # Step 2: collapse to one row per learner and scenario.
     summary = (
         select(
+            Learner.id.label("learner_id"),
             Learner.employee_number,
             Learner.full_name,
             ranked.c.scenario_id,
@@ -72,12 +74,13 @@ def hr_summary(db: Session, scenario_ids: Sequence[str] = ()) -> list[SummaryRow
             func.max(ranked.c.submitted_at).label("last_attempt_at"),
         )
         .join(Learner, Learner.id == ranked.c.learner_id)
-        .group_by(Learner.employee_number, Learner.full_name, ranked.c.scenario_id)
+        .group_by(Learner.id, Learner.employee_number, Learner.full_name, ranked.c.scenario_id)
         .order_by(Learner.employee_number, ranked.c.scenario_id)
     )
 
     rows = [
         SummaryRow(
+            learner_id=row.learner_id,
             employee_number=row.employee_number,
             full_name=row.full_name,
             scenario_id=row.scenario_id,
@@ -109,13 +112,14 @@ def _not_started_rows(db: Session, scenario_ids: Sequence[str]) -> list[SummaryR
         Attempt.learner_id == Learner.id, Attempt.scenario_id == scenarios.c.scenario_id
     )
     query = (
-        select(Learner.employee_number, Learner.full_name, scenarios.c.scenario_id)
+        select(Learner.id.label("learner_id"), Learner.employee_number, Learner.full_name, scenarios.c.scenario_id)
         .select_from(Learner)
         .join(scenarios, true())  # every learner paired with every scenario
         .where(~has_attempt)
     )
     return [
         SummaryRow(
+            learner_id=row.learner_id,
             employee_number=row.employee_number,
             full_name=row.full_name,
             scenario_id=row.scenario_id,

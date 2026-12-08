@@ -3,6 +3,7 @@ import Login from "./screens/Login.jsx";
 import Home from "./screens/Home.jsx";
 import Quiz from "./screens/Quiz.jsx";
 import Results from "./screens/Results.jsx";
+import HrDashboard from "./screens/hr/HrDashboard.jsx";
 import { loadSession, saveSession, clearSession } from "./session.js";
 
 // One page; which screen shows depends on state, not on the URL.
@@ -25,6 +26,10 @@ export default function App() {
   }, []);
 
   if (!session) return <Login onLoggedIn={handleLoggedIn} />;
+
+  if (session.role === "hr") {
+    return <HrDashboard token={session.token} onLogout={handleLogout} onExpired={handleLogout} />;
+  }
 
   if (view.name === "quiz") {
     return (
@@ -51,7 +56,6 @@ export default function App() {
 
   return (
     <Home
-      session={session}
       onStart={(scenarioId) => setView({ name: "quiz", scenarioId, attempt: Date.now() })}
       onLogout={handleLogout}
     />

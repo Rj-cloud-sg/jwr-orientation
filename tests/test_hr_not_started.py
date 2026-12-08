@@ -66,3 +66,11 @@ def test_not_started_is_worked_out_per_scenario(db):
     add_attempt(db, learner, scenario="scenario-1")
     rows = hr_summary(db, ["scenario-1", "scenario-2"])
     assert [(r.scenario_id, r.started) for r in rows] == [("scenario-1", True), ("scenario-2", False)]
+
+
+def test_rows_carry_the_learner_id_so_hr_can_act_on_them(db):
+    started = add_learner(db, "E-1")
+    idle = add_learner(db, "E-2")
+    add_attempt(db, started)
+    ids = {r.employee_number: r.learner_id for r in hr_summary(db, ["scenario-1"])}
+    assert ids == {"E-1": started.id, "E-2": idle.id}

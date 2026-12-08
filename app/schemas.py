@@ -72,6 +72,7 @@ class HrLoginRequest(BaseModel):
 class SummaryRowOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
+    learner_id: int
     employee_number: str
     full_name: str | None
     scenario_id: str

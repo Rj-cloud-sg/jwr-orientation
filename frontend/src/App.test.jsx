@@ -46,7 +46,7 @@ describe("login", () => {
   });
 
   it("uses the HR endpoint on the HR tab", async () => {
-    mockFetch(() => ({ body: { access_token: "hr-tok" } }));
+    mockFetch((url) => (url === "/hr/summary" ? { body: [] } : { body: { access_token: "hr-tok" } }));
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole("tab", { name: "HR" }));

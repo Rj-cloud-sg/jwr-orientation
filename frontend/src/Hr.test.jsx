@@ -1,0 +1,137 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+import App from "./App.jsx";
+
+const ROWS = [
+  { learner_id: 1, employee_number: "E-1", full_name: "Done Person", scenario_id: "scenario-1",
+    attempts: 2, best_correct: 5, best_total: 5, latest_correct: 4, latest_total: 5,
+    passed: true, perfect: true, last_attempt_at: "2026-12-08T01:16:42Z", started: true },
+  { learner_id: 2, employee_number: "E-2", full_name: "New Person", scenario_id: "scenario-1",
+    attempts: 0, best_correct: null, best_total: null, latest_correct: null, latest_total: null,
+    passed: false, perfect: false, last_attempt_at: null, started: false },
+];
+const STATS = [
+  { question_id: "q3", prompt: "Third?", answered: 4, missed: 3, miss_rate: 0.75 },
+  { question_id: "q1", prompt: "First?", answered: 4, missed: 0, miss_rate: 0 },
+];
+
+let calls;
+function backend(overrides = {}) {
+  calls = [];
+  globalThis.fetch = vi.fn(async (url, opts = {}) => {
+    calls.push({ url, ...opts });
+    const key = `${opts.method || "GET"} ${url}`;
+    const handlers = {
+      "POST /hr/login": () => ({ body: { access_token: "hr-tok" } }),
+      "GET /hr/summary": () => ({ body: ROWS }),
+      "POST /hr/learners": () => ({ status: 201, body: { id: 3, employee_number: "E-3", full_name: "Third Person", access_code: "ABCD2345" } }),
+      "POST /hr/learners/2/reset-code": () => ({ body: { id: 2, employee_number: "E-2", full_name: "New Person", access_code: "WXYZ6789" } }),
+      "GET /hr/scenarios/scenario-1/question-stats": () => ({ body: STATS }),
+      ...overrides,
+    };
+    const { status = 200, body = {} } = (handlers[key] || (() => ({ status: 404, body: {} })))();
+    return { ok: status < 400, status, json: async () => body };
+  });
+}
+
+async function openDashboard(user) {
+  render(<App />);
+  await user.click(screen.getByRole("tab", { name: "HR" }));
+  await user.type(screen.getByLabelText("Username"), "hr-demo");
+  await user.type(screen.getByLabelText("Password"), "pw");
+  await user.click(screen.getByRole("button", { name: "Sign in" }));
+  await screen.findByText("HR dashboard");
+}
+
+beforeEach(() => sessionStorage.clear());
+afterEach(() => vi.restoreAllMocks());
+
+describe("HR dashboard", () => {
+  it("lists started and not-started people with their status", async () => {
+    backend();
+    const user = userEvent.setup();
+    await openDashboard(user);
+    const done = (await screen.findByText("Done Person")).closest("tr");
+    expect(within(done).getByText("Passed")).toBeInTheDocument();
+    expect(within(done).getByText("Perfect")).toBeInTheDocument();
+    expect(within(done).getByText("5/5")).toBeInTheDocument();
+    const fresh = screen.getByText("New Person").closest("tr");
+    expect(within(fresh).getByText("Not started")).toBeInTheDocument();
+    expect(calls.find((c) => c.url === "/hr/summary").headers.Authorization).toBe("Bearer hr-tok");
+  });
+
+  it("adds a person and shows the code once", async () => {
+    backend();
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await user.click(screen.getByRole("tab", { name: "Add person" }));
+    await user.type(screen.getByLabelText("Employee number"), "E-3");
+    await user.type(screen.getByLabelText("Full name"), "Third Person");
+    await user.click(screen.getByRole("button", { name: "Add person and make code" }));
+
+    expect(await screen.findByLabelText("Access code")).toHaveTextContent("ABCD2345");
+    const post = calls.find((c) => c.method === "POST" && c.url === "/hr/learners");
+    expect(JSON.parse(post.body)).toEqual({ employee_number: "E-3", full_name: "Third Person" });
+
+    await user.click(screen.getByRole("button", { name: "Done" }));
+    expect(screen.queryByLabelText("Access code")).not.toBeInTheDocument();
+  });
+
+  it("rejects a bad employee number before sending anything", async () => {
+    backend();
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await user.click(screen.getByRole("tab", { name: "Add person" }));
+    await user.type(screen.getByLabelText("Employee number"), "has space");
+    await user.type(screen.getByLabelText("Full name"), "Someone");
+    await user.click(screen.getByRole("button", { name: "Add person and make code" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("letters, numbers and dashes");
+    expect(calls.some((c) => c.url === "/hr/learners")).toBe(false);
+  });
+
+  it("shows the server's message for a duplicate employee number", async () => {
+    backend({ "POST /hr/learners": () => ({ status: 409, body: { detail: "That employee number already exists" } }) });
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await user.click(screen.getByRole("tab", { name: "Add person" }));
+    await user.type(screen.getByLabelText("Employee number"), "E-1");
+    await user.type(screen.getByLabelText("Full name"), "Dup");
+    await user.click(screen.getByRole("button", { name: "Add person and make code" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("already exists");
+  });
+
+  it("needs a second click to reset a code, then shows the new one", async () => {
+    backend();
+    const user = userEvent.setup();
+    await openDashboard(user);
+    const row = (await screen.findByText("New Person")).closest("tr");
+    await user.click(within(row).getByRole("button", { name: "Reset code" }));
+    expect(calls.some((c) => c.url.endsWith("/reset-code"))).toBe(false); // not yet
+    await user.click(within(row).getByRole("button", { name: /Confirm reset/ }));
+    expect(await screen.findByLabelText("Access code")).toHaveTextContent("WXYZ6789");
+    expect(calls.some((c) => c.url === "/hr/learners/2/reset-code")).toBe(true);
+  });
+
+  it("shows the most-missed questions with percentages", async () => {
+    backend();
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await screen.findByText("Done Person");
+    await user.click(screen.getByRole("tab", { name: "Questions" }));
+    expect(await screen.findByText("Missed by 3 of 4 (75%)")).toBeInTheDocument();
+    const items = screen.getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent("Third?");
+  });
+
+  it("goes back to login when the token has expired", async () => {
+    backend({ "GET /hr/summary": () => ({ status: 401, body: { detail: "Invalid or expired token" } }) });
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("tab", { name: "HR" }));
+    await user.type(screen.getByLabelText("Username"), "hr-demo");
+    await user.type(screen.getByLabelText("Password"), "pw");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByLabelText("Employee number")).toBeInTheDocument(); // back on the login screen
+  });
+});

@@ -23,6 +23,7 @@ async function request(path, { method = "GET", body, token } = {}) {
     try {
       const data = await res.json();
       if (typeof data.detail === "string") detail = data.detail;
+      else if (Array.isArray(data.detail)) detail = "Please check what you entered.";
     } catch {
       /* body was not JSON */
     }
@@ -46,3 +47,14 @@ export const submitAttempt = (scenarioId, answers, token) =>
     body: { scenario_id: scenarioId, answers },
     token,
   });
+
+export const getSummary = (token) => request("/hr/summary", { token });
+
+export const addLearner = (employee_number, full_name, token) =>
+  request("/hr/learners", { method: "POST", body: { employee_number, full_name }, token });
+
+export const resetCode = (learnerId, token) =>
+  request(`/hr/learners/${learnerId}/reset-code`, { method: "POST", token });
+
+export const getQuestionStats = (scenarioId, token) =>
+  request(`/hr/scenarios/${scenarioId}/question-stats`, { token });

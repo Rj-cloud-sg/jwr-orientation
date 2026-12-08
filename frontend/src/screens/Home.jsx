@@ -1,16 +1,11 @@
-export default function Home({ session, onStart, onLogout }) {
-  const isHr = session.role === "hr";
+export default function Home({ onStart, onLogout }) {
   return (
     <main className="card">
-      <h1>{isHr ? "HR dashboard" : "Welcome"}</h1>
-      <p>You are signed in as <strong>{session.role}</strong>.</p>
-      {isHr ? (
-        <p>The results table is coming soon.</p>
-      ) : (
-        <button type="button" className="primary" onClick={() => onStart("scenario-1")}>
-          Start the quiz
-        </button>
-      )}
+      <h1>Welcome</h1>
+      <p>Ready when you are. You can try as many times as you like.</p>
+      <button type="button" className="primary" onClick={() => onStart("scenario-1")}>
+        Start the quiz
+      </button>
       <button type="button" className="secondary" onClick={onLogout}>Sign out</button>
     </main>
   );
