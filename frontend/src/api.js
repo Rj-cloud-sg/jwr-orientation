@@ -39,3 +39,10 @@ export const loginHr = (username, password) =>
 
 export const getQuiz = (scenarioId, token) =>
   request(`/scenarios/${scenarioId}/quiz`, { token });
+
+export const submitAttempt = (scenarioId, answers, token) =>
+  request("/attempts", {
+    method: "POST",
+    body: { scenario_id: scenarioId, answers },
+    token,
+  });

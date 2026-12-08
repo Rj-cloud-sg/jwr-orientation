@@ -38,3 +38,26 @@ button.primary { background: var(--teal); color: #fff; width: 100%; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .error { color: #a12626; font-weight: 700; }
+h2 { color: var(--teal); font-size: 20px; }
+button.secondary { background: #e6eeee; color: var(--text); margin-top: 12px; }
+.nav { display: flex; gap: 12px; justify-content: space-between; margin-top: 20px; }
+.nav button { margin-top: 0; flex: 1; }
+.progress { color: #51636b; font-weight: 700; margin-top: 0; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 800; font-size: 22px; margin-bottom: 16px; padding: 0; }
+.option {
+  display: flex; gap: 12px; align-items: center; font-weight: 400;
+  padding: 14px; margin-bottom: 10px; border: 2px solid #b8c7c8;
+  border-radius: 10px; cursor: pointer;
+}
+.option.chosen { border-color: var(--teal); background: #e8f3f3; }
+.option input { width: 22px; height: 22px; margin: 0; }
+.option:focus-within { outline: 3px solid var(--amber); }
+.badge {
+  display: inline-block; background: var(--amber); color: var(--text);
+  font-weight: 800; padding: 6px 14px; border-radius: 999px;
+}
+.review { padding-left: 0; list-style: none; }
+.review li { border-left: 4px solid var(--amber); padding: 4px 0 4px 14px; margin-bottom: 18px; }
+.review p { margin: 4px 0; }
+.why { color: #51636b; }
