@@ -1,0 +1,41 @@
+// All talking to FastAPI goes through here, so screens never build URLs or
+// headers themselves.
+export class ApiError extends Error {
+  constructor(status, detail) {
+    super(detail);
+    this.status = status;
+  }
+}
+
+async function request(path, { method = "GET", body, token } = {}) {
+  const headers = {};
+  if (body) headers["Content-Type"] = "application/json";
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+
+  const res = await fetch(path, {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  if (!res.ok) {
+    let detail = "Something went wrong";
+    try {
+      const data = await res.json();
+      if (typeof data.detail === "string") detail = data.detail;
+    } catch {
+      /* body was not JSON */
+    }
+    throw new ApiError(res.status, detail);
+  }
+  return res.json();
+}
+
+export const loginLearner = (employee_number, access_code) =>
+  request("/login", { method: "POST", body: { employee_number, access_code } });
+
+export const loginHr = (username, password) =>
+  request("/hr/login", { method: "POST", body: { username, password } });
+
+export const getQuiz = (scenarioId, token) =>
+  request(`/scenarios/${scenarioId}/quiz`, { token });

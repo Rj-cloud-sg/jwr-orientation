@@ -1,0 +1,40 @@
+:root {
+  --teal: #1b5e63;
+  --amber: #f2b544;
+  --bg: #f4f7f7;
+  --text: #1f2a33;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-size: 18px;
+}
+.card {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+h1 { color: var(--teal); font-size: 26px; margin-top: 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab { flex: 1; background: #e6eeee; color: var(--text); }
+.tab.active { background: var(--teal); color: #fff; }
+label { display: block; font-weight: 700; margin-bottom: 16px; }
+input {
+  display: block; width: 100%; margin-top: 6px; padding: 12px;
+  font: inherit; border: 2px solid #b8c7c8; border-radius: 8px;
+}
+input:focus { outline: 3px solid var(--amber); border-color: var(--teal); }
+button {
+  font: inherit; font-weight: 800; padding: 12px 20px; border: 0;
+  border-radius: 8px; cursor: pointer; min-height: 48px;
+}
+button.primary { background: var(--teal); color: #fff; width: 100%; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.error { color: #a12626; font-weight: 700; }
