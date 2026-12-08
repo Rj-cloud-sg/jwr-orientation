@@ -12,6 +12,16 @@ const QUIZ = {
   ],
 };
 
+const NOT_STARTED = [{
+  learner_id: 1, employee_number: "E-1", full_name: "N", scenario_id: "scenario-1", attempts: 0,
+  best_correct: null, best_total: null, latest_correct: null, latest_total: null,
+  passed: false, perfect: false, last_attempt_at: null, started: false,
+}];
+const STARTED = [{
+  ...NOT_STARTED[0], attempts: 3, best_correct: 5, best_total: 5, latest_correct: 3, latest_total: 5,
+  passed: true, perfect: true, last_attempt_at: "2026-12-08T01:16:42Z", started: true,
+}];
+
 function mockFetch(handler) {
   globalThis.fetch = vi.fn(async (url, opts) => {
     const { status = 200, body = {} } = handler(url, opts);
@@ -30,7 +40,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("login", () => {
   it("logs a caregiver in and shows the start button", async () => {
-    mockFetch(() => ({ body: { access_token: "tok-1" } }));
+    mockFetch((url) => (url === "/me/results" ? { body: NOT_STARTED } : { body: { access_token: "tok-1" } }));
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
@@ -58,13 +68,37 @@ describe("login", () => {
   });
 
   it("signs out and returns to the login screen", async () => {
-    mockFetch(() => ({ body: { access_token: "t" } }));
+    mockFetch((url) => (url === "/me/results" ? { body: NOT_STARTED } : { body: { access_token: "t" } }));
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
     await user.click(await screen.findByRole("button", { name: "Sign out" }));
     expect(screen.getByLabelText("Employee number")).toBeInTheDocument();
     expect(sessionStorage.getItem("jwr-session")).toBeNull();
+  });
+});
+
+describe("my results", () => {
+  it("shows best, latest, tries and the badge for a learner who has tried", async () => {
+    mockFetch((url) => (url === "/me/results" ? { body: STARTED } : { body: { access_token: "tok-1" } }));
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    expect(await screen.findByText("Perfect Score!")).toBeInTheDocument();
+    expect(screen.getByText("Passed")).toBeInTheDocument();
+    expect(screen.getByText("5/5")).toBeInTheDocument(); // best
+    expect(screen.getByText("3/5")).toBeInTheDocument(); // latest: lower, but best is kept
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+    const call = fetch.mock.calls.find(([u]) => u === "/me/results");
+    expect(call[1].headers.Authorization).toBe("Bearer tok-1");
+  });
+
+  it("invites a new learner to start", async () => {
+    mockFetch((url) => (url === "/me/results" ? { body: NOT_STARTED } : { body: { access_token: "t" } }));
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    expect(await screen.findByText(/haven't tried this one yet/)).toBeInTheDocument();
   });
 });
 
@@ -79,6 +113,7 @@ describe("quiz", () => {
 
   function quizBackend(url) {
     if (url === "/login") return { body: { access_token: "tok-1" } };
+    if (url === "/me/results") return { body: NOT_STARTED };
     if (url === "/scenarios/scenario-1/quiz") return { body: QUIZ };
     if (url === "/attempts") return { body: RESULT };
     return { status: 404, body: {} };
@@ -110,11 +145,11 @@ describe("quiz", () => {
   });
 
   it("goes back to login if the token has expired", async () => {
-    mockFetch((url) =>
-      url === "/login"
-        ? { body: { access_token: "old" } }
-        : { status: 401, body: { detail: "Invalid or expired token" } }
-    );
+    mockFetch((url) => {
+      if (url === "/login") return { body: { access_token: "old" } };
+      if (url === "/me/results") return { body: NOT_STARTED };
+      return { status: 401, body: { detail: "Invalid or expired token" } };
+    });
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);

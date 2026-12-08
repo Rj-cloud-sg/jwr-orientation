@@ -87,3 +87,9 @@ select { display: block; margin-top: 6px; padding: 10px; font: inherit; border-r
 .stats p { margin: 4px 0; }
 .bar { height: 14px; background: #e6eeee; border-radius: 7px; overflow: hidden; }
 .bar > div { height: 100%; background: var(--teal); }
+.scenario { border: 2px solid #dbe5e5; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+.scenario h2 { margin-top: 0; }
+.scores { display: flex; gap: 12px; margin: 12px 0; }
+.scores div { flex: 1; background: #f4f7f7; border-radius: 10px; padding: 10px; text-align: center; }
+.scores dt { color: #51636b; font-size: 14px; }
+.scores dd { margin: 4px 0 0; font-size: 24px; font-weight: 800; color: var(--teal); }

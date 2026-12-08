@@ -58,3 +58,5 @@ export const resetCode = (learnerId, token) =>
 
 export const getQuestionStats = (scenarioId, token) =>
   request(`/hr/scenarios/${scenarioId}/question-stats`, { token });
+
+export const getMyResults = (token) => request("/me/results", { token });

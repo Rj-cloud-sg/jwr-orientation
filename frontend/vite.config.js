@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 // paths to FastAPI (port 8000), so the frontend never hardcodes a backend URL.
 const API = "http://127.0.0.1:8000";
 const proxy = Object.fromEntries(
-  ["/login", "/attempts", "/scenarios", "/hr", "/health"].map((p) => [p, API])
+  ["/login", "/attempts", "/scenarios", "/hr", "/me", "/health"].map((p) => [p, API])
 );
 
 export default defineConfig({

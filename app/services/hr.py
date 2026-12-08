@@ -25,7 +25,9 @@ class SummaryRow:
     started: bool = True
 
 
-def hr_summary(db: Session, scenario_ids: Sequence[str] = ()) -> list[SummaryRow]:
+def hr_summary(
+    db: Session, scenario_ids: Sequence[str] = (), learner_id: int | None = None
+) -> list[SummaryRow]:
     """One row per learner and scenario, worked out by the database from the attempt rows.
 
     - best and latest: which attempt is best or latest, picked with row_number()
@@ -36,13 +38,15 @@ def hr_summary(db: Session, scenario_ids: Sequence[str] = ()) -> list[SummaryRow
     Also lists a "not started" row for every learner and each id in
     `scenario_ids` that they have no attempt for, so HR can see who still
     has to take it.
+
+    Pass `learner_id` to get only that learner's rows (used for a learner's own results).
     """
     # Cast to a decimal first: in SQL, 4 / 5 on two integers can come out as 0.
     ratio = cast(Attempt.correct, Float) / Attempt.total
     partition = [Attempt.learner_id, Attempt.scenario_id]
 
     # Step 1: number every attempt twice: by recency and by score.
-    ranked = select(
+    ranked_query = select(
         Attempt.learner_id,
         Attempt.scenario_id,
         Attempt.correct,
@@ -55,7 +59,10 @@ def hr_summary(db: Session, scenario_ids: Sequence[str] = ()) -> list[SummaryRow
         func.row_number()
         .over(partition_by=partition, order_by=[ratio.desc(), Attempt.id.desc()])
         .label("score_rank"),
-    ).cte("ranked")
+    )
+    if learner_id is not None:
+        ranked_query = ranked_query.where(Attempt.learner_id == learner_id)
+    ranked = ranked_query.cte("ranked")
 
     # Step 2: collapse to one row per learner and scenario.
     summary = (
@@ -95,11 +102,13 @@ def hr_summary(db: Session, scenario_ids: Sequence[str] = ()) -> list[SummaryRow
         )
         for row in db.execute(summary)
     ]
-    rows.extend(_not_started_rows(db, scenario_ids))
+    rows.extend(_not_started_rows(db, scenario_ids, learner_id))
     return sorted(rows, key=lambda r: (r.employee_number, r.scenario_id))
 
 
-def _not_started_rows(db: Session, scenario_ids: Sequence[str]) -> list[SummaryRow]:
+def _not_started_rows(
+    db: Session, scenario_ids: Sequence[str], learner_id: int | None = None
+) -> list[SummaryRow]:
     """Every (learner, scenario) pair with no attempt at all."""
     if not scenario_ids:
         return []
@@ -117,6 +126,8 @@ def _not_started_rows(db: Session, scenario_ids: Sequence[str]) -> list[SummaryR
         .join(scenarios, true())  # every learner paired with every scenario
         .where(~has_attempt)
     )
+    if learner_id is not None:
+        query = query.where(Learner.id == learner_id)
     return [
         SummaryRow(
             learner_id=row.learner_id,

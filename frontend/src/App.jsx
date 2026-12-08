@@ -56,8 +56,10 @@ export default function App() {
 
   return (
     <Home
+      token={session.token}
       onStart={(scenarioId) => setView({ name: "quiz", scenarioId, attempt: Date.now() })}
       onLogout={handleLogout}
+      onExpired={handleLogout}
     />
   );
 }
