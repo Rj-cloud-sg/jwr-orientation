@@ -100,3 +100,38 @@
 | 4. Database | Compose file, models, migration commands | Ran Postgres in Docker, changed the host port when 5432 was taken, chose a separate learners table and what an attempt stores, ran the migrations and checked the tables in psql. |
 | 5. Login and submit | Session dependency, security helpers, services, routes, learner script | Chose dependency-injected sessions and bearer tokens; found with help that my .env had a line glued to DATABASE_URL and fixed it; created a demo learner and ran login and submit end to end on Postgres (two attempt rows kept). |
 | 6. Review and quiz endpoint | Review builder, safe quiz endpoint, tests | Chose to return the review with the submit result first, then to store answers; ran the tests (45 passing). |
+
+## December 2026 questions
+
+**Why use `secrets` instead of `random` for access codes?**
+`random` is a formula that starts from a seed, so if someone sees enough outputs they can predict the next ones. `secrets` takes its randomness from the operating system's secure source, so codes cannot be predicted.
+
+**Why is a code shown only once, and what if it is lost?**
+Only an Argon2 hash is stored, so nobody, including developers, can read a code. A lost code is reset: a new one is generated and the old one stops working.
+
+**After a reset, how long can the old session keep working?**
+Up to 60 minutes. A token is valid until it expires, and a reset only changes what can log in from then on.
+
+**A learner opens the quiz, waits over an hour, and submits. What happens?**
+The server returns 401 because the token expired. The API helper turns it into an error with that status, the submit handler catches it, clears the session and sends them to the login screen. Their answers are lost, which is a known limitation that saved progress will fix.
+
+**Why is the answer key never sent to the browser?**
+I had: grading happens on the backend. What I was missing: the browser belongs to the user and anything sent to it can be read in developer tools, so the server is the only place a score can be trusted. The quiz endpoint sends questions and options without the correct answers, and the review only comes back after submitting.
+
+**Why count only first attempts for the most-missed questions?**
+Retries come after the learner has seen the review, so only the first attempt shows what they knew going in.
+
+**Why is "not started" worked out per scenario?**
+If a second scenario is added after someone finishes the first, they are still not started on the second.
+
+**Why is the miss-rate calculation part SQL and part Python?**
+The answer key is in the content files, not the database, so SQL cannot mark answers right or wrong. The database picks each person's first attempt and Python compares it with the key.
+
+## Still to explain (not yet answered)
+- Why the reset button needs a second click.
+- Why a new code is kept in separate state and not in the table rows.
+- Why the form validates in the browser and the server validates again.
+- Why the learner endpoint is /me/results and not /learners/{id}/results.
+- Why a changed proxy config needs a dev server restart, and why the tests do not catch a missing proxy entry.
+- Why the test checks the exact request body sent to /attempts.
+- try/finally and the database session lifecycle; migrations as an append-only history; signed tokens; why build_review sits in services; why the result dataclass is frozen.

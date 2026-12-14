@@ -244,3 +244,59 @@ reasoning (tightened); "Reason" is the design rationale for a choice I made.
 - Status: in force. GitHub push protection once blocked a token that had been
   pasted into a notes file, and it never reached the repository.
 EOF
+## December 2026 update
+
+### Frontend: React (Vite) instead of plain JavaScript
+**Decision:** Build the frontend as a React single-page app, with screens switched by state and no URL routing for now. This replaced the earlier plain-JavaScript plan.
+**My reason:** Using React got me familiar with the framework, I had the time because I was ahead of schedule, and it keeps a growing multi-screen app more structured over the long term.
+**Reason:** The planned visit player holds a lot of changing state (current step, choices made, clues found, progress), and React components and state keep that organized.
+**Cost:** About 8 to 12 extra hours compared with plain JavaScript (my estimate when we chose). Old e-ink browsers such as Kindle cannot run it. The company said computer-only is acceptable, but a later example mentioned Kindles, so this is an open question below.
+
+### HR creates people, and the system generates one-time access codes
+**Decision:** HR adds a person with an employee number and name. The system generates the access code, shows it once, and stores only an Argon2 hash.
+**My reason:** The codes need to be unguessable, so nobody can work out another person's code.
+**Reason:** Codes come from Python's secrets module (the operating system's secure randomness), 8 characters from an alphabet without look-alike characters (0/O, 1/I/L) so they can be read aloud and typed from paper. HR hands codes out in the office, which is how the company said it works. A lost code is reset, and the old code stops working.
+**Cost:** A code can never be looked up again. Login tokens already issued stay valid for up to 60 minutes after a reset.
+
+### Question miss rates count each person's first attempt only
+**Decision:** The "most-missed questions" view uses only each learner's first attempt that has stored answers.
+**My reason:** Retries happen after the learner has seen the review, so only the first attempt shows what they actually knew.
+**Reason:** HR asked which questions people miss most. The database picks each person's first attempt and Python compares it with the answer key, because the key lives in the content files, not the database.
+
+### "Not started" is worked out per person per scenario
+**Decision:** The HR summary lists every person and every scenario with no attempt as "not started".
+**My reason:** If a second scenario is added after someone finishes the first, they are still not started on the second, so each scenario is checked separately.
+**Limitation:** Only submitted attempts are saved, so someone who opened a quiz but did not finish looks "not started". I spotted this myself, and saved progress (below) is the planned fix.
+
+### One access code for everything; learner-chosen password after the demo
+**Decision:** One identity and one code for orientation and training. What a person can do depends on what HR has assigned, not on which code they hold. Later, learners set their own password on first login.
+**My reason:** Get a working demo first, then improve security.
+**Reason:** A code handed out once but used for months is effectively a password, so letting the learner choose one is the stronger design. It costs roughly 4 to 6 hours.
+
+### Structure from the company: tracks, modules, items, saved progress
+**Requirement (from the company meeting, relayed Dec 14):**
+- Two tracks: Orientation and Training, shown on a hub screen with a progress bar for each.
+- Orientation: a reading about JWR (what it is, its mission, what it wants in employees), then a quiz. Later modules follow the same shape with a reading, video or voiceover of job-specific information (safety, legal requirements), then a quiz. The last item is a scenario.
+- Training: mostly scenarios, many modules, long-term. Built later.
+- Progress goes up as each quiz in a module is completed.
+- If someone stops mid-quiz and closes the page, their progress is saved.
+**Decision:** Track, then module, then items (lesson, video, quiz, scene). Progress counts passed quizzes and finished scenes.
+**Reason:** A module made of items lets the same screens serve both tracks. Saving progress on the server fits my earlier observation about unfinished attempts.
+
+### Scope for the end-of-December demo
+**Decision:** Hub, orientation modules (reading then quiz, video then quiz), one scene with hotspots and a quiz, saved progress, and the HR view with a track filter. Due dates, refreshers, the in-app editor, learner-set passwords and audit-grade records are on a visible roadmap.
+**My reason:** If we get ahead of schedule we add more.
+**Reason:** The job started Dec 9 on a 4-on, 3-off schedule, so a polished small version is better than a broad unfinished one.
+
+## Open questions (updated Dec 14)
+- Content versions: the review uses the current content, so editing a question changes what past reviews show.
+- Kindle and e-ink: needed, nice to have, or dropped?
+- Where videos live, and whether captions and transcripts are required.
+- Will JWR treat the app as the official training record? If so, audit-grade records are a deployment requirement. Their examples say official tests are on another system.
+- Should unlocking the next item be enforced by the server or only hidden in the screen?
+
+## Known limitations
+- A learner loses their answers if the token expires during a quiz (planned fix: saved progress).
+- No limit on repeated wrong login attempts.
+- No record of which HR user created a person.
+- A code reset does not end sessions that already exist, up to 60 minutes.
