@@ -1,0 +1,30 @@
+{
+  "id": "orientation-1",
+  "track": "orientation",
+  "title": "Welcome (sample content)",
+  "order": 1,
+  "items": [
+    {
+      "id": "welcome",
+      "type": "lesson",
+      "title": "About the company",
+      "body": [
+        "Sample text. This paragraph stands in for the real company overview.",
+        "Sample text. A second paragraph stands in for the mission and values."
+      ]
+    },
+    {
+      "id": "intro-video",
+      "type": "video",
+      "title": "A short welcome video",
+      "src": "/media/sample.mp4",
+      "transcript": "Sample transcript. This stands in for the words spoken in the real video."
+    },
+    {
+      "id": "check",
+      "type": "quiz",
+      "title": "Check your understanding",
+      "scenario_id": "scenario-1"
+    }
+  ]
+}

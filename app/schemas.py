@@ -115,3 +115,30 @@ class QuestionStatOut(BaseModel):
     answered: int
     missed: int
     miss_rate: float | None
+
+
+class ItemOut(BaseModel):
+    """One lesson, video or quiz entry. Fields that do not apply stay None."""
+    id: str
+    type: str
+    title: str
+    body: list[str] | None = None
+    src: str | None = None
+    transcript: str | None = None
+    scenario_id: str | None = None
+
+
+class ModuleSummaryOut(BaseModel):
+    id: str
+    track: str
+    title: str
+    order: int
+    item_count: int
+
+
+class ModuleOut(BaseModel):
+    id: str
+    track: str
+    title: str
+    order: int
+    items: list[ItemOut]
