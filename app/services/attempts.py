@@ -3,11 +3,9 @@ from pathlib import Path
 from sqlalchemy.orm import Session
 
 from app.models import Attempt
-from app.services.content import DEFAULT_CONTENT_DIR, answer_key, load_scenario
+from app.services.content import DEFAULT_CONTENT_DIR, answer_key, load_scenario, pass_threshold
 from app.services.grading import GradeResult, InvalidSubmissionError, grade_quiz
 from app.services.review import ReviewItem, build_review
-
-PASS_THRESHOLD = 0.8
 
 
 class AttemptNotFoundError(Exception):
@@ -27,14 +25,15 @@ def submit_attempt(
 ) -> tuple[Attempt, GradeResult]:
     scenario = load_scenario(scenario_id, content_dir)
     # Grade first: a malformed submission raises here, before anything is written.
-    result = grade_quiz(answers, answer_key(scenario), PASS_THRESHOLD)
+    threshold = pass_threshold(scenario)
+    result = grade_quiz(answers, answer_key(scenario), threshold)
 
     attempt = Attempt(
         learner_id=learner_id,
         scenario_id=scenario_id,
         correct=result.correct,
         total=result.total,
-        pass_threshold_used=PASS_THRESHOLD,
+        pass_threshold_used=threshold,
         answers=dict(answers),
     )
     db.add(attempt)

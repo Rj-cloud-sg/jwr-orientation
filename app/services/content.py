@@ -6,6 +6,7 @@ from pydantic import BaseModel, ValidationError, model_validator
 
 DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content" / "scenarios"
 SAFE_ID = re.compile(r"^[a-z0-9-]+$")
+DEFAULT_PASS_THRESHOLD = 0.8
 
 
 class ScenarioNotFoundError(Exception):
@@ -47,6 +48,15 @@ class Scenario(BaseModel):
     id: str
     title: str
     quiz: Quiz
+    # Optional "need this many right to pass", e.g. 4 of 5 or 10 of 12.
+    pass_correct: int | None = None
+
+    @model_validator(mode="after")
+    def pass_correct_must_fit_the_quiz(self):
+        total = len(self.quiz.questions)
+        if self.pass_correct is not None and not 1 <= self.pass_correct <= total:
+            raise ValueError(f"pass_correct must be between 1 and {total}")
+        return self
 
 
 def load_scenario(scenario_id: str, content_dir: Path = DEFAULT_CONTENT_DIR) -> Scenario:
@@ -60,6 +70,13 @@ def load_scenario(scenario_id: str, content_dir: Path = DEFAULT_CONTENT_DIR) -> 
         return Scenario.model_validate(json.loads(path.read_text()))
     except (json.JSONDecodeError, ValidationError) as exc:
         raise InvalidContentError(f"{scenario_id}: {exc}") from exc
+
+
+def pass_threshold(scenario: Scenario) -> float:
+    """The fraction of questions that must be right. Stored on every attempt."""
+    if scenario.pass_correct is None:
+        return DEFAULT_PASS_THRESHOLD
+    return scenario.pass_correct / len(scenario.quiz.questions)
 
 
 def answer_key(scenario: Scenario) -> dict[str, str]:
