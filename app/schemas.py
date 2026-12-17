@@ -142,3 +142,58 @@ class ModuleOut(BaseModel):
     title: str
     order: int
     items: list[ItemOut]
+
+
+class ItemProgressOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    item_id: str
+    type: str
+    title: str
+    done: bool
+    locked: bool
+    draft: dict[str, str] | None = None
+
+
+class ModuleProgressOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    module_id: str
+    track: str
+    title: str
+    order: int
+    items_done: int
+    items_total: int
+    quizzes_passed: int
+    quizzes_total: int
+    complete: bool
+
+
+class ModuleProgressDetailOut(ModuleProgressOut):
+    items: list[ItemProgressOut]
+
+
+class TrackProgressOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    track: str
+    quizzes_passed: int
+    quizzes_total: int
+    percent: int
+    modules: list[ModuleProgressOut]
+
+
+class ResumeOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    module_id: str
+    item_id: str
+
+
+class ProgressOut(BaseModel):
+    tracks: list[TrackProgressOut]
+    resume: ResumeOut | None
+
+
+class DraftIn(BaseModel):
+    answers: dict[str, str]

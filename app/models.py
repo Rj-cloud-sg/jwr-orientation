@@ -59,3 +59,23 @@ class HrUser(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class ItemProgress(Base):
+    """What we remember about a learner and one module item that attempts cannot tell us.
+
+    Lessons and videos: completed_at. Quizzes: only a draft of the unsaved answers,
+    because "passed" is always worked out from the attempts.
+    """
+
+    __tablename__ = "item_progress"
+
+    learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"), primary_key=True)
+    module_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    scenario_id: Mapped[str | None] = mapped_column(String(64), index=True)  # set for quiz drafts
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    draft: Mapped[dict | None] = mapped_column(JSON)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
