@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Attempt
 from app.services.content import DEFAULT_CONTENT_DIR, answer_key, load_scenario, pass_threshold
+from app.services.snapshots import ensure_snapshot, snapshot_scenario
 from app.services.grading import GradeResult, InvalidSubmissionError, grade_quiz
 from app.services.review import ReviewItem, build_review
 
@@ -28,6 +29,8 @@ def submit_attempt(
     threshold = pass_threshold(scenario)
     result = grade_quiz(answers, answer_key(scenario), threshold)
 
+    # Save the exact quiz version used, in the same transaction as the attempt.
+    content_hash = ensure_snapshot(db, scenario)
     attempt = Attempt(
         learner_id=learner_id,
         scenario_id=scenario_id,
@@ -35,6 +38,7 @@ def submit_attempt(
         total=result.total,
         pass_threshold_used=threshold,
         answers=dict(answers),
+        content_hash=content_hash,
     )
     db.add(attempt)
     db.commit()
@@ -54,7 +58,11 @@ def get_attempt_review(
     if attempt.answers is None:
         raise ReviewUnavailableError("This attempt has no saved answers.")
 
-    scenario = load_scenario(attempt.scenario_id, content_dir)
+    # Review against the version the learner actually saw. Attempts saved
+    # before versioning have no hash and fall back to the current content.
+    scenario = snapshot_scenario(db, attempt.content_hash) if attempt.content_hash else None
+    if scenario is None:
+        scenario = load_scenario(attempt.scenario_id, content_dir)
     try:
         result = grade_quiz(attempt.answers, answer_key(scenario), attempt.pass_threshold_used)
     except InvalidSubmissionError as exc:

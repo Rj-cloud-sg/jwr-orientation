@@ -18,6 +18,19 @@ class Learner(Base):
     )
 
 
+class ContentSnapshot(Base):
+    """One saved version of a scenario, keyed by a hash of its content."""
+
+    __tablename__ = "content_snapshots"
+
+    content_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    scenario_id: Mapped[str] = mapped_column(String(64), index=True)
+    content: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+
 class Attempt(Base):
     __tablename__ = "attempts"
 
@@ -28,6 +41,10 @@ class Attempt(Base):
     total: Mapped[int]
     pass_threshold_used: Mapped[float] = mapped_column(Float)
     answers: Mapped[dict | None] = mapped_column(JSON)
+    # Which version of the quiz this attempt was graded against (NULL for attempts saved before versioning).
+    content_hash: Mapped[str | None] = mapped_column(
+        ForeignKey("content_snapshots.content_hash", name="fk_attempts_content_hash"), index=True
+    )
     submitted_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )

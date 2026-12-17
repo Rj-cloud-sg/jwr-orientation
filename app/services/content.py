@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -77,6 +78,16 @@ def pass_threshold(scenario: Scenario) -> float:
     if scenario.pass_correct is None:
         return DEFAULT_PASS_THRESHOLD
     return scenario.pass_correct / len(scenario.quiz.questions)
+
+
+def content_hash(scenario: Scenario) -> str:
+    """A fingerprint of everything a learner could see or be graded on.
+
+    Keys are sorted and empty optional fields left out, so adding a new
+    optional field to the code does not change the hash of unchanged content.
+    """
+    canonical = json.dumps(scenario.model_dump(exclude_none=True), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode()).hexdigest()
 
 
 def answer_key(scenario: Scenario) -> dict[str, str]:
