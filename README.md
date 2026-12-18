@@ -10,19 +10,23 @@ not in use, and all names, scores, and employee numbers in it are fictional.
 
 ## What exists today
 
-- A FastAPI app with a `/health` endpoint
-- A pytest setup with one passing test
-- A module stub for the quiz grading logic (not implemented yet)
+- FastAPI backend with PostgreSQL (SQLAlchemy and Alembic)
+- Learner and HR logins with role-checked tokens; HR adds people and gets a
+  one-time access code
+- Quiz grading on the server, with a pass mark per quiz; every attempt is
+  kept, with the quiz version it was graded against
+- Tracks, modules and items (reading, video, quiz) loaded from files in
+  `content/`
+- Saved progress: finished readings and videos, unsubmitted quiz answers, and
+  where to pick up; steps unlock in order, checked by the server
+- React frontend: a hub with a progress bar per track, a module screen that
+  walks through each step, the quiz with review, and the HR dashboard
 
 ## Planned (not built yet)
 
-- Quiz grading on the server, with pass and perfect-score rules
-- Attempts saved in PostgreSQL as append-only records, with best score,
-  latest score, and badge derived from them
-- Scenario content loaded from editable files
-- A browser player for the scenario, review screen, quiz, and results
-- A simple HR status view
-- Docker Compose and a CI pipeline
+- A scenario (scene with hotspots) as the last item of a module
+- A track filter on the HR view
+- Docker Compose for the whole app, and a CI pipeline
 
 ## Run it
 
@@ -56,7 +60,6 @@ alone. Models and the database come after that.
 ## Limitations
 
 - Demo only. No real employee or client data.
-- No login yet, and no database yet.
 - It is a practice tool. It does not claim to satisfy any Michigan or CMH
   training requirement.
 - Where real results would be stored is the company's decision and has not

@@ -22,6 +22,43 @@ const STARTED = [{
   passed: true, perfect: true, last_attempt_at: "2026-12-08T01:16:42Z", started: true,
 }];
 
+const MODULE = {
+  id: "orientation-1", track: "orientation", title: "Welcome", order: 1,
+  items: [
+    { id: "welcome", type: "lesson", title: "About us", body: ["Para one.", "Para two."] },
+    { id: "intro-video", type: "video", title: "Video", src: "/media/sample.mp4", transcript: "Spoken words." },
+    { id: "check", type: "quiz", title: "Check", scenario_id: "scenario-1" },
+  ],
+};
+
+// Module progress as the server reports it: `done` lists finished item ids,
+// and everything after the first unfinished item is locked.
+function moduleProgress(done, draft = null) {
+  let open = true;
+  const items = MODULE.items.map((it) => {
+    const st = { item_id: it.id, type: it.type, title: it.title, done: done.includes(it.id), locked: !open, draft: null };
+    if (it.type === "quiz") st.draft = draft;
+    if (!st.done) open = false;
+    return st;
+  });
+  const quizPassed = done.includes("check") ? 1 : 0;
+  return {
+    module_id: "orientation-1", track: "orientation", title: "Welcome", order: 1,
+    items_done: done.length, items_total: 3, quizzes_passed: quizPassed, quizzes_total: 1,
+    complete: done.length === 3, items,
+  };
+}
+
+function progressFor(done) {
+  const { items, ...mod } = moduleProgress(done);
+  const next = items.find((i) => !i.done);
+  return {
+    tracks: [{ track: "orientation", quizzes_passed: mod.quizzes_passed, quizzes_total: 1, percent: mod.quizzes_passed * 100, modules: [mod] }],
+    resume: next ? { module_id: "orientation-1", item_id: next.item_id } : null,
+  };
+}
+const PROGRESS = progressFor([]);
+
 function mockFetch(handler) {
   globalThis.fetch = vi.fn(async (url, opts) => {
     const { status = 200, body = {} } = handler(url, opts);
@@ -39,12 +76,12 @@ beforeEach(() => sessionStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
 describe("login", () => {
-  it("logs a caregiver in and shows the start button", async () => {
-    mockFetch((url) => (url === "/me/results" ? { body: NOT_STARTED } : { body: { access_token: "tok-1" } }));
+  it("logs a caregiver in and shows where to continue", async () => {
+    mockFetch((url) => (url === "/me/progress" ? { body: PROGRESS } : { body: { access_token: "tok-1" } }));
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
-    expect(await screen.findByRole("button", { name: "Start the quiz" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Continue: Welcome" })).toBeInTheDocument();
   });
 
   it("shows the server's error on a bad login", async () => {
@@ -68,7 +105,7 @@ describe("login", () => {
   });
 
   it("signs out and returns to the login screen", async () => {
-    mockFetch((url) => (url === "/me/results" ? { body: NOT_STARTED } : { body: { access_token: "t" } }));
+    mockFetch((url) => (url === "/me/progress" ? { body: PROGRESS } : { body: { access_token: "t" } }));
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
@@ -78,27 +115,113 @@ describe("login", () => {
   });
 });
 
-describe("my results", () => {
-  it("shows best, latest, tries and the badge for a learner who has tried", async () => {
-    mockFetch((url) => (url === "/me/results" ? { body: STARTED } : { body: { access_token: "tok-1" } }));
+describe("hub", () => {
+  it("shows a progress bar per track and the modules", async () => {
+    mockFetch((url) => (url === "/me/progress" ? { body: progressFor(["welcome"]) } : { body: { access_token: "tok-1" } }));
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
-    expect(await screen.findByText("Perfect Score!")).toBeInTheDocument();
-    expect(screen.getByText("Passed")).toBeInTheDocument();
-    expect(screen.getByText("5/5")).toBeInTheDocument(); // best
-    expect(screen.getByText("3/5")).toBeInTheDocument(); // latest: lower, but best is kept
-    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
-    const call = fetch.mock.calls.find(([u]) => u === "/me/results");
+    const bar = await screen.findByRole("progressbar", { name: "Orientation" });
+    expect(bar).toHaveAttribute("aria-valuenow", "0");
+    expect(screen.getByText(/0 of 1 quizzes passed/)).toBeInTheDocument();
+    expect(screen.getByText("In progress")).toBeInTheDocument();
+    expect(screen.getByText(/1 of 3 steps done/)).toBeInTheDocument();
+    const call = fetch.mock.calls.find(([u]) => u === "/me/progress");
     expect(call[1].headers.Authorization).toBe("Bearer tok-1");
   });
 
-  it("invites a new learner to start", async () => {
-    mockFetch((url) => (url === "/me/results" ? { body: NOT_STARTED } : { body: { access_token: "t" } }));
+  it("says when everything is finished", async () => {
+    mockFetch((url) => (url === "/me/progress" ? { body: progressFor(["welcome", "intro-video", "check"]) } : { body: { access_token: "t" } }));
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
-    expect(await screen.findByText(/haven't tried this one yet/)).toBeInTheDocument();
+    expect(await screen.findByText("All done")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+    expect(screen.queryByRole("button", { name: /Continue/ })).not.toBeInTheDocument();
+  });
+});
+
+// A small fake of the server for walking through a module.
+function moduleBackend({ done = [], draft = null, results = NOT_STARTED, result } = {}) {
+  const state = { done: [...done], draft };
+  return {
+    state,
+    handler(url, opts = {}) {
+      const method = opts.method ?? "GET";
+      if (url === "/login") return { body: { access_token: "tok-1" } };
+      if (url === "/me/progress") return { body: progressFor(state.done) };
+      if (url === "/modules/orientation-1") return { body: MODULE };
+      if (url === "/me/modules/orientation-1/progress") return { body: moduleProgress(state.done, state.draft) };
+      if (url === "/me/results") return { body: results };
+      const complete = url.match(/^\/me\/modules\/orientation-1\/items\/(.+)\/complete$/);
+      if (complete && method === "POST") {
+        state.done.push(complete[1]);
+        return { body: moduleProgress(state.done, state.draft) };
+      }
+      if (url === "/me/modules/orientation-1/items/check/draft" && method === "PUT") {
+        state.draft = JSON.parse(opts.body).answers;
+        return { status: 204 };
+      }
+      if (url === "/scenarios/scenario-1/quiz") return { body: QUIZ };
+      if (url === "/attempts") {
+        if (result.passed) state.done.push("check");
+        state.draft = null;
+        return { body: result };
+      }
+      return { status: 404, body: {} };
+    },
+  };
+}
+
+describe("module", () => {
+  it("reads, watches, then unlocks the quiz", async () => {
+    const backend = moduleBackend();
+    mockFetch(backend.handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Continue: Welcome" }));
+
+    // Continue opens the resume item directly.
+    expect(await screen.findByRole("heading", { name: "About us" })).toBeInTheDocument();
+    expect(screen.getByText("Para two.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "I've read this" }));
+
+    // On to the video, which has its transcript.
+    expect(await screen.findByRole("heading", { name: "Video" })).toBeInTheDocument();
+    expect(screen.getByText("Spoken words.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "I've watched this" }));
+
+    expect(backend.state.done).toEqual(["welcome", "intro-video"]);
+    const post = fetch.mock.calls.find(([u]) => u.endsWith("/items/welcome/complete"));
+    expect(post[1].method).toBe("POST");
+    expect(post[1].headers.Authorization).toBe("Bearer tok-1");
+
+    // Then the quiz opens.
+    expect(await screen.findByText("Question 1 of 2")).toBeInTheDocument();
+  });
+
+  it("shows locked steps as disabled", async () => {
+    mockFetch(moduleBackend().handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Open Welcome" }));
+    expect(await screen.findByRole("button", { name: /About us/ })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Video/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Check/ })).toBeDisabled();
+    expect(screen.getByText(/Steps unlock in order/)).toBeInTheDocument();
+  });
+
+  it("keeps the best score and badge on the quiz step", async () => {
+    mockFetch(moduleBackend({ done: ["welcome", "intro-video", "check"], results: STARTED }).handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Open Welcome" }));
+    expect(await screen.findByText(/Best score 5\/5 · latest 3\/5 · 3 tries/)).toBeInTheDocument();
+    expect(screen.getByText("Perfect Score!")).toBeInTheDocument();
+    expect(screen.getByText("Module complete")).toBeInTheDocument();
   });
 });
 
@@ -111,24 +234,19 @@ describe("quiz", () => {
     }],
   };
 
-  function quizBackend(url) {
-    if (url === "/login") return { body: { access_token: "tok-1" } };
-    if (url === "/me/results") return { body: NOT_STARTED };
-    if (url === "/scenarios/scenario-1/quiz") return { body: QUIZ };
-    if (url === "/attempts") return { body: RESULT };
-    return { status: 404, body: {} };
-  }
-
-  it("walks through questions, submits answers, and shows the review", async () => {
-    mockFetch(quizBackend);
+  it("saves each answer as a draft, submits, and shows the review", async () => {
+    const backend = moduleBackend({ done: ["welcome", "intro-video"], result: RESULT });
+    mockFetch(backend.handler);
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
-    await user.click(await screen.findByRole("button", { name: "Start the quiz" }));
+    await user.click(await screen.findByRole("button", { name: "Continue: Welcome" }));
 
     const next = await screen.findByRole("button", { name: "Next" });
     expect(next).toBeDisabled(); // nothing chosen yet
     await user.click(screen.getByLabelText(/b1/));
+    expect(await screen.findByText("Your answers are saved.")).toBeInTheDocument();
+    expect(backend.state.draft).toEqual({ q1: "B" });
     await user.click(next);
     await user.click(screen.getByLabelText(/a2/));
     await user.click(screen.getByRole("button", { name: "Submit" }));
@@ -142,18 +260,36 @@ describe("quiz", () => {
       answers: { q1: "B", q2: "A" },
     });
     expect(post[1].headers.Authorization).toBe("Bearer tok-1");
+
+    // Not passed: the quiz step is still not done, and "Try again" starts fresh.
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Question 1 of 2")).toBeInTheDocument();
+    expect(screen.getByLabelText(/b1/)).not.toBeChecked();
+  });
+
+  it("picks up a saved draft at the first unanswered question", async () => {
+    mockFetch(moduleBackend({ done: ["welcome", "intro-video"], draft: { q1: "B" } }).handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Open Welcome" }));
+    await user.click(await screen.findByRole("button", { name: /Check.*Answers saved/ }));
+
+    expect(await screen.findByText("Question 2 of 2")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByLabelText(/b1/)).toBeChecked();
   });
 
   it("goes back to login if the token has expired", async () => {
     mockFetch((url) => {
       if (url === "/login") return { body: { access_token: "old" } };
-      if (url === "/me/results") return { body: NOT_STARTED };
+      if (url === "/me/progress") return { body: PROGRESS };
       return { status: 401, body: { detail: "Invalid or expired token" } };
     });
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
-    await user.click(await screen.findByRole("button", { name: "Start the quiz" }));
+    await user.click(await screen.findByRole("button", { name: "Continue: Welcome" }));
     expect(await screen.findByLabelText("Employee number")).toBeInTheDocument();
   });
 });

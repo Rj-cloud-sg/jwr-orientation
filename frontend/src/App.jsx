@@ -1,28 +1,27 @@
 import { useState, useCallback } from "react";
 import Login from "./screens/Login.jsx";
-import Home from "./screens/Home.jsx";
-import Quiz from "./screens/Quiz.jsx";
-import Results from "./screens/Results.jsx";
+import Hub from "./screens/Hub.jsx";
+import Module from "./screens/Module.jsx";
 import HrDashboard from "./screens/hr/HrDashboard.jsx";
 import { loadSession, saveSession, clearSession } from "./session.js";
 
 // One page; which screen shows depends on state, not on the URL.
 export default function App() {
   const [session, setSession] = useState(() => loadSession());
-  const [view, setView] = useState({ name: "home" }); // home | quiz | results
+  const [view, setView] = useState({ name: "hub" }); // hub | module
 
   function handleLoggedIn(next) {
     saveSession(next);
     setSession(next);
-    setView({ name: "home" });
+    setView({ name: "hub" });
   }
 
-  // useCallback keeps the same function between renders so Quiz's effect
-  // doesn't re-run (and refetch) every time App re-renders.
+  // useCallback keeps the same function between renders so screens' effects
+  // don't re-run (and refetch) every time App re-renders.
   const handleLogout = useCallback(() => {
     clearSession();
     setSession(null);
-    setView({ name: "home" });
+    setView({ name: "hub" });
   }, []);
 
   if (!session) return <Login onLoggedIn={handleLoggedIn} />;
@@ -31,33 +30,23 @@ export default function App() {
     return <HrDashboard token={session.token} onLogout={handleLogout} onExpired={handleLogout} />;
   }
 
-  if (view.name === "quiz") {
+  if (view.name === "module") {
     return (
-      <Quiz
-        key={view.attempt} // new key = fresh quiz state on "Try again"
-        scenarioId={view.scenarioId}
+      <Module
+        key={`${view.moduleId}-${view.opened}`}
+        moduleId={view.moduleId}
+        startItemId={view.itemId}
         token={session.token}
-        onDone={(result) => setView({ name: "results", scenarioId: view.scenarioId, result })}
-        onCancel={() => setView({ name: "home" })}
+        onHub={() => setView({ name: "hub" })}
         onExpired={handleLogout}
       />
     );
   }
 
-  if (view.name === "results") {
-    return (
-      <Results
-        result={view.result}
-        onRetry={() => setView({ name: "quiz", scenarioId: view.scenarioId, attempt: Date.now() })}
-        onHome={() => setView({ name: "home" })}
-      />
-    );
-  }
-
   return (
-    <Home
+    <Hub
       token={session.token}
-      onStart={(scenarioId) => setView({ name: "quiz", scenarioId, attempt: Date.now() })}
+      onOpenModule={(moduleId, itemId) => setView({ name: "module", moduleId, itemId, opened: Date.now() })}
       onLogout={handleLogout}
       onExpired={handleLogout}
     />

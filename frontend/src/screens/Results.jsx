@@ -1,4 +1,4 @@
-export default function Results({ result, onRetry, onHome }) {
+export default function Results({ result, onRetry, onHome, homeLabel = "Home" }) {
   return (
     <main className="card">
       <h1>
@@ -23,7 +23,7 @@ export default function Results({ result, onRetry, onHome }) {
         </>
       )}
       <div className="nav">
-        <button type="button" className="secondary" onClick={onHome}>Home</button>
+        <button type="button" className="secondary" onClick={onHome}>{homeLabel}</button>
         <button type="button" className="primary" onClick={onRetry}>Try again</button>
       </div>
     </main>

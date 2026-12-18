@@ -29,6 +29,7 @@ async function request(path, { method = "GET", body, token } = {}) {
     }
     throw new ApiError(res.status, detail);
   }
+  if (res.status === 204) return null; // e.g. saving a draft: nothing to read
   return res.json();
 }
 
@@ -60,3 +61,17 @@ export const getQuestionStats = (scenarioId, token) =>
   request(`/hr/scenarios/${scenarioId}/question-stats`, { token });
 
 export const getMyResults = (token) => request("/me/results", { token });
+
+// Tracks, modules and saved progress
+export const getProgress = (token) => request("/me/progress", { token });
+
+export const getModule = (moduleId, token) => request(`/modules/${moduleId}`, { token });
+
+export const getModuleProgress = (moduleId, token) =>
+  request(`/me/modules/${moduleId}/progress`, { token });
+
+export const completeItem = (moduleId, itemId, token) =>
+  request(`/me/modules/${moduleId}/items/${itemId}/complete`, { method: "POST", token });
+
+export const saveDraft = (moduleId, itemId, answers, token) =>
+  request(`/me/modules/${moduleId}/items/${itemId}/draft`, { method: "PUT", body: { answers }, token });
