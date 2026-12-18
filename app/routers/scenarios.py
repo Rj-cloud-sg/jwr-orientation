@@ -28,7 +28,7 @@ def get_quiz(scenario_id: str, learner: Learner = Depends(get_current_learner)):
                 prompt=q.prompt,
                 options=q.options,
                 image=q.image.model_dump() if q.image else None,
-                spots={k: v.model_dump() for k, v in q.spots.items()} if q.spots else None,
+                clues=[c.model_dump() for c in q.clues] if q.clues else None,
                 instant_feedback=q.coaching is not None,
             )
             for q in scenario.quiz.questions

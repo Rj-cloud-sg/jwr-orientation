@@ -118,11 +118,13 @@ button.continue { margin-bottom: 20px; }
 .prompt { font-weight: 800; font-size: 18px; margin: 0 0 12px; }
 .scene { position: relative; margin-bottom: 12px; }
 .scene img { display: block; width: 100%; border-radius: 12px; border: 2px solid #dbe5e5; }
-.spot {
+.marker {
   position: absolute; transform: translate(-50%, -50%); width: 40px; height: 40px; min-height: 0; padding: 0;
   border-radius: 50%; background: var(--amber); color: var(--text); border: 3px solid #fff; font-weight: 800;
 }
-.spot:disabled { opacity: 0.5; }
+.clue-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 8px 0; }
+.clue-list button { margin: 0; }
+.clue-text { background: #eef5f6; border-left: 6px solid var(--teal); padding: 10px 14px; border-radius: 8px; margin: 8px 0 16px; }
 .choices { display: grid; gap: 10px; }
 .choice { text-align: left; background: #fff; color: var(--text); border: 2px solid #b8c7c8; font-weight: 400; }
 .choice:disabled { background: #f4f7f7; }

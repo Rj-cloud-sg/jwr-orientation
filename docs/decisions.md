@@ -301,10 +301,20 @@ EOF
 **Reason:** This closes the earlier open question: editing a question later no longer changes what past reviews show.
 
 ### A scene is a quiz question with a picture
-**Decision:** A question can carry a picture, a clickable spot for each option, and coaching text for each wrong option. The learner gets instant coaching on a wrong choice and chooses again; the first choice is the one that is graded and saved. Submitting still goes through the same attempt, pass rule, versioning and results as any quiz. The browser asks `/check` for one choice at a time, so the whole answer key is never sent to it.
+**Decision:** A question can carry a picture, clue hotspots (things to look at that explain what is going on), and coaching text for each wrong option. The learner gets instant coaching on a wrong choice and chooses again; the first choice is the one that is graded and saved. Submitting still goes through the same attempt, pass rule, versioning and results as any quiz. The browser asks `/check` for one choice at a time, so the whole answer key is never sent to it.
 **Options considered:** (1) a separate scene system with its own tables and grader; (2) extend the existing quiz question with optional scene fields.
 **My reason:** Each decision only needs about four options, so it fits the existing quiz. It fits my goal better.
 **Reason:** One pass rule and one place for results cannot drift apart, and the quiz lock, versioning and HR view all keep working. The clue-finding "Tuesday" practice does not fit one answer per question, so it will be its own decision.
+
+### Hotspots are clues, not answers
+**Decision:** The hotspots on a scene picture are clues the learner can look at. Each one has a short label and a text that gives context or points out a problem. The answer options stay a separate list of choices. Looking at clues is optional and is not saved or graded; the screen only shows how many were looked at.
+**My reason:** The hotspots are supposed to give clues or context about the scenario and help the learner understand what is going on, a problem they should be aware of. Then they choose the best answer based on that.
+**Reason:** An earlier version used the hotspots as places to click for each answer, which turned the picture into a menu. Clues do not give anything away, so they can be sent to the browser freely. Making clues required, or recording which were looked at, is a small later change if the company wants it.
+
+### Every shipped question has four options
+**Decision:** Every question in the content files that ship has exactly four options, A to D. A test checks the real content files. The content model itself still accepts other numbers, so small test fixtures stay simple.
+**My reason:** I want there to be four answer options for each scenario and question.
+**Reason:** One house format keeps the screens and the review consistent. Checking it in a test on the real files catches a bad file without forcing every test fixture to carry four options. When real questions arrive, the right answers should be spread across A to D.
 
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?

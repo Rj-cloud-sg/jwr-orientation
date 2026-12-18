@@ -47,9 +47,12 @@ class PictureOut(BaseModel):
     alt: str
 
 
-class SpotOut(BaseModel):
+class ClueOut(BaseModel):
+    id: str
     x: float
     y: float
+    label: str
+    text: str
 
 
 class PublicQuestion(BaseModel):
@@ -59,7 +62,7 @@ class PublicQuestion(BaseModel):
     prompt: str
     options: dict[str, str]
     image: PictureOut | None = None
-    spots: dict[str, SpotOut] | None = None
+    clues: list[ClueOut] | None = None
     instant_feedback: bool = False  # True: ask /check after each choice
 
 

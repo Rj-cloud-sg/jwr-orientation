@@ -33,11 +33,22 @@ class Picture(BaseModel):
         return self
 
 
-class Spot(BaseModel):
-    """Where an option sits on the picture, as a percentage from the top-left corner."""
+class Clue(BaseModel):
+    """A hotspot on the picture: something the learner can look at to understand what is going on."""
 
-    x: float = Field(ge=0, le=100)
-    y: float = Field(ge=0, le=100)
+    id: str
+    x: float = Field(ge=0, le=100)  # percent from the left edge
+    y: float = Field(ge=0, le=100)  # percent from the top edge
+    label: str
+    text: str
+
+    @model_validator(mode="after")
+    def id_safe_and_words_present(self):
+        if not SAFE_ID.match(self.id):
+            raise ValueError(f"unsafe clue id '{self.id}'")
+        if not self.label.strip() or not self.text.strip():
+            raise ValueError(f"clue {self.id}: label and text must not be empty")
+        return self
 
 
 class Question(BaseModel):
@@ -48,7 +59,7 @@ class Question(BaseModel):
     explanation: str
     # Optional "scene" fields. A plain quiz question leaves them out.
     image: Picture | None = None
-    spots: dict[str, Spot] | None = None  # option id -> where to click on the picture
+    clues: list[Clue] | None = None  # things to look at in the picture
     coaching: dict[str, str] | None = None  # option id -> what to say when it is chosen wrongly
 
     @model_validator(mode="after")
@@ -59,12 +70,12 @@ class Question(BaseModel):
 
     @model_validator(mode="after")
     def scene_fields_must_fit_the_options(self):
-        if self.spots is not None:
+        if self.clues is not None:
             if self.image is None:
-                raise ValueError(f"{self.id}: spots need an image")
-            unknown = set(self.spots) - set(self.options)
-            if unknown:
-                raise ValueError(f"{self.id}: spots name options that do not exist: {sorted(unknown)}")
+                raise ValueError(f"{self.id}: clues need an image")
+            ids = [c.id for c in self.clues]
+            if len(ids) != len(set(ids)):
+                raise ValueError(f"{self.id}: duplicate clue ids")
         if self.coaching is not None:
             unknown = set(self.coaching) - set(self.options)
             if unknown:

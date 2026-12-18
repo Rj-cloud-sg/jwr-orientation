@@ -15,6 +15,8 @@ export default function Quiz({
   // Scene questions: which ones the learner has worked through, and what the coaching said.
   const [solved, setSolved] = useState(() => new Set(Object.keys(initialAnswers)));
   const [feedback, setFeedback] = useState({}); // { q1: { correct, message } }
+  const [seen, setSeen] = useState(() => new Set()); // clues looked at, as "q1:clue-1"
+  const [openClue, setOpenClue] = useState(null); // the clue text on show
 
   useEffect(() => {
     let cancelled = false;
@@ -72,6 +74,13 @@ export default function Quiz({
     setBusy(false);
   }
 
+  // Looking at a clue is only context. It is never an answer and is not saved.
+  function look(clue) {
+    setSeen((s) => new Set(s).add(`${question.id}:${clue.id}`));
+    setOpenClue({ questionId: question.id, label: clue.label, text: clue.text });
+  }
+  const looked = (q) => (q.clues ?? []).filter((c) => seen.has(`${q.id}:${c.id}`)).length;
+
   const scene = question.instant_feedback;
   const canMove = Boolean(chosen) && (!scene || solved.has(question.id));
   const note = feedback[question.id];
@@ -98,13 +107,27 @@ export default function Quiz({
           {question.image && (
             <div className="scene">
               <img src={question.image.src} alt={question.image.alt} />
-              {/* Spots are a shortcut for mouse and touch. The buttons below are the accessible way. */}
-              {Object.entries(question.spots ?? {}).map(([letter, spot]) => (
-                <button key={letter} type="button" className="spot" tabIndex={-1} aria-hidden="true"
-                  style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                  disabled={busy || solved.has(question.id)}
-                  onClick={() => pick(letter)}>{letter}</button>
+              {/* Markers are a shortcut for mouse and touch. The list below is the accessible way. */}
+              {(question.clues ?? []).map((clue, n) => (
+                <button key={clue.id} type="button" className="marker" tabIndex={-1} aria-hidden="true"
+                  style={{ left: `${clue.x}%`, top: `${clue.y}%` }}
+                  onClick={() => look(clue)}>{n + 1}</button>
               ))}
+            </div>
+          )}
+          {question.clues?.length > 0 && (
+            <div className="clues">
+              <p className="note">Look around the room. Clues looked at: {looked(question)} of {question.clues.length}</p>
+              <ul className="clue-list">
+                {question.clues.map((clue) => (
+                  <li key={clue.id}>
+                    <button type="button" className="secondary small" onClick={() => look(clue)}>{clue.label}</button>
+                  </li>
+                ))}
+              </ul>
+              {openClue && openClue.questionId === question.id && (
+                <p role="status" className="clue-text"><strong>{openClue.label}.</strong> {openClue.text}</p>
+              )}
             </div>
           )}
           <div className="choices">

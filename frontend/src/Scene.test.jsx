@@ -7,7 +7,10 @@ const QUIZ = {
   scenario_id: "s1", title: "T",
   questions: [
     { id: "q1", prompt: "What first?", options: { A: "Wrong one", B: "Right one", C: "Other wrong" },
-      image: { src: "/media/room.svg", alt: "A kitchen" }, spots: { A: { x: 10, y: 20 }, B: { x: 50, y: 50 } },
+      image: { src: "/media/room.svg", alt: "A kitchen" }, clues: [
+        { id: "c1", x: 10, y: 20, label: "Pill bottle", text: "The name on the label is wrong." },
+        { id: "c2", x: 50, y: 50, label: "Loose rug", text: "The rug could cause a fall." },
+      ],
       instant_feedback: true },
     { id: "q2", prompt: "Plain?", options: { A: "a", B: "b" }, instant_feedback: false },
   ],
@@ -68,6 +71,18 @@ describe("scene questions", () => {
     await user.click(screen.getByRole("button", { name: /Right one/ }));
     await screen.findByText(/Because it is safe/);
     expect(saved).toEqual([{ q1: "A" }]); // one save, holding the first choice
+  });
+
+  it("shows what a clue says when it is chosen, and counts the clues looked at", async () => {
+    const calls = fakeServer();
+    const user = userEvent.setup();
+    open();
+    expect(await screen.findByText(/Clues looked at: 0 of 2/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Pill bottle" }));
+    expect(screen.getByText(/The name on the label is wrong/)).toBeInTheDocument();
+    expect(screen.getByText(/Clues looked at: 1 of 2/)).toBeInTheDocument();
+    expect(calls).toEqual([]); // looking at a clue is not an answer
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
   });
 
   it("a plain question in the same quiz still works with radio buttons", async () => {

@@ -9,6 +9,7 @@ from tests.test_hr_api import client, learner_headers  # noqa: F401
 
 CHECK = "/scenarios/scenario-1/questions/{q}/check"
 PIC = {"src": "/media/room.webp", "alt": "A kitchen with a table by the window."}
+CLUE = {"id": "pills", "x": 10, "y": 20, "label": "Pill bottle", "text": "The name on the label is not the resident's."}
 
 
 def base(**extra):
@@ -19,19 +20,21 @@ def base(**extra):
 
 def test_a_plain_question_has_no_scene_fields():
     q = Question(**base())
-    assert q.image is None and q.spots is None and q.coaching is None
+    assert q.image is None and q.clues is None and q.coaching is None
 
 
 def test_a_scene_question_is_accepted():
-    q = Question(**base(image=PIC, spots={"A": {"x": 10, "y": 20}}, coaching={"A": "no", "C": "also no"}))
-    assert q.spots["A"].x == 10
+    q = Question(**base(image=PIC, clues=[CLUE], coaching={"A": "no", "C": "also no"}))
+    assert q.clues[0].x == 10
 
 
 @pytest.mark.parametrize("extra", [
-    {"spots": {"A": {"x": 10, "y": 20}}},                                   # spots without an image
-    {"image": PIC, "spots": {"Z": {"x": 10, "y": 20}}},                     # spot for an option that is not there
-    {"image": PIC, "spots": {"A": {"x": 101, "y": 20}}},                    # off the picture
-    {"image": PIC, "spots": {"A": {"x": 10, "y": -1}}},
+    {"clues": [CLUE]},                                                      # clues without an image
+    {"image": PIC, "clues": [dict(CLUE, x=101)]},                           # off the picture
+    {"image": PIC, "clues": [dict(CLUE, y=-1)]},
+    {"image": PIC, "clues": [CLUE, CLUE]},                                  # the same clue id twice
+    {"image": PIC, "clues": [dict(CLUE, text="  ")]},                       # empty clue text
+    {"image": PIC, "clues": [dict(CLUE, id="Bad Id")]},                     # unsafe clue id
     {"image": {"src": "/media/../secret.png", "alt": "x"}},                 # path outside /media
     {"image": {"src": "https://example.com/a.png", "alt": "x"}},            # not served by us
     {"image": {"src": "/media/room.webp", "alt": "  "}},                    # empty alt text
@@ -57,7 +60,8 @@ def test_public_quiz_marks_scene_questions_without_giving_anything_away(client):
     q1, q3 = r.json()["questions"][0], r.json()["questions"][2]
     assert q1["instant_feedback"] is True
     assert q1["image"]["src"] == "/media/scene-placeholder.svg" and q1["image"]["alt"]
-    assert set(q1["spots"]) == {"A", "B", "C"}
+    assert len(q1["clues"]) == 3 and all(c["label"] and c["text"] for c in q1["clues"])
+    assert q3["clues"] is None
     assert q3["instant_feedback"] is False and q3["image"] is None
     assert "Placeholder coaching" not in r.text  # coaching text only comes from /check
     assert '"correct"' not in r.text and "explanation" not in r.text
