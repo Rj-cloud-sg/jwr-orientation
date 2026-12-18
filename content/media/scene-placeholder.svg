@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Placeholder room illustration">
+  <rect width="800" height="450" fill="#e9eff0"/>
+  <rect y="330" width="800" height="120" fill="#cfd9da"/>
+  <rect x="60" y="60" width="150" height="130" rx="6" fill="#bcd4e0" stroke="#8aa2ad" stroke-width="4"/>
+  <rect x="300" y="250" width="200" height="14" fill="#9a8571"/>
+  <rect x="320" y="264" width="12" height="70" fill="#9a8571"/>
+  <rect x="470" y="264" width="12" height="70" fill="#9a8571"/>
+  <rect x="590" y="200" width="150" height="130" rx="10" fill="#b7c9b5"/>
+  <circle cx="165" cy="300" r="22" fill="#c9a98c"/>
+  <rect x="140" y="322" width="50" height="70" rx="12" fill="#8fa7c2"/>
+  <text x="400" y="420" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#51636b">PLACEHOLDER SCENE: a real photo of a home goes here</text>
+</svg>

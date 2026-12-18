@@ -7,14 +7,13 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from app.services.content import (
     DEFAULT_CONTENT_DIR as DEFAULT_SCENARIOS_DIR,
+    MEDIA_PATH,
     SAFE_ID,
     InvalidContentError,
     list_scenario_ids,
 )
 
 DEFAULT_MODULES_DIR = Path(__file__).resolve().parents[2] / "content" / "modules"
-# Videos are served by the app itself, so the path must stay under /media/.
-MEDIA_PATH = re.compile(r"^/media/[a-z0-9][a-z0-9._-]*$")
 TRACK_ORDER = {"orientation": 0, "training": 1}
 
 

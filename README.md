@@ -19,12 +19,14 @@ not in use, and all names, scores, and employee numbers in it are fictional.
   `content/`
 - Saved progress: finished readings and videos, unsubmitted quiz answers, and
   where to pick up; steps unlock in order, checked by the server
+- Scene questions: a picture with clickable spots, instant coaching on a wrong
+  choice, choose again (the first choice is the one graded)
 - React frontend: a hub with a progress bar per track, a module screen that
   walks through each step, the quiz with review, and the HR dashboard
 
 ## Planned (not built yet)
 
-- A scenario (scene with hotspots) as the last item of a module
+- Real scene photos, and the clue-finding practice
 - A track filter on the HR view
 - Docker Compose for the whole app, and a CI pipeline
 

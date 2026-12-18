@@ -3,8 +3,8 @@
   "title": "Placeholder scenario",
   "quiz": {
     "questions": [
-      {"id": "q1", "prompt": "Placeholder question 1?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "B", "explanation": "Placeholder explanation."},
-      {"id": "q2", "prompt": "Placeholder question 2?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "C", "explanation": "Placeholder explanation."},
+      {"id": "q1", "prompt": "Placeholder question 1?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "B", "explanation": "Placeholder explanation.", "image": {"src": "/media/scene-placeholder.svg", "alt": "Placeholder illustration of a living room with a window, a small table, an armchair and a person standing to one side."}, "spots": {"A": {"x": 18, "y": 42}, "B": {"x": 62, "y": 58}, "C": {"x": 82, "y": 55}}, "coaching": {"A": "Placeholder coaching: this choice is not the best first step.", "C": "Placeholder coaching: this choice skips something important."}},
+      {"id": "q2", "prompt": "Placeholder question 2?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "C", "explanation": "Placeholder explanation.", "image": {"src": "/media/scene-placeholder.svg", "alt": "Placeholder illustration of a living room with a window, a small table, an armchair and a person standing to one side."}, "spots": {"A": {"x": 18, "y": 42}, "B": {"x": 62, "y": 58}, "C": {"x": 28, "y": 72}}, "coaching": {"A": "Placeholder coaching: think about who needs to know.", "B": "Placeholder coaching: that could make things worse."}},
       {"id": "q3", "prompt": "Placeholder question 3?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "A", "explanation": "Placeholder explanation."},
       {"id": "q4", "prompt": "Placeholder question 4?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "B", "explanation": "Placeholder explanation."},
       {"id": "q5", "prompt": "Placeholder question 5?", "options": {"A": "Option A", "B": "Option B", "C": "Option C"}, "correct": "A", "explanation": "Placeholder explanation."}

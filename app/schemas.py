@@ -42,12 +42,34 @@ class AttemptResult(BaseModel):
     review: list[ReviewItemOut]
 
 
+class PictureOut(BaseModel):
+    src: str
+    alt: str
+
+
+class SpotOut(BaseModel):
+    x: float
+    y: float
+
+
 class PublicQuestion(BaseModel):
-    """A question as the browser may see it: no correct answer, no explanation."""
+    """A question as the browser may see it: no correct answer, no explanation, no coaching text."""
 
     id: str
     prompt: str
     options: dict[str, str]
+    image: PictureOut | None = None
+    spots: dict[str, SpotOut] | None = None
+    instant_feedback: bool = False  # True: ask /check after each choice
+
+
+class CheckRequest(BaseModel):
+    option: str
+
+
+class CheckResult(BaseModel):
+    correct: bool
+    message: str
 
 
 class PublicQuiz(BaseModel):

@@ -3,11 +3,13 @@ import json
 import re
 from pathlib import Path
 
-from pydantic import BaseModel, ValidationError, model_validator
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content" / "scenarios"
 SAFE_ID = re.compile(r"^[a-z0-9-]+$")
 DEFAULT_PASS_THRESHOLD = 0.8
+# Pictures and videos are served by the app itself, so their path must stay under /media/.
+MEDIA_PATH = re.compile(r"^/media/[a-z0-9][a-z0-9._-]*$")
 
 
 class ScenarioNotFoundError(Exception):
@@ -18,17 +20,59 @@ class InvalidContentError(Exception):
     """Raised when a content file exists but is malformed."""
 
 
+class Picture(BaseModel):
+    src: str
+    alt: str  # required: says what the scene shows, for someone who cannot see it
+
+    @model_validator(mode="after")
+    def src_must_be_under_media(self):
+        if not MEDIA_PATH.match(self.src):
+            raise ValueError("picture src must look like /media/name.webp")
+        if not self.alt.strip():
+            raise ValueError("picture alt text must not be empty")
+        return self
+
+
+class Spot(BaseModel):
+    """Where an option sits on the picture, as a percentage from the top-left corner."""
+
+    x: float = Field(ge=0, le=100)
+    y: float = Field(ge=0, le=100)
+
+
 class Question(BaseModel):
     id: str
     prompt: str
     options: dict[str, str]
     correct: str
     explanation: str
+    # Optional "scene" fields. A plain quiz question leaves them out.
+    image: Picture | None = None
+    spots: dict[str, Spot] | None = None  # option id -> where to click on the picture
+    coaching: dict[str, str] | None = None  # option id -> what to say when it is chosen wrongly
 
     @model_validator(mode="after")
     def correct_must_be_an_option(self):
         if self.correct not in self.options:
             raise ValueError(f"{self.id}: correct answer '{self.correct}' is not an option")
+        return self
+
+    @model_validator(mode="after")
+    def scene_fields_must_fit_the_options(self):
+        if self.spots is not None:
+            if self.image is None:
+                raise ValueError(f"{self.id}: spots need an image")
+            unknown = set(self.spots) - set(self.options)
+            if unknown:
+                raise ValueError(f"{self.id}: spots name options that do not exist: {sorted(unknown)}")
+        if self.coaching is not None:
+            unknown = set(self.coaching) - set(self.options)
+            if unknown:
+                raise ValueError(f"{self.id}: coaching names options that do not exist: {sorted(unknown)}")
+            wrong = set(self.options) - {self.correct}
+            missing = wrong - set(self.coaching)
+            if missing:
+                raise ValueError(f"{self.id}: every wrong option needs coaching, missing {sorted(missing)}")
         return self
 
 

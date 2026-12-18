@@ -300,6 +300,12 @@ EOF
 **Decision:** Each attempt stores a hash of the quiz it was graded against, and that version is saved once. Reviews and miss rates use it.
 **Reason:** This closes the earlier open question: editing a question later no longer changes what past reviews show.
 
+### A scene is a quiz question with a picture
+**Decision:** A question can carry a picture, a clickable spot for each option, and coaching text for each wrong option. The learner gets instant coaching on a wrong choice and chooses again; the first choice is the one that is graded and saved. Submitting still goes through the same attempt, pass rule, versioning and results as any quiz. The browser asks `/check` for one choice at a time, so the whole answer key is never sent to it.
+**Options considered:** (1) a separate scene system with its own tables and grader; (2) extend the existing quiz question with optional scene fields.
+**My reason:** Each decision only needs about four options, so it fits the existing quiz. It fits my goal better.
+**Reason:** One pass rule and one place for results cannot drift apart, and the quiz lock, versioning and HR view all keep working. The clue-finding "Tuesday" practice does not fit one answer per question, so it will be its own decision.
+
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.
@@ -310,3 +316,5 @@ EOF
 - No limit on repeated wrong login attempts.
 - No record of which HR user created a person.
 - A code reset does not end sessions that already exist, up to 60 minutes.
+- Scene questions ask the server about one choice at a time, but the server does not enforce "first choice only": someone calling the API directly could check every option and then submit the right ones. It is a practice tool, so this is accepted for the demo. A server-kept first choice is the fix if results become official.
+- The picture for a scene is a placeholder drawing until real images exist.

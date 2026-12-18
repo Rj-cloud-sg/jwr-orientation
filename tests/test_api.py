@@ -143,7 +143,8 @@ def test_quiz_endpoint_never_exposes_answers(client):
     body = r.json()
     assert len(body["questions"]) == 5
     for question in body["questions"]:
-        assert set(question) == {"id", "prompt", "options"}
+        assert {"id", "prompt", "options"} <= set(question)
+        assert not {"correct", "explanation", "coaching"} & set(question)  # nothing that gives the answer away
     assert "explanation" not in r.text
     assert '"correct"' not in r.text
 
