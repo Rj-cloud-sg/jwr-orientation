@@ -9,6 +9,7 @@ from app.main import app
 from app.models import Attempt, Learner
 from app.security import hash_access_code
 from app.services.content import answer_key, load_scenario
+from tests.helpers import unlock_orientation
 
 KEY = answer_key(load_scenario("scenario-1"))
 
@@ -36,7 +37,9 @@ def client():
 
 def login_headers(client):
     r = client.post("/login", json={"employee_number": "TEST-1", "access_code": "123456"})
-    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+    headers = {"Authorization": f"Bearer {r.json()['access_token']}"}
+    unlock_orientation(client, headers)  # the sample quiz is locked until the lesson and video are done
+    return headers
 
 
 def test_login_returns_token(client):

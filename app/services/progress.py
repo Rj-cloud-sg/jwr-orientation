@@ -26,6 +26,10 @@ class ItemLockedError(Exception):
     """An earlier item in the module is not done yet."""
 
 
+class QuizLockedError(Exception):
+    """The learner has not finished the items before this quiz."""
+
+
 class InvalidDraftError(ValueError):
     """The draft names a question or option that does not exist."""
 
@@ -225,6 +229,35 @@ def save_draft(
     row.scenario_id = scenario_id
     row.draft = dict(answers)
     db.commit()
+
+
+def ensure_quiz_unlocked(
+    db: Session,
+    learner_id: int,
+    scenario_id: str,
+    modules_dir: Path = DEFAULT_MODULES_DIR,
+    scenarios_dir: Path = DEFAULT_SCENARIOS_DIR,
+) -> None:
+    """Refuse a quiz submission if the learner has not unlocked the quiz in a module.
+
+    A scenario that appears in no module is not gated. A scenario used by several modules is open
+    if it is unlocked in at least one of them.
+    """
+    containing = [
+        m
+        for m in list_modules(modules_dir, scenarios_dir)
+        if any(i.type == "quiz" and i.scenario_id == scenario_id for i in m.items)
+    ]
+    if not containing:
+        return
+    passed = _passed_scenarios(db, learner_id, containing)
+    rows = _rows(db, learner_id)
+    for module in containing:
+        status = _status(module, passed, rows)
+        for item, state in zip(module.items, status.items):
+            if item.type == "quiz" and item.scenario_id == scenario_id and not state.locked:
+                return
+    raise QuizLockedError(scenario_id)
 
 
 def clear_drafts(db: Session, learner_id: int, scenario_id: str) -> None:

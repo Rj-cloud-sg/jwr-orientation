@@ -1,4 +1,5 @@
 from tests.test_hr_api import client  # noqa: F401  (reuse the fixture)
+from tests.helpers import unlock_orientation
 
 
 def hr_headers(client):
@@ -6,9 +7,12 @@ def hr_headers(client):
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 
-def learner_headers(client):
+def learner_headers(client, unlock=True):
     r = client.post("/login", json={"employee_number": "TEST-1", "access_code": "123456"})
-    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+    headers = {"Authorization": f"Bearer {r.json()['access_token']}"}
+    if unlock:
+        unlock_orientation(client, headers)
+    return headers
 
 
 def add(client, number="NEW-1", name="New Person", headers=None):

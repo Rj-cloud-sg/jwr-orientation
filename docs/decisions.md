@@ -289,7 +289,7 @@ EOF
 **Reason:** The job started Dec 9 on a 4-on, 3-off schedule, so a polished small version is better than a broad unfinished one.
 
 ### The server decides what is unlocked; the screen only shows it
-**Decision:** Steps in a module unlock in order, and the server refuses to mark a step done or save a quiz draft for a locked step. The screen greys locked steps out but never decides on its own.
+**Decision:** Steps in a module unlock in order, and the server refuses to mark a step done, save a quiz draft, or accept a quiz submission (409 from POST /attempts) for a locked step. The screen greys locked steps out but never decides on its own.
 **Reason:** Hiding a button is not a rule: anyone can call the API directly. Keeping the rule in one place (the progress service) also means the hub, the module screen and the HR view cannot disagree.
 
 ### Quiz answers are saved as a draft after every choice

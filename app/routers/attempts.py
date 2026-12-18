@@ -13,6 +13,7 @@ from app.services.attempts import (
 )
 from app.services.content import ScenarioNotFoundError, load_scenario
 from app.services.grading import InvalidSubmissionError
+from app.services.progress import QuizLockedError, ensure_quiz_unlocked
 from app.services.review import build_review
 
 router = APIRouter()
@@ -25,7 +26,10 @@ def create_attempt(
     learner: Learner = Depends(get_current_learner),
 ):
     try:
+        ensure_quiz_unlocked(db, learner.id, body.scenario_id)
         attempt, result = submit_attempt(db, learner.id, body.scenario_id, body.answers)
+    except QuizLockedError:
+        raise HTTPException(status_code=409, detail="Finish the lesson and video before this quiz.")
     except ScenarioNotFoundError:
         raise HTTPException(status_code=404, detail="Scenario not found")
     except InvalidSubmissionError as exc:

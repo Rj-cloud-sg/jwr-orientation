@@ -12,9 +12,11 @@ from app.services.progress import (
     InvalidDraftError,
     ItemLockedError,
     ItemNotFoundError,
+    QuizLockedError,
     WrongItemTypeError,
     all_module_statuses,
     complete_item,
+    ensure_quiz_unlocked,
     module_status,
     resume_point,
     save_draft,
@@ -214,3 +216,31 @@ def test_losing_a_row_creation_race_does_not_fail(env, monkeypatch):
     monkeypatch.setattr(db, "get", get_once_empty)
     status = complete_item(db, 1, "o-1", "read", mods, scens)  # the row exists but the first look misses it
     assert status.items[0].done
+
+
+
+def test_quiz_is_locked_until_lesson_and_video_are_done(env):
+    db, mods, scens = env
+    with pytest.raises(QuizLockedError):
+        ensure_quiz_unlocked(db, 1, "s-1", mods, scens)
+    complete_item(db, 1, "o-1", "read", mods, scens)
+    with pytest.raises(QuizLockedError):
+        ensure_quiz_unlocked(db, 1, "s-1", mods, scens)
+    complete_item(db, 1, "o-1", "vid", mods, scens)
+    ensure_quiz_unlocked(db, 1, "s-1", mods, scens)  # now open: no error
+    with pytest.raises(QuizLockedError):  # another learner has not done them
+        ensure_quiz_unlocked(db, 2, "s-1", mods, scens)
+
+
+def test_a_scenario_in_no_module_is_not_gated(env):
+    db, mods, scens = env
+    (scens / "loose.json").write_text(json.dumps(dict(SCENARIO, id="loose")))
+    ensure_quiz_unlocked(db, 1, "loose", mods, scens)
+
+
+def test_a_quiz_shared_by_two_modules_is_open_if_unlocked_in_one(env):
+    db, mods, scens = env
+    (mods / "t-2.json").write_text(json.dumps(module("t-2", "training", order=2, scenario_id="s-1")))
+    complete_item(db, 1, "t-2", "read", mods, scens)
+    complete_item(db, 1, "t-2", "vid", mods, scens)
+    ensure_quiz_unlocked(db, 1, "s-1", mods, scens)  # open through t-2, though o-1 is still locked
