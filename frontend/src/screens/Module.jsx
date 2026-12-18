@@ -86,8 +86,18 @@ export default function Module({ moduleId, startItemId, token, onHub, onExpired 
     }
   }
 
+  // Keep the screen's copy of a quiz's saved draft in step with what was just sent
+  // (or cleared), so leaving and reopening the quiz in the same visit resumes it.
+  function setDraftLocally(itemId, draft) {
+    setProgress((p) => ({
+      ...p,
+      items: p.items.map((i) => (i.item_id === itemId ? { ...i, draft } : i)),
+    }));
+  }
+
   function handleAnswersChange(answers) {
     const itemId = item.id;
+    setDraftLocally(itemId, answers);
     saving.current = saving.current
       .then(() => saveDraft(moduleId, itemId, answers, token))
       .then(() => setDraftNote("Your answers are saved."))
@@ -159,12 +169,13 @@ export default function Module({ moduleId, startItemId, token, onHub, onExpired 
         key={`${item.id}-${quizKey}`}
         scenarioId={item.scenario_id}
         token={token}
-        initialAnswers={quizKey === 0 ? status.draft ?? {} : {}}
+        initialAnswers={status.draft ?? {}}
         onAnswersChange={handleAnswersChange}
         saveNote={draftNote}
         onDone={(res) => {
           setResult(res);
           setDraftNote("");
+          setDraftLocally(item.id, null); // submitting clears the saved draft on the server
           refreshProgress();
         }}
         onCancel={backToList}
