@@ -9,6 +9,7 @@ from app.main import app
 from app.models import HrUser, Learner
 from app.security import hash_access_code
 from app.services.content import answer_key, load_scenario
+from tests.helpers import unlock_orientation
 
 KEY = answer_key(load_scenario("scenario-1"))
 
@@ -33,9 +34,12 @@ def client():
     app.dependency_overrides.clear()
 
 
-def learner_headers(client):
+def learner_headers(client, unlock=True):
     r = client.post("/login", json={"employee_number": "TEST-1", "access_code": "123456"})
-    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+    headers = {"Authorization": f"Bearer {r.json()['access_token']}"}
+    if unlock:
+        unlock_orientation(client, headers)
+    return headers
 
 
 def hr_headers(client):

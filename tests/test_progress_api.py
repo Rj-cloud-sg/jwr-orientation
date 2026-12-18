@@ -17,14 +17,14 @@ def test_progress_endpoints_need_a_learner_login(client):
 
 
 def test_fresh_learner_sees_zero_progress_and_a_resume_point(client):
-    body = client.get("/me/progress", headers=learner_headers(client)).json()
+    body = client.get("/me/progress", headers=learner_headers(client, unlock=False)).json()
     (track,) = body["tracks"]
     assert (track["track"], track["quizzes_passed"], track["quizzes_total"], track["percent"]) == ("orientation", 0, 1, 0)
     assert body["resume"] == {"module_id": "orientation-1", "item_id": "welcome"}
 
 
 def test_items_must_be_finished_in_order(client):
-    h = learner_headers(client)
+    h = learner_headers(client, unlock=False)
     assert complete(client, h, "intro-video").status_code == 409
     r = complete(client, h, "welcome")
     assert r.status_code == 200
@@ -35,13 +35,13 @@ def test_items_must_be_finished_in_order(client):
 
 
 def test_unknown_module_or_item_is_404(client):
-    h = learner_headers(client)
+    h = learner_headers(client, unlock=False)
     assert client.get("/me/modules/nope/progress", headers=h).status_code == 404
     assert client.post("/me/modules/orientation-1/items/nope/complete", headers=h).status_code == 404
 
 
 def test_draft_round_trip_then_submitting_finishes_the_chapter(client):
-    h = learner_headers(client)
+    h = learner_headers(client, unlock=False)
     path = "/me/modules/orientation-1/items/check/draft"
     assert client.put(path, json={"answers": {"q1": "A"}}, headers=h).status_code == 409  # still locked
     complete(client, h, "welcome")
@@ -57,3 +57,18 @@ def test_draft_round_trip_then_submitting_finishes_the_chapter(client):
     assert detail["items"][2]["draft"] is None and detail["complete"] is True
     body = client.get("/me/progress", headers=h).json()
     assert body["tracks"][0]["percent"] == 100 and body["resume"] is None
+
+
+def test_a_locked_quiz_cannot_be_submitted(client):
+    h = learner_headers(client, unlock=False)
+    locked = client.post("/attempts", json={"scenario_id": "scenario-1", "answers": KEY}, headers=h)
+    assert locked.status_code == 409
+    assert locked.json()["detail"] == "Finish the lesson and video before this quiz."
+    (row,) = client.get("/me/results", headers=h).json()
+    assert row["attempts"] == 0  # nothing was saved
+
+    complete(client, h, "welcome")
+    assert client.post("/attempts", json={"scenario_id": "scenario-1", "answers": KEY}, headers=h).status_code == 409
+    complete(client, h, "intro-video")
+    ok = client.post("/attempts", json={"scenario_id": "scenario-1", "answers": KEY}, headers=h)
+    assert ok.status_code == 200 and ok.json()["passed"] is True
