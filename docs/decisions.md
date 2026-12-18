@@ -288,15 +288,25 @@ EOF
 **My reason:** If we get ahead of schedule we add more.
 **Reason:** The job started Dec 9 on a 4-on, 3-off schedule, so a polished small version is better than a broad unfinished one.
 
-## Open questions (updated Dec 14)
-- Content versions: the review uses the current content, so editing a question changes what past reviews show.
+### The server decides what is unlocked; the screen only shows it
+**Decision:** Steps in a module unlock in order, and the server refuses to mark a step done or save a quiz draft for a locked step. The screen greys locked steps out but never decides on its own.
+**Reason:** Hiding a button is not a rule: anyone can call the API directly. Keeping the rule in one place (the progress service) also means the hub, the module screen and the HR view cannot disagree.
+
+### Quiz answers are saved as a draft after every choice
+**Decision:** Each time a learner picks an answer, the screen saves all answers so far to the server. Coming back opens the quiz at the first unanswered question. Submitting turns the draft into an attempt and clears it.
+**Reason:** The company asked that closing the page mid-quiz keeps progress. Saving on every choice (in order, one request at a time) means at most one answer is ever lost. Passing is still worked out from attempts only, never from drafts.
+
+### Past results use the quiz version the learner took
+**Decision:** Each attempt stores a hash of the quiz it was graded against, and that version is saved once. Reviews and miss rates use it.
+**Reason:** This closes the earlier open question: editing a question later no longer changes what past reviews show.
+
+## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.
 - Will JWR treat the app as the official training record? If so, audit-grade records are a deployment requirement. Their examples say official tests are on another system.
-- Should unlocking the next item be enforced by the server or only hidden in the screen?
 
 ## Known limitations
-- A learner loses their answers if the token expires during a quiz (planned fix: saved progress).
+- If the token expires during a quiz, the learner signs in again; answers chosen before that are kept as a draft, but the answer being saved at that moment can be lost.
 - No limit on repeated wrong login attempts.
 - No record of which HR user created a person.
 - A code reset does not end sessions that already exist, up to 60 minutes.
