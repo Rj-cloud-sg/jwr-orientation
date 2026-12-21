@@ -316,6 +316,13 @@ EOF
 **My reason:** I want there to be four answer options for each scenario and question.
 **Reason:** One house format keeps the screens and the review consistent. Checking it in a test on the real files catches a bad file without forcing every test fixture to carry four options. When real questions arrive, the right answers should be spread across A to D.
 
+### A supervisor is an HR user
+**Decision:** Supervisors sign in as HR users. There is no separate supervisor role or screen. Confirmed by Ronnie on Dec 18.
+**Reason:** One staff login and one dashboard keep the demo small, and the acknowledgment and approval step only needs "an HR user approved it". If the company needs supervisors who see only their own staff, a new role will be needed later.
+
+### Automated tests on GitHub come later
+**Decision:** Tests are run by hand before every merge, and features are merged locally from a branch. A GitHub Actions workflow that runs the tests on every push will be added when there is spare time, or at the end. GitHub pull requests become worth using once it exists. Ronnie's plan, Dec 18.
+
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.

@@ -37,3 +37,10 @@ This is a caregiver orientation and training app (FastAPI + PostgreSQL + React) 
 - The pass rule exists in the Python grader and in the SQL summary. A parametrized test keeps them in agreement. New code that needs "did they pass" must reuse `hr_summary`, not copy the rule.
 - Attempts are append-only. Best score, latest score, badge, and "chapter passed" are derived at read time. Never store derived values that can drift from the attempts.
 - Quiz answer keys live only in content files and snapshots and are never sent to learners before they submit.
+
+## Git workflow
+
+- Feature work (several files, a new feature, a migration, anything about login, or work that takes more than one sitting) goes on a branch. Merge it locally with `git merge --ff-only` once the tests pass, then push `main`.
+- Small fixes, docs and journal edits can go straight to `main`, with the tests green first.
+- Open a GitHub pull request when someone or something else reviews the change, or once CI exists.
+- Show the diff and the test counts before every commit. Ronnie runs `git push` himself.
