@@ -143,7 +143,7 @@ export default function Module({ moduleId, startItemId, token, onHub, onExpired 
           })}
         </ol>
         {module.items.some((it) => statusOf(it.id).locked) && (
-          <p className="note">Steps unlock in order. Finish the one above to open the next.</p>
+          <p className="note">Steps unlock in order. Finish the earlier steps and chapters to open the next.</p>
         )}
         <button type="button" className="secondary" onClick={onHub}>Back to home</button>
       </main>

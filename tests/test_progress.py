@@ -240,7 +240,36 @@ def test_a_scenario_in_no_module_is_not_gated(env):
 
 def test_a_quiz_shared_by_two_modules_is_open_if_unlocked_in_one(env):
     db, mods, scens = env
-    (mods / "t-2.json").write_text(json.dumps(module("t-2", "training", order=2, scenario_id="s-1")))
-    complete_item(db, 1, "t-2", "read", mods, scens)
-    complete_item(db, 1, "t-2", "vid", mods, scens)
-    ensure_quiz_unlocked(db, 1, "s-1", mods, scens)  # open through t-2, though o-1 is still locked
+    (mods / "t-0.json").write_text(json.dumps(module("t-0", "training", order=0, scenario_id="s-1")))
+    complete_item(db, 1, "t-0", "read", mods, scens)
+    complete_item(db, 1, "t-0", "vid", mods, scens)
+    ensure_quiz_unlocked(db, 1, "s-1", mods, scens)  # open through t-0, though o-1 is still locked
+
+
+def test_a_chapter_is_locked_until_the_earlier_chapters_in_its_track_are_done(env):
+    db, mods, scens = env
+    (scens / "s-3.json").write_text(json.dumps(dict(SCENARIO, id="s-3")))
+    (mods / "o-2.json").write_text(json.dumps(module("o-2", order=2, scenario_id="s-3")))
+
+    def second(learner_id=1):
+        return module_status(db, learner_id, "o-2", mods, scens)
+
+    assert all(item.locked for item in second().items)  # even the first lesson is locked
+    with pytest.raises(ItemLockedError):
+        complete_item(db, 1, "o-2", "read", mods, scens)
+    with pytest.raises(ItemLockedError):
+        save_draft(db, 1, "o-2", "quiz", {"q0": "A"}, mods, scens)
+    with pytest.raises(QuizLockedError):
+        ensure_quiz_unlocked(db, 1, "s-3", mods, scens)
+
+    complete_item(db, 1, "o-1", "read", mods, scens)
+    complete_item(db, 1, "o-1", "vid", mods, scens)
+    assert all(item.locked for item in second().items)  # chapter 1's quiz is not passed yet
+    passing_attempt(db, 1)
+    assert flags(second()) == [("read", False, False), ("vid", False, True), ("quiz", False, True)]
+    assert all(item.locked for item in second(learner_id=2).items)  # another learner has not finished chapter 1
+
+
+def test_the_tracks_do_not_lock_each_other_yet(env):
+    db, mods, scens = env
+    assert flags(module_status(db, 1, "t-1", mods, scens))[0] == ("read", False, False)

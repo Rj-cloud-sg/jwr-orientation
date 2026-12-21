@@ -52,7 +52,7 @@ def check_question_choice(
         ensure_quiz_unlocked(db, learner.id, scenario_id)  # no probing answers before the quiz is open
         result = check_choice(scenario, question_id, body.option)
     except QuizLockedError:
-        raise HTTPException(status_code=409, detail="Finish the lesson and video before this quiz.")
+        raise HTTPException(status_code=409, detail="Finish the earlier steps before this quiz.")
     except UnknownQuestionError:
         raise HTTPException(status_code=404, detail="Question not found")
     except NoInstantFeedbackError:

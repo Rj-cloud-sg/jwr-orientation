@@ -65,7 +65,7 @@ def test_a_locked_quiz_cannot_be_submitted(client):
     h = learner_headers(client, unlock=False)
     locked = client.post("/attempts", json={"scenario_id": "scenario-1", "answers": KEY}, headers=h)
     assert locked.status_code == 409
-    assert locked.json()["detail"] == "Finish the lesson and video before this quiz."
+    assert locked.json()["detail"] == "Finish the earlier steps before this quiz."
     assert all(row["attempts"] == 0 for row in client.get("/me/results", headers=h).json())  # nothing was saved
 
     complete(client, h, "welcome")

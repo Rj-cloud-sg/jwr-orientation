@@ -336,6 +336,13 @@ EOF
 **Reason:** No grading code changes, so it can ship quickly and is covered by the existing tests. The cost is that the system does not know the quiz is "final": nothing yet stops a learner from opening it before the other chapters, and everyone sees the same 10 questions.
 **Planned later:** Option 2, and a server-enforced rule that the final unlocks only after the other orientation modules are done. The same rule will be needed for the acknowledgment and supervisor approval before training.
 
+### Chapters unlock in order within a track
+**Decision:** A chapter (module) is locked until every earlier chapter in the same track is complete: its lessons and videos done and its quizzes passed. "Earlier" means a lower `order` in the module files. The server works this out from the learner's progress each time; nothing new is stored. The lesson, video, draft-saving, quiz-submission and instant-check rules all go through the same status function, so they all enforce it. This is what keeps the final assessment closed until chapter 1 is passed. The two tracks do not lock each other yet.
+**Options considered:** (A) chapters unlock in order within a track, worked out from `order`; (B) each module lists the modules it requires in its content file.
+**My reason:** Option A, for the reason given when the options were presented: it is the smaller change, and every existing check already goes through one status function, so lessons, videos, drafts and quiz attempts all enforce the new rule without separate code.
+**Reason:** A hole in A cannot hide, because order is the only rule. The cost is that it is strict: if JWR wants chapters in any order, with only the final last, this must change. The assumption "orientation chapters go in order" is not yet confirmed with JWR.
+**Planned later:** Option B (`requires` lists in module files) if the company wants free order; the unlock from orientation to training, which also needs the acknowledgment and the supervisor approval record.
+
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.
@@ -346,6 +353,6 @@ EOF
 - No limit on repeated wrong login attempts.
 - No record of which HR user created a person.
 - A code reset does not end sessions that already exist, up to 60 minutes.
-- The final assessment can be opened before the earlier chapters are finished; only items inside one module lock each other today.
+- The orientation and training tracks do not lock each other yet: training chapters can be opened before orientation is finished.
 - Scene questions ask the server about one choice at a time, but the server does not enforce "first choice only": someone calling the API directly could check every option and then submit the right ones. It is a practice tool, so this is accepted for the demo. A server-kept first choice is the fix if results become official.
 - The picture for a scene is a placeholder drawing until real images exist.

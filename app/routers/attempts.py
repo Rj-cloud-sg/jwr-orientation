@@ -29,7 +29,7 @@ def create_attempt(
         ensure_quiz_unlocked(db, learner.id, body.scenario_id)
         attempt, result = submit_attempt(db, learner.id, body.scenario_id, body.answers)
     except QuizLockedError:
-        raise HTTPException(status_code=409, detail="Finish the lesson and video before this quiz.")
+        raise HTTPException(status_code=409, detail="Finish the earlier steps before this quiz.")
     except ScenarioNotFoundError:
         raise HTTPException(status_code=404, detail="Scenario not found")
     except InvalidSubmissionError as exc:

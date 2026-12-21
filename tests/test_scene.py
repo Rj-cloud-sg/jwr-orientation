@@ -92,7 +92,7 @@ def test_check_needs_a_login(client):
 
 def test_check_is_refused_while_the_quiz_is_locked(client):
     r = client.post(CHECK.format(q="q1"), json={"option": "A"}, headers=learner_headers(client, unlock=False))
-    assert r.status_code == 409 and r.json()["detail"] == "Finish the lesson and video before this quiz."
+    assert r.status_code == 409 and r.json()["detail"] == "Finish the earlier steps before this quiz."
 
 
 def test_check_refuses_bad_requests(client):

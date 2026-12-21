@@ -85,7 +85,13 @@ def _passed_scenarios(db: Session, learner_id: int, modules: Sequence[Module]) -
     return {row.scenario_id for row in hr_summary(db, ids, learner_id=learner_id) if row.passed}
 
 
-def _status(module: Module, passed: set[str], rows: dict[tuple[str, str], ItemProgress]) -> ModuleStatus:
+def _status(
+    module: Module,
+    passed: set[str],
+    rows: dict[tuple[str, str], ItemProgress],
+    module_locked: bool = False,
+) -> ModuleStatus:
+    """One chapter's status. `module_locked` means an earlier chapter in the track is not finished yet."""
     statuses = []
     earlier_all_done = True  # an item unlocks only when everything before it is done
     for item in module.items:
@@ -95,7 +101,7 @@ def _status(module: Module, passed: set[str], rows: dict[tuple[str, str], ItemPr
         else:
             done = row is not None and row.completed_at is not None
         draft = row.draft if (item.type == "quiz" and row and isinstance(row.draft, dict)) else None
-        statuses.append(ItemStatus(item.id, item.type, item.title, done, not earlier_all_done, draft))
+        statuses.append(ItemStatus(item.id, item.type, item.title, done, module_locked or not earlier_all_done, draft))
         earlier_all_done = earlier_all_done and done
     quizzes = [s for s in statuses if s.type == "quiz"]
     return ModuleStatus(
@@ -117,16 +123,30 @@ def _rows(db: Session, learner_id: int) -> dict[tuple[str, str], ItemProgress]:
     return {(r.module_id, r.item_id): r for r in found}
 
 
+def _statuses(db: Session, learner_id: int, modules: Sequence[Module]) -> list[ModuleStatus]:
+    """Every chapter's status. A chapter is locked until all earlier chapters in its track are complete.
+
+    `modules` must already be in order (list_modules does that). The tracks do not lock each other here.
+    """
+    passed = _passed_scenarios(db, learner_id, modules)
+    rows = _rows(db, learner_id)
+    statuses = []
+    earlier_done: dict[str, bool] = {}  # track -> every chapter so far in that track is complete
+    for module in modules:
+        open_now = earlier_done.get(module.track, True)
+        status = _status(module, passed, rows, module_locked=not open_now)
+        statuses.append(status)
+        earlier_done[module.track] = open_now and status.complete
+    return statuses
+
+
 def all_module_statuses(
     db: Session,
     learner_id: int,
     modules_dir: Path = DEFAULT_MODULES_DIR,
     scenarios_dir: Path = DEFAULT_SCENARIOS_DIR,
 ) -> list[ModuleStatus]:
-    modules = list_modules(modules_dir, scenarios_dir)
-    passed = _passed_scenarios(db, learner_id, modules)
-    rows = _rows(db, learner_id)
-    return [_status(m, passed, rows) for m in modules]
+    return _statuses(db, learner_id, list_modules(modules_dir, scenarios_dir))
 
 
 def module_status(
@@ -136,8 +156,8 @@ def module_status(
     modules_dir: Path = DEFAULT_MODULES_DIR,
     scenarios_dir: Path = DEFAULT_SCENARIOS_DIR,
 ) -> ModuleStatus:
-    module = load_module(module_id, modules_dir, scenarios_dir)  # raises UnknownModuleError
-    return _status(module, _passed_scenarios(db, learner_id, [module]), _rows(db, learner_id))
+    load_module(module_id, modules_dir, scenarios_dir)  # raises UnknownModuleError
+    return next(s for s in all_module_statuses(db, learner_id, modules_dir, scenarios_dir) if s.module_id == module_id)
 
 
 def track_statuses(statuses: Sequence[ModuleStatus]) -> list[TrackStatus]:
@@ -214,7 +234,7 @@ def save_draft(
 ) -> None:
     """Remember a learner's unsubmitted quiz answers so they can come back to them."""
     module = load_module(module_id, modules_dir, scenarios_dir)
-    status = _status(module, _passed_scenarios(db, learner_id, [module]), _rows(db, learner_id))
+    status = module_status(db, learner_id, module_id, modules_dir, scenarios_dir)
     item = _find_item(status, item_id)
     if item.type != "quiz":
         raise WrongItemTypeError("Only quizzes have drafts.")
@@ -240,20 +260,16 @@ def ensure_quiz_unlocked(
 ) -> None:
     """Refuse a quiz submission if the learner has not unlocked the quiz in a module.
 
+    A quiz is unlocked when the items before it in its chapter are done and every earlier chapter in
+    the track is complete.
+
     A scenario that appears in no module is not gated. A scenario used by several modules is open
     if it is unlocked in at least one of them.
     """
-    containing = [
-        m
-        for m in list_modules(modules_dir, scenarios_dir)
-        if any(i.type == "quiz" and i.scenario_id == scenario_id for i in m.items)
-    ]
-    if not containing:
+    modules = list_modules(modules_dir, scenarios_dir)
+    if not any(i.type == "quiz" and i.scenario_id == scenario_id for m in modules for i in m.items):
         return
-    passed = _passed_scenarios(db, learner_id, containing)
-    rows = _rows(db, learner_id)
-    for module in containing:
-        status = _status(module, passed, rows)
+    for module, status in zip(modules, _statuses(db, learner_id, modules)):
         for item, state in zip(module.items, status.items):
             if item.type == "quiz" and item.scenario_id == scenario_id and not state.locked:
                 return

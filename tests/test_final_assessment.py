@@ -1,8 +1,15 @@
 from app.services.content import answer_key, load_scenario, pass_threshold
 from app.services.modules import list_modules
-from tests.test_hr_api import client, learner_headers  # noqa: F401
+from tests.test_hr_api import KEY, client, learner_headers  # noqa: F401
 
 FINAL = "final-assessment"
+FINAL_LOCKED = "Finish the earlier steps before this quiz."
+
+
+def pass_chapter_one(client, headers):
+    """Chapter 1 needs its lesson and video (learner_headers does those) and a passed quiz."""
+    r = client.post("/attempts", json={"scenario_id": "scenario-1", "answers": KEY}, headers=headers)
+    assert r.status_code == 200 and r.json()["passed"] is True
 
 
 def answers_with(wrong: int) -> dict[str, str]:
@@ -33,8 +40,28 @@ def submit(client, headers, wrong):
     return r.json()
 
 
+def test_the_final_is_locked_until_chapter_one_is_passed(client):
+    h = learner_headers(client)  # lesson and video done, quiz not yet passed
+    r = client.post("/attempts", json={"scenario_id": FINAL, "answers": answers_with(0)}, headers=h)
+    assert r.status_code == 409 and r.json()["detail"] == FINAL_LOCKED
+    draft = client.put("/me/modules/orientation-2/items/final/draft", json={"answers": {"q1": "A"}}, headers=h)
+    assert draft.status_code == 409
+    results = {row["scenario_id"]: row for row in client.get("/me/results", headers=h).json()}
+    assert results[FINAL]["attempts"] == 0  # nothing was saved
+
+    def final_locked():
+        detail = client.get("/me/modules/orientation-2/progress", headers=h).json()
+        return [item["locked"] for item in detail["items"]]
+
+    assert final_locked() == [True]
+    pass_chapter_one(client, h)
+    assert final_locked() == [False]
+    assert submit(client, h, wrong=0)["passed"] is True
+
+
 def test_seven_of_ten_does_not_pass_and_eight_does(client):
     h = learner_headers(client)
+    pass_chapter_one(client, h)
     assert submit(client, h, wrong=3)["passed"] is False  # 7 right
     assert submit(client, h, wrong=2)["passed"] is True  # 8 right
     assert submit(client, h, wrong=0)["passed"] is True  # 10 right
