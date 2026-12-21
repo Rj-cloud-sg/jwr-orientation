@@ -61,6 +61,21 @@ describe("HR dashboard", () => {
     expect(calls.find((c) => c.url === "/hr/summary").headers.Authorization).toBe("Bearer hr-tok");
   });
 
+  it("asks the server for one track and shows only what it returns", async () => {
+    backend({ "GET /hr/summary?track=training": () => ({ body: [ROWS[0]] }) });
+    const user = userEvent.setup();
+    await openDashboard(user);
+    expect(await screen.findByText("New Person")).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText("Track"), "training");
+    await vi.waitFor(() => expect(screen.queryByText("New Person")).not.toBeInTheDocument());
+    expect(screen.getByText("Done Person")).toBeInTheDocument();
+    expect(calls.some((c) => c.url === "/hr/summary?track=training")).toBe(true);
+
+    await user.selectOptions(screen.getByLabelText("Track"), "");
+    expect(await screen.findByText("New Person")).toBeInTheDocument(); // back to every track
+  });
+
   it("adds a person and shows the code once", async () => {
     backend();
     const user = userEvent.setup();

@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -26,7 +26,10 @@ class SummaryRow:
 
 
 def hr_summary(
-    db: Session, scenario_ids: Sequence[str] = (), learner_id: int | None = None
+    db: Session,
+    scenario_ids: Sequence[str] = (),
+    learner_id: int | None = None,
+    limit_to: Collection[str] | None = None,
 ) -> list[SummaryRow]:
     """One row per learner and scenario, worked out by the database from the attempt rows.
 
@@ -40,6 +43,7 @@ def hr_summary(
     has to take it.
 
     Pass `learner_id` to get only that learner's rows (used for a learner's own results).
+    Pass `limit_to` to count only attempts at those scenarios (used for the track filter).
     """
     # Cast to a decimal first: in SQL, 4 / 5 on two integers can come out as 0.
     ratio = cast(Attempt.correct, Float) / Attempt.total
@@ -62,6 +66,8 @@ def hr_summary(
     )
     if learner_id is not None:
         ranked_query = ranked_query.where(Attempt.learner_id == learner_id)
+    if limit_to is not None:
+        ranked_query = ranked_query.where(Attempt.scenario_id.in_(limit_to))
     ranked = ranked_query.cte("ranked")
 
     # Step 2: collapse to one row per learner and scenario.

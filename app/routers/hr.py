@@ -16,6 +16,7 @@ from app.security import create_token
 from app.services.content import ScenarioNotFoundError, list_scenario_ids, load_scenario
 from app.services.hr import hr_summary
 from app.services.hr_auth import authenticate_hr
+from app.services.modules import Track, scenario_ids_in_track
 from app.services.question_stats import question_stats
 from app.services.learners import (
     LearnerExistsError,
@@ -36,8 +37,18 @@ def hr_login(body: HrLoginRequest, db: Session = Depends(get_db)):
 
 
 @router.get("/summary", response_model=list[SummaryRowOut])
-def read_summary(db: Session = Depends(get_db), hr_user: HrUser = Depends(get_current_hr)):
-    return [SummaryRowOut.model_validate(row) for row in hr_summary(db, list_scenario_ids())]
+def read_summary(
+    track: Track | None = None,
+    db: Session = Depends(get_db),
+    hr_user: HrUser = Depends(get_current_hr),
+):
+    if track is None:
+        rows = hr_summary(db, list_scenario_ids())
+    else:
+        # Only the scenarios that belong to this track, in the rows and in the not-started list.
+        ids = scenario_ids_in_track(track)
+        rows = hr_summary(db, ids, limit_to=ids)
+    return [SummaryRowOut.model_validate(row) for row in rows]
 
 
 def _with_code(learner, code: str, response: Response) -> NewAccessCodeOut:

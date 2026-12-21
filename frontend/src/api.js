@@ -56,7 +56,9 @@ export const submitAttempt = (scenarioId, answers, token) =>
     token,
   });
 
-export const getSummary = (token) => request("/hr/summary", { token });
+// track is "orientation", "training", or empty for everything. The server does the filtering.
+export const getSummary = (token, track = "") =>
+  request(track ? `/hr/summary?track=${encodeURIComponent(track)}` : "/hr/summary", { token });
 
 export const addLearner = (employee_number, full_name, token) =>
   request("/hr/learners", { method: "POST", body: { employee_number, full_name }, token });

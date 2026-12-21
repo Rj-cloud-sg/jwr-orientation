@@ -8,6 +8,7 @@ import CodeReveal from "./CodeReveal.jsx";
 export default function HrDashboard({ token, onLogout, onExpired }) {
   const [tab, setTab] = useState("results");
   const [rows, setRows] = useState(null);
+  const [track, setTrack] = useState(""); // "" = every track
   const [error, setError] = useState("");
   const [reveal, setReveal] = useState(null);
 
@@ -20,8 +21,8 @@ export default function HrDashboard({ token, onLogout, onExpired }) {
   );
 
   const refresh = useCallback(
-    () => getSummary(token).then(setRows).catch(fail),
-    [token, fail]
+    () => getSummary(token, track).then(setRows).catch(fail),
+    [token, track, fail]
   );
 
   useEffect(() => {
@@ -79,6 +80,19 @@ export default function HrDashboard({ token, onLogout, onExpired }) {
 
       {reveal && <CodeReveal {...reveal} onDismiss={() => setReveal(null)} />}
       {error && <p role="alert" className="error">{error}</p>}
+
+      {tab === "results" && (
+        <p>
+          <label>
+            Track{" "}
+            <select value={track} onChange={(e) => setTrack(e.target.value)}>
+              <option value="">All tracks</option>
+              <option value="orientation">Orientation</option>
+              <option value="training">Training</option>
+            </select>
+          </label>
+        </p>
+      )}
 
       {tab === "results" &&
         (rows ? <ResultsTable rows={rows} onReset={handleReset} /> : !error && <p>Loading...</p>)}

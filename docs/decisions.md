@@ -323,6 +323,12 @@ EOF
 ### Automated tests on GitHub come later
 **Decision:** Tests are run by hand before every merge, and features are merged locally from a branch. A GitHub Actions workflow that runs the tests on every push will be added when there is spare time, or at the end. GitHub pull requests become worth using once it exists. Ronnie's plan, Dec 18.
 
+### The track filter runs on the server
+**Decision:** The HR results can be limited to one track with `GET /hr/summary?track=orientation` (or `training`). The server works out which scenarios belong to that track from the module files and returns only their rows, including the "not started" rows. A scenario used in both tracks appears under both. With no track, every row comes back as before. The dashboard has a Track dropdown that asks the server again.
+**Options considered:** (1) the server filters; (2) every row carries its tracks and the browser filters.
+**My reason:** It is the stronger choice for data integrity: the server decides which data belongs where and returns only that.
+**Reason:** The rule "which results belong to this track" lives in one tested place, and a later export or training record can reuse it. The cost is one more request when the dropdown changes.
+
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.

@@ -14,6 +14,7 @@ from app.services.content import (
 )
 
 DEFAULT_MODULES_DIR = Path(__file__).resolve().parents[2] / "content" / "modules"
+Track = Literal["orientation", "training"]
 TRACK_ORDER = {"orientation": 0, "training": 1}
 
 
@@ -54,7 +55,7 @@ Item = Annotated[Union[Lesson, Video, QuizItem], Field(discriminator="type")]
 
 class Module(BaseModel):
     id: str
-    track: Literal["orientation", "training"]
+    track: Track
     title: str
     order: int
     items: list[Item] = Field(min_length=1)
@@ -105,3 +106,20 @@ def list_modules(
     stems = sorted(p.stem for p in modules_dir.glob("*.json") if SAFE_ID.match(p.stem))
     modules = [load_module(s, modules_dir, scenarios_dir) for s in stems]
     return sorted(modules, key=lambda m: (TRACK_ORDER[m.track], m.order, m.id))
+
+
+def scenario_ids_in_track(
+    track: Track,
+    modules_dir: Path = DEFAULT_MODULES_DIR,
+    scenarios_dir: Path = DEFAULT_SCENARIOS_DIR,
+) -> list[str]:
+    """The quiz scenarios that belong to a track, from its modules. A scenario used by modules in both tracks
+    belongs to both."""
+    ids = {
+        item.scenario_id
+        for module in list_modules(modules_dir, scenarios_dir)
+        if module.track == track
+        for item in module.items
+        if item.type == "quiz"
+    }
+    return sorted(ids)
