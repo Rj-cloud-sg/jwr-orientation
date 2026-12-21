@@ -83,7 +83,9 @@ def test_hr_summary_shows_what_learners_submitted(client):
         client.post("/attempts", json={"scenario_id": "scenario-1", "answers": answers}, headers=headers)
     r = client.get("/hr/summary", headers=hr_headers(client))
     assert r.status_code == 200
-    (row,) = r.json()
+    rows = {row["scenario_id"]: row for row in r.json()}
+    row = rows["scenario-1"]
+    assert rows["final-assessment"]["started"] is False  # the final quiz is listed too, not started
     assert row["employee_number"] == "TEST-1"
     assert row["attempts"] == 2
     assert (row["best_correct"], row["latest_correct"]) == (5, 4)

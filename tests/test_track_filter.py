@@ -97,8 +97,8 @@ def test_orientation_shows_the_orientation_quiz_and_no_track_shows_everything(cl
     h = hr_headers(client)
     everything = client.get("/hr/summary", headers=h).json()
     orientation = client.get("/hr/summary?track=orientation", headers=h).json()
-    assert [r["scenario_id"] for r in orientation] == ["scenario-1"]
-    assert orientation == everything  # with only one scenario, the two views agree
+    assert [r["scenario_id"] for r in orientation] == ["final-assessment", "scenario-1"]
+    assert orientation == everything  # both shipped quizzes are orientation, so the two views agree
 
 
 def test_rows_for_scenarios_outside_the_track_are_left_out(client, monkeypatch):

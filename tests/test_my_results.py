@@ -29,15 +29,15 @@ def test_learner_filter_returns_only_that_learners_rows():
 def test_my_results_before_any_attempt_shows_not_started(client):
     r = client.get("/me/results", headers=learner_headers(client))
     assert r.status_code == 200
-    (row,) = r.json()
-    assert row["started"] is False and row["attempts"] == 0
+    assert {row["scenario_id"] for row in r.json()} == {"scenario-1", "final-assessment"}
+    assert all(row["started"] is False and row["attempts"] == 0 for row in r.json())
 
 
 def test_my_results_after_attempts_shows_best_latest_and_badge(client):
     headers = learner_headers(client)
     for answers in (KEY, dict(KEY, q5="C")):
         client.post("/attempts", json={"scenario_id": "scenario-1", "answers": answers}, headers=headers)
-    (row,) = client.get("/me/results", headers=headers).json()
+    row = next(r for r in client.get("/me/results", headers=headers).json() if r["scenario_id"] == "scenario-1")
     assert (row["best_correct"], row["latest_correct"], row["attempts"]) == (5, 4, 2)
     assert row["passed"] is True and row["perfect"] is True
 

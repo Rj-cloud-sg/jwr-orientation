@@ -329,6 +329,13 @@ EOF
 **My reason:** It is the stronger choice for data integrity: the server decides which data belongs where and returns only that.
 **Reason:** The rule "which results belong to this track" lives in one tested place, and a later export or training record can reuse it. The cost is one more request when the dropdown changes.
 
+### The final assessment is one more quiz
+**Decision:** The final assessment is an ordinary scenario file (`final-assessment`, 10 questions, `pass_correct: 8`, so the pass mark is 0.8) referenced by a quiz item in the last orientation module (`orientation-2`). It uses the same grader, attempts, quiz lock, saved drafts and HR rows as every other quiz. Its content is placeholder text.
+**Options considered:** (1) an ordinary scenario; (2) a dedicated final-assessment item that draws questions from several scenarios, possibly at random, with its own lock across modules.
+**My reason:** Option 1 for now; Option 2 should be added later.
+**Reason:** No grading code changes, so it can ship quickly and is covered by the existing tests. The cost is that the system does not know the quiz is "final": nothing yet stops a learner from opening it before the other chapters, and everyone sees the same 10 questions.
+**Planned later:** Option 2, and a server-enforced rule that the final unlocks only after the other orientation modules are done. The same rule will be needed for the acknowledgment and supervisor approval before training.
+
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.
@@ -339,5 +346,6 @@ EOF
 - No limit on repeated wrong login attempts.
 - No record of which HR user created a person.
 - A code reset does not end sessions that already exist, up to 60 minutes.
+- The final assessment can be opened before the earlier chapters are finished; only items inside one module lock each other today.
 - Scene questions ask the server about one choice at a time, but the server does not enforce "first choice only": someone calling the API directly could check every option and then submit the right ones. It is a practice tool, so this is accepted for the demo. A server-kept first choice is the fix if results become official.
 - The picture for a scene is a placeholder drawing until real images exist.

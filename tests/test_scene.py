@@ -83,8 +83,7 @@ def test_the_right_choice_gets_the_explanation(client):
 def test_check_does_not_save_an_attempt(client):
     h = learner_headers(client)
     client.post(CHECK.format(q="q1"), json={"option": "B"}, headers=h)
-    (row,) = client.get("/me/results", headers=h).json()
-    assert row["attempts"] == 0
+    assert all(row["attempts"] == 0 for row in client.get("/me/results", headers=h).json())
 
 
 def test_check_needs_a_login(client):

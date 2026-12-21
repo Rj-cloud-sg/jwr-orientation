@@ -1,0 +1,129 @@
+{
+  "id": "final-assessment",
+  "title": "Final assessment (sample content)",
+  "pass_correct": 8,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Placeholder final question 1?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "B",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q2",
+        "prompt": "Placeholder final question 2?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "D",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q3",
+        "prompt": "Placeholder final question 3?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "A",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q4",
+        "prompt": "Placeholder final question 4?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "C",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q5",
+        "prompt": "Placeholder final question 5?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "B",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q6",
+        "prompt": "Placeholder final question 6?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "A",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q7",
+        "prompt": "Placeholder final question 7?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "D",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q8",
+        "prompt": "Placeholder final question 8?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "C",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q9",
+        "prompt": "Placeholder final question 9?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "A",
+        "explanation": "Placeholder explanation."
+      },
+      {
+        "id": "q10",
+        "prompt": "Placeholder final question 10?",
+        "options": {
+          "A": "Placeholder option A",
+          "B": "Placeholder option B",
+          "C": "Placeholder option C",
+          "D": "Placeholder option D"
+        },
+        "correct": "B",
+        "explanation": "Placeholder explanation."
+      }
+    ]
+  }
+}

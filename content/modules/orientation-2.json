@@ -1,0 +1,14 @@
+{
+  "id": "orientation-2",
+  "track": "orientation",
+  "title": "Final assessment (sample content)",
+  "order": 2,
+  "items": [
+    {
+      "id": "final",
+      "type": "quiz",
+      "title": "Final assessment",
+      "scenario_id": "final-assessment"
+    }
+  ]
+}
