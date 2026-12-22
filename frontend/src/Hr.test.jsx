@@ -76,6 +76,51 @@ describe("HR dashboard", () => {
     expect(await screen.findByText("New Person")).toBeInTheDocument(); // back to every track
   });
 
+  it("lists who is waiting for review and approves one", async () => {
+    let waiting = [{ learner_id: 1, employee_number: "E-1", full_name: "Done Person", acknowledged_at: "2026-12-21T15:00:00Z" }];
+    backend({
+      "GET /hr/signoffs": () => ({ body: waiting }),
+      "POST /hr/learners/1/signoff/approve": () => { waiting = []; return { body: { state: "approved" } }; },
+    });
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await user.click(screen.getByRole("tab", { name: "Reviews" }));
+    expect(await screen.findByText("Done Person")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Approve Done Person" }));
+    expect(await screen.findByText("No one is waiting for review.")).toBeInTheDocument();
+    const post = calls.find((c) => c.url === "/hr/learners/1/signoff/approve");
+    expect(post.method).toBe("POST");
+    expect(post.headers.Authorization).toBe("Bearer hr-tok");
+  });
+
+  it("sends a waiting person for coaching", async () => {
+    let waiting = [{ learner_id: 1, employee_number: "E-1", full_name: null, acknowledged_at: "2026-12-21T15:00:00Z" }];
+    backend({
+      "GET /hr/signoffs": () => ({ body: waiting }),
+      "POST /hr/learners/1/signoff/coaching": () => { waiting = []; return { body: { state: "coaching" } }; },
+    });
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await user.click(screen.getByRole("tab", { name: "Reviews" }));
+    await user.click(await screen.findByRole("button", { name: "Send E-1 for coaching" })); // no name: uses the number
+    expect(await screen.findByText("No one is waiting for review.")).toBeInTheDocument();
+    expect(calls.some((c) => c.url === "/hr/learners/1/signoff/coaching" && c.method === "POST")).toBe(true);
+  });
+
+  it("shows the server's message and refreshes when a review is refused", async () => {
+    backend({
+      "GET /hr/signoffs": () => ({ body: [{ learner_id: 1, employee_number: "E-1", full_name: "Done Person", acknowledged_at: "2026-12-21T15:00:00Z" }] }),
+      "POST /hr/learners/1/signoff/approve": () => ({ status: 409, body: { detail: "This learner is not waiting for review." } }),
+    });
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await user.click(screen.getByRole("tab", { name: "Reviews" }));
+    await user.click(await screen.findByRole("button", { name: "Approve Done Person" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("This learner is not waiting for review.");
+    expect(calls.filter((c) => c.url === "/hr/signoffs").length).toBe(2); // loaded again after the refusal
+  });
+
   it("adds a person and shows the code once", async () => {
     backend();
     const user = userEvent.setup();

@@ -9,8 +9,10 @@ from app.schemas import (
     HrLoginRequest,
     NewAccessCodeOut,
     QuestionStatOut,
+    SignoffStateOut,
     SummaryRowOut,
     TokenResponse,
+    WaitingReviewOut,
 )
 from app.security import create_token
 from app.services.content import ScenarioNotFoundError, list_scenario_ids, load_scenario
@@ -18,6 +20,7 @@ from app.services.hr import hr_summary
 from app.services.hr_auth import authenticate_hr
 from app.services.modules import Track, scenario_ids_in_track
 from app.services.question_stats import question_stats
+from app.services.signoff import WrongStepError, approve, request_coaching, waiting_reviews
 from app.services.learners import (
     LearnerExistsError,
     LearnerNotFoundError,
@@ -100,3 +103,29 @@ def read_question_stats(
     except ScenarioNotFoundError:
         raise HTTPException(status_code=404, detail="Scenario not found")
     return [QuestionStatOut.model_validate(stat) for stat in question_stats(db, scenario)]
+
+
+@router.get("/signoffs", response_model=list[WaitingReviewOut])
+def read_waiting_signoffs(db: Session = Depends(get_db), hr_user: HrUser = Depends(get_current_hr)):
+    """Learners who have acknowledged orientation and are waiting for a review."""
+    return [WaitingReviewOut.model_validate(row) for row in waiting_reviews(db)]
+
+
+@router.post("/learners/{learner_id}/signoff/approve", response_model=SignoffStateOut)
+def approve_signoff(learner_id: int, db: Session = Depends(get_db), hr_user: HrUser = Depends(get_current_hr)):
+    try:
+        return SignoffStateOut(state=approve(db, learner_id, hr_user))
+    except LearnerNotFoundError:
+        raise HTTPException(status_code=404, detail="Learner not found")
+    except WrongStepError:
+        raise HTTPException(status_code=409, detail="This learner is not waiting for review.")
+
+
+@router.post("/learners/{learner_id}/signoff/coaching", response_model=SignoffStateOut)
+def send_for_coaching(learner_id: int, db: Session = Depends(get_db), hr_user: HrUser = Depends(get_current_hr)):
+    try:
+        return SignoffStateOut(state=request_coaching(db, learner_id, hr_user))
+    except LearnerNotFoundError:
+        raise HTTPException(status_code=404, detail="Learner not found")
+    except WrongStepError:
+        raise HTTPException(status_code=409, detail="This learner is not waiting for review.")

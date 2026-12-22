@@ -84,3 +84,17 @@ export const completeItem = (moduleId, itemId, token) =>
 
 export const saveDraft = (moduleId, itemId, answers, token) =>
   request(`/me/modules/${moduleId}/items/${itemId}/draft`, { method: "PUT", body: { answers }, token });
+
+// Orientation sign-off: the learner acknowledges, an HR user approves or sends for coaching
+export const getSignoff = (token) => request("/me/signoff", { token });
+
+export const acknowledgeOrientation = (token) =>
+  request("/me/signoff/acknowledge", { method: "POST", token });
+
+export const getWaitingSignoffs = (token) => request("/hr/signoffs", { token });
+
+export const approveSignoff = (learnerId, token) =>
+  request(`/hr/learners/${learnerId}/signoff/approve`, { method: "POST", token });
+
+export const requestCoaching = (learnerId, token) =>
+  request(`/hr/learners/${learnerId}/signoff/coaching`, { method: "POST", token });

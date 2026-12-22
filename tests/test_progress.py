@@ -5,7 +5,7 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
 from app.db import Base
-from app.models import Attempt, ItemProgress, Learner
+from app.models import Attempt, ItemProgress, Learner, SignoffEvent
 from app.services.attempts import submit_attempt
 from app.services.modules import UnknownModuleError
 from app.services.progress import (
@@ -63,6 +63,12 @@ def env(tmp_path):
 
 def passing_attempt(db, learner_id, correct=2, scenario_id="s-1"):
     db.add(Attempt(learner_id=learner_id, scenario_id=scenario_id, correct=correct, total=2, pass_threshold_used=0.8))
+    db.commit()
+
+
+def approve_signoff(db, learner_id):
+    """Record an approved sign-off directly, which opens the training track."""
+    db.add(SignoffEvent(learner_id=learner_id, kind="approved"))
     db.commit()
 
 
@@ -154,6 +160,8 @@ def test_resume_moves_to_the_next_module_then_to_nothing(env):
     for item in ("read", "vid"):
         complete_item(db, 1, "o-1", item, mods, scens)
     passing_attempt(db, 1)
+    assert resume_point(all_module_statuses(db, 1, mods, scens)) is None  # training waits for approval
+    approve_signoff(db, 1)
     point = resume_point(all_module_statuses(db, 1, mods, scens))
     assert (point.module_id, point.item_id) == ("t-1", "read")
     for item in ("read", "vid"):
@@ -241,6 +249,7 @@ def test_a_scenario_in_no_module_is_not_gated(env):
 def test_a_quiz_shared_by_two_modules_is_open_if_unlocked_in_one(env):
     db, mods, scens = env
     (mods / "t-0.json").write_text(json.dumps(module("t-0", "training", order=0, scenario_id="s-1")))
+    approve_signoff(db, 1)  # training chapters stay locked until the sign-off is approved
     complete_item(db, 1, "t-0", "read", mods, scens)
     complete_item(db, 1, "t-0", "vid", mods, scens)
     ensure_quiz_unlocked(db, 1, "s-1", mods, scens)  # open through t-0, though o-1 is still locked
@@ -270,6 +279,9 @@ def test_a_chapter_is_locked_until_the_earlier_chapters_in_its_track_are_done(en
     assert all(item.locked for item in second(learner_id=2).items)  # another learner has not finished chapter 1
 
 
-def test_the_tracks_do_not_lock_each_other_yet(env):
+def test_training_is_locked_until_the_signoff_is_approved(env):
     db, mods, scens = env
+    assert all(item.locked for item in module_status(db, 1, "t-1", mods, scens).items)
+    approve_signoff(db, 1)
     assert flags(module_status(db, 1, "t-1", mods, scens))[0] == ("read", False, False)
+    assert all(item.locked for item in module_status(db, 2, "t-1", mods, scens).items)  # not for another learner

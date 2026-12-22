@@ -59,9 +59,13 @@ function progressFor(done) {
 }
 const PROGRESS = progressFor([]);
 
+// What GET /me/signoff returns; a test changes it to try another sign-off state.
+let signoff = { state: "not_ready", can_acknowledge: false };
+
 function mockFetch(handler) {
   globalThis.fetch = vi.fn(async (url, opts) => {
-    const { status = 200, body = {} } = handler(url, opts);
+    const asked = url === "/me/signoff" && (opts?.method ?? "GET") === "GET" ? { body: signoff } : handler(url, opts);
+    const { status = 200, body = {} } = asked;
     return { ok: status < 400, status, json: async () => body };
   });
 }
@@ -72,7 +76,10 @@ async function logIn(user) {
   await user.click(screen.getByRole("button", { name: "Sign in" }));
 }
 
-beforeEach(() => sessionStorage.clear());
+beforeEach(() => {
+  sessionStorage.clear();
+  signoff = { state: "not_ready", can_acknowledge: false };
+});
 afterEach(() => vi.restoreAllMocks());
 
 describe("login", () => {
@@ -131,6 +138,7 @@ describe("hub", () => {
   });
 
   it("says when everything is finished", async () => {
+    signoff = { state: "approved", can_acknowledge: false };
     mockFetch((url) => (url === "/me/progress" ? { body: progressFor(["welcome", "intro-video", "check"]) } : { body: { access_token: "t" } }));
     const user = userEvent.setup();
     render(<App />);
@@ -138,6 +146,78 @@ describe("hub", () => {
     expect(await screen.findByText("All done")).toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
     expect(screen.queryByRole("button", { name: /Continue/ })).not.toBeInTheDocument();
+  });
+});
+
+describe("orientation sign-off", () => {
+  const FINISHED = progressFor(["welcome", "intro-video", "check"]);
+  const handler = (url, opts = {}) => {
+    if (url === "/me/progress") return { body: FINISHED };
+    if (url === "/me/signoff/acknowledge" && opts.method === "POST") {
+      return { body: { state: "waiting", can_acknowledge: false } };
+    }
+    return { body: { access_token: "tok-1" } };
+  };
+
+  it("shows nothing about sign-off until orientation is finished", async () => {
+    mockFetch(handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    await screen.findByRole("progressbar");
+    expect(screen.queryByText("Orientation sign-off")).not.toBeInTheDocument();
+  });
+
+  it("lets a finished learner acknowledge, then shows that the review is pending", async () => {
+    signoff = { state: "ready", can_acknowledge: true };
+    mockFetch(handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    const button = await screen.findByRole("button", { name: "Acknowledge" });
+    expect(button).toBeDisabled(); // not until the box is ticked
+    await user.click(screen.getByLabelText(/I have finished orientation/));
+    await user.click(button);
+    expect(await screen.findByText("Waiting for review")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Acknowledge" })).not.toBeInTheDocument();
+    expect(screen.queryByText("All done")).not.toBeInTheDocument();
+    const post = fetch.mock.calls.find(([u]) => u === "/me/signoff/acknowledge");
+    expect(post[1].method).toBe("POST");
+    expect(post[1].headers.Authorization).toBe("Bearer tok-1");
+  });
+
+  it("asks for a fresh acknowledgment after coaching", async () => {
+    signoff = { state: "coaching", can_acknowledge: true };
+    mockFetch(handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    expect(await screen.findByText(/asked for more coaching/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Acknowledge" })).toBeInTheDocument();
+  });
+
+  it("shows the server's message when the acknowledgment is refused", async () => {
+    signoff = { state: "ready", can_acknowledge: true };
+    mockFetch((url, opts) =>
+      url === "/me/signoff/acknowledge"
+        ? { status: 409, body: { detail: "There is nothing to acknowledge right now." } }
+        : handler(url, opts));
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    await user.click(await screen.findByLabelText(/I have finished orientation/));
+    await user.click(screen.getByRole("button", { name: "Acknowledge" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("There is nothing to acknowledge right now.");
+  });
+
+  it("says training is open once the supervisor approved", async () => {
+    signoff = { state: "approved", can_acknowledge: false };
+    mockFetch(handler);
+    const user = userEvent.setup();
+    render(<App />);
+    await logIn(user);
+    expect(await screen.findByText(/Training is now open/)).toBeInTheDocument();
+    expect(screen.getByText("All done")).toBeInTheDocument();
   });
 });
 

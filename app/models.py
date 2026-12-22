@@ -79,3 +79,21 @@ class ItemProgress(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+
+class SignoffEvent(Base):
+    """One step in a learner's orientation sign-off. Rows are only ever added, never changed.
+
+    kind is "acknowledged" (the learner), or "approved" / "coaching_requested" (an HR user).
+    The learner's current state is worked out from the newest event for that learner.
+    """
+
+    __tablename__ = "signoff_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(24))
+    hr_user_id: Mapped[int | None] = mapped_column(ForeignKey("hr_users.id"))  # who reviewed; NULL for the learner's own step
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

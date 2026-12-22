@@ -4,6 +4,7 @@ import ResultsTable from "./ResultsTable.jsx";
 import AddPerson from "./AddPerson.jsx";
 import QuestionStats from "./QuestionStats.jsx";
 import CodeReveal from "./CodeReveal.jsx";
+import Reviews from "./Reviews.jsx";
 
 export default function HrDashboard({ token, onLogout, onExpired }) {
   const [tab, setTab] = useState("results");
@@ -58,6 +59,7 @@ export default function HrDashboard({ token, onLogout, onExpired }) {
   const scenarioIds = rows ? [...new Set(rows.map((r) => r.scenario_id))] : [];
   const tabs = [
     ["results", "Results"],
+    ["reviews", "Reviews"],
     ["add", "Add person"],
     ["questions", "Questions"],
   ];
@@ -96,6 +98,7 @@ export default function HrDashboard({ token, onLogout, onExpired }) {
 
       {tab === "results" &&
         (rows ? <ResultsTable rows={rows} onReset={handleReset} /> : !error && <p>Loading...</p>)}
+      {tab === "reviews" && <Reviews token={token} onExpired={onExpired} />}
       {tab === "add" && <AddPerson token={token} onAdded={handleAdded} onExpired={onExpired} />}
       {tab === "questions" && rows && (
         <QuestionStats token={token} scenarioIds={scenarioIds} onExpired={onExpired} />

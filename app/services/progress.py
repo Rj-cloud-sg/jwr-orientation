@@ -12,6 +12,7 @@ from app.services.content import DEFAULT_CONTENT_DIR as DEFAULT_SCENARIOS_DIR
 from app.services.content import load_scenario
 from app.services.hr import hr_summary
 from app.services.modules import DEFAULT_MODULES_DIR, TRACK_ORDER, Module, list_modules, load_module
+from app.services.signoff_state import signoff_state
 
 
 class ItemNotFoundError(Exception):
@@ -125,16 +126,19 @@ def _rows(db: Session, learner_id: int) -> dict[tuple[str, str], ItemProgress]:
 
 def _statuses(db: Session, learner_id: int, modules: Sequence[Module]) -> list[ModuleStatus]:
     """Every chapter's status. A chapter is locked until all earlier chapters in its track are complete.
+    Training chapters are also locked until the learner's orientation sign-off is approved.
 
-    `modules` must already be in order (list_modules does that). The tracks do not lock each other here.
+    `modules` must already be in order (list_modules does that).
     """
     passed = _passed_scenarios(db, learner_id, modules)
     rows = _rows(db, learner_id)
+    training_open = signoff_state(db, learner_id) == "approved"
     statuses = []
     earlier_done: dict[str, bool] = {}  # track -> every chapter so far in that track is complete
     for module in modules:
         open_now = earlier_done.get(module.track, True)
-        status = _status(module, passed, rows, module_locked=not open_now)
+        gate_open = module.track != "training" or training_open
+        status = _status(module, passed, rows, module_locked=not (open_now and gate_open))
         statuses.append(status)
         earlier_done[module.track] = open_now and status.complete
     return statuses
@@ -172,11 +176,14 @@ def track_statuses(statuses: Sequence[ModuleStatus]) -> list[TrackStatus]:
 
 
 def resume_point(statuses: Sequence[ModuleStatus]) -> ResumePoint | None:
-    """The first item the learner has not finished, in the first module they have not completed."""
+    """The first item the learner has not finished, in the first module they have not completed.
+
+    None when everything is finished, or when the next item is still locked (training before approval).
+    """
     for module in statuses:
         for item in module.items:
             if not item.done:
-                return ResumePoint(module.module_id, item.item_id)
+                return None if item.locked else ResumePoint(module.module_id, item.item_id)
     return None
 
 

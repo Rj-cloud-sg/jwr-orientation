@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getProgress, ApiError } from "../api.js";
+import { getProgress, getSignoff, ApiError } from "../api.js";
+import SignoffCard from "./SignoffCard.jsx";
 
 const TRACK_NAMES = { orientation: "Orientation", training: "Training" };
 export const trackName = (track) => TRACK_NAMES[track] ?? track;
@@ -8,12 +9,25 @@ export const trackName = (track) => TRACK_NAMES[track] ?? track;
 // and the modules in order.
 export default function Hub({ token, onOpenModule, onLogout, onExpired }) {
   const [progress, setProgress] = useState(null);
+  const [signoff, setSignoff] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
     getProgress(token)
       .then((data) => !cancelled && setProgress(data))
+      .catch((err) => {
+        if (cancelled) return;
+        if (err instanceof ApiError && err.status === 401) onExpired();
+        else setError(err.message);
+      });
+    return () => { cancelled = true; };
+  }, [token, onExpired]);
+
+  useEffect(() => {
+    let cancelled = false;
+    getSignoff(token)
+      .then((data) => !cancelled && setSignoff(data))
       .catch((err) => {
         if (cancelled) return;
         if (err instanceof ApiError && err.status === 401) onExpired();
@@ -42,9 +56,11 @@ export default function Hub({ token, onOpenModule, onLogout, onExpired }) {
           Continue: {resumeModule.title}
         </button>
       )}
-      {progress && progress.tracks.length > 0 && !progress.resume && (
+      {progress && progress.tracks.length > 0 && !progress.resume && signoff?.state === "approved" && (
         <p><span className="pill ok">All done</span> You have finished everything assigned to you.</p>
       )}
+
+      {signoff && <SignoffCard token={token} signoff={signoff} onChanged={setSignoff} onExpired={onExpired} />}
 
       {progress && progress.tracks.map((track) => (
         <section key={track.track} className="scenario">

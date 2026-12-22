@@ -8,11 +8,13 @@ from app.schemas import (
     DraftIn,
     ModuleProgressDetailOut,
     ProgressOut,
+    SignoffStatusOut,
     SummaryRowOut,
 )
 from app.services.content import list_scenario_ids
 from app.services.hr import hr_summary
 from app.services.modules import UnknownModuleError
+from app.services.signoff import OrientationIncompleteError, WrongStepError, acknowledge, signoff_status
 from app.services.progress import (
     InvalidDraftError,
     ItemLockedError,
@@ -88,3 +90,20 @@ def save_quiz_draft(
         raise HTTPException(status_code=409, detail=str(exc) or "Finish the earlier items first")
     except InvalidDraftError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
+
+
+@router.get("/signoff", response_model=SignoffStatusOut)
+def my_signoff(db: Session = Depends(get_db), learner: Learner = Depends(get_current_learner)):
+    """Where the learner is in the orientation sign-off."""
+    return signoff_status(db, learner.id)
+
+
+@router.post("/signoff/acknowledge", response_model=SignoffStatusOut)
+def acknowledge_orientation(db: Session = Depends(get_db), learner: Learner = Depends(get_current_learner)):
+    """The learner says they have finished orientation. The server checks that they really have."""
+    try:
+        return acknowledge(db, learner.id)
+    except OrientationIncompleteError:
+        raise HTTPException(status_code=409, detail="Finish every orientation chapter before you acknowledge it.")
+    except WrongStepError:
+        raise HTTPException(status_code=409, detail="There is nothing to acknowledge right now.")

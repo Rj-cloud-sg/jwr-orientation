@@ -222,3 +222,24 @@ class ProgressOut(BaseModel):
 
 class DraftIn(BaseModel):
     answers: dict[str, str]
+
+
+class SignoffStatusOut(BaseModel):
+    """Where the learner is in the orientation sign-off."""
+    model_config = ConfigDict(from_attributes=True)
+
+    state: str  # "not_ready", "ready", "waiting", "coaching" or "approved"
+    can_acknowledge: bool
+
+
+class SignoffStateOut(BaseModel):
+    state: str
+
+
+class WaitingReviewOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    learner_id: int
+    employee_number: str
+    full_name: str | None
+    acknowledged_at: datetime
