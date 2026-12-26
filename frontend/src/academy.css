@@ -61,3 +61,27 @@ h1, h2 { font-family: Georgia, serif; letter-spacing: -0.02em; line-height: 1.15
   .mast nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }
   .mast nav button { padding: 8px 2px; font-size: 14px; }
 }
+
+.para { white-space: pre-line; line-height: 1.55; }
+h3.topic { margin: 26px 0 0; font-size: 18px; }
+.modules .grow { flex: 1; }
+.number { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 8px; background: #e4edfc; color: var(--blue); font-weight: 800; }
+td.detail { background: #f5f7fb; padding: 8px 16px 16px; }
+.page .scores { max-width: 460px; }
+.page .scores div { background: #fff; border: 1px solid #dbe2ec; }
+
+.signin { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; max-width: 1040px; margin-top: 40px; padding: 0; background: #fff; border: 1px solid #dbe2ec; border-radius: 20px; overflow: hidden; }
+.signin-photo { position: relative; background: #0c2852; }
+.signin-photo img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; object-position: 60% 30%; display: block; }
+.signin-photo p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 60px 28px 24px; color: #fff; font-size: 20px; font-weight: 700; background: linear-gradient(transparent, #0c2852); }
+.signin-form { padding: 40px; }
+@media (max-width: 720px) {
+  .signin { grid-template-columns: 1fr; margin: 16px; }
+  .signin-photo img { min-height: 0; height: 190px; }
+  .signin-form { padding: 24px; }
+}
+
+/* On computers, draw everything at 90% so more fits on a laptop screen. Phones keep the full size. */
+@media (min-width: 721px) {
+  :root { zoom: 0.9; }
+}

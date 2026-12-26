@@ -356,6 +356,20 @@ EOF
 **Reason:** The prototype keeps scores and quiz answers in the browser and has no real sign-in. Rebuilding keeps the server rules, login and tests. The cost is recreating each screen.
 **Planned next:** a progress page, the supervisor dashboard layout, safety flags that block approval, coaching comments, then conversation scenes and the Tuesday visit.
 
+### JWR's own orientation content replaces the sample course
+**Decision:** The orientation is now JWR's 13 taught modules: 20 chapters, each a reading and a 5-question quiz, then the 10-question final. All need 80%. Module 14 of their outline, the acknowledgment and supervisor review, is the existing sign-off. Their conversation scenes appear as readings (what was said, a good response, what happens) until interactive scenes are built.
+**Reason:** The content fits the existing module and scenario files, so it needed no change to grading, attempts or the locks.
+
+### Every question keeps four answers
+**Decision:** JWR's questions have three answers. A fourth, wrong answer is added to each, and all of them are listed in `docs/added-answers.md` for JWR to approve.
+**Options considered:** (1) keep JWR's three answers; (2) add a fourth to each.
+**Chosen by Ronnie:** Option 2, on Dec 26.
+**Reason:** It keeps one house format for every quiz. The cost is that 110 answers, plus the kitchen picture's clues and coaching, are not JWR's words until they approve them.
+
+### Tests use their own small course
+**Decision:** The sample course moved to `tests/content`. The `CONTENT_DIR` setting tells the app where its content is, and the tests point it at the sample. `tests/test_real_content.py` is the only file that checks the real content.
+**Reason:** Adding a second quiz had already broken eight tests that were not about content. Now JWR can change lessons and quizzes without breaking tests of the grader, the locks or the sign-off.
+
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.
@@ -370,4 +384,6 @@ EOF
 - An approval stays valid if new orientation chapters are added later.
 - A coaching decision records who made it but not why.
 - Scene questions ask the server about one choice at a time, but the server does not enforce "first choice only": someone calling the API directly could check every option and then submit the right ones. It is a practice tool, so this is accepted for the demo. A server-kept first choice is the fix if results become official.
-- The picture for a scene is a placeholder drawing until real images exist.
+- The added fourth answers, picture clues and coaching messages have not been approved by JWR.
+- The right answer is the longest one in 85 of 110 questions, so a learner could guess by length. JWR should reword some answers before real use.
+- Results from the old sample quizzes stay in a database until it is reset, and show under the old quiz id.

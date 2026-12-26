@@ -1,0 +1,69 @@
+{
+  "id": "jwr-care-standards",
+  "title": "CARE in practice",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does Consistent look like before a visit?",
+        "options": {
+          "A": "Rely on how another client likes the same task",
+          "B": "Wait until you arrive to find out what is planned",
+          "C": "Use the current service plan and prepare for the agreed tasks",
+          "D": "Skip preparation when you think the visit will be simple"
+        },
+        "correct": "C",
+        "explanation": "Consistent care starts with preparation and the client’s current plan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which choice best demonstrates Accountable?",
+        "options": {
+          "A": "Document what happened and confirm the follow-up owner",
+          "B": "Wait and hope another caregiver notices an open task",
+          "C": "Make a promise before checking who can help",
+          "D": "Finish quickly so there is less to write down"
+        },
+        "correct": "A",
+        "explanation": "Accountability includes accurate records and follow-through."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which response is Respectful when Alex asks to wait?",
+        "options": {
+          "A": "Acknowledge the choice and ask if they want to revisit it later",
+          "B": "Remind Alex that the schedule cannot change",
+          "C": "Repeat the request louder",
+          "D": "Set the time yourself and continue"
+        },
+        "correct": "A",
+        "explanation": "Respect includes listening to a client’s preference and honoring their choice."
+      },
+      {
+        "id": "q4",
+        "prompt": "What demonstrates Empathetic care?",
+        "options": {
+          "A": "Tell the client other people find the task easy",
+          "B": "Change the subject when the client sounds upset",
+          "C": "Direct the conversation toward the schedule immediately",
+          "D": "Listen to what is difficult and give the client time to respond"
+        },
+        "correct": "D",
+        "explanation": "Empathy is shown through listening, patience, and attention to the person’s needs."
+      },
+      {
+        "id": "q5",
+        "prompt": "Which set of terms does this orientation use as the CARE standards?",
+        "options": {
+          "A": "Careful, Active, Ready, Efficient",
+          "B": "Committed, Available, Responsive, Engaging",
+          "C": "Consistent, Accountable, Respectful, Empathetic",
+          "D": "Caring, Attentive, Reliable, Experienced"
+        },
+        "correct": "C",
+        "explanation": "Consistent, Accountable, Respectful, and Empathetic are the terms used in this orientation."
+      }
+    ]
+  }
+}

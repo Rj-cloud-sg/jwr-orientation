@@ -1,0 +1,43 @@
+{
+  "id": "orientation-08",
+  "track": "orientation",
+  "title": "Communication and chain of command",
+  "order": 8,
+  "items": [
+    {
+      "id": "hear-a-concern-read",
+      "type": "lesson",
+      "title": "When Alex speaks up",
+      "body": [
+        "Listen to criticism without getting defensive and find the right contact when Taylor is away.",
+        "Alex: “You keep moving things without asking. I spent half an hour looking for my glasses yesterday.”\nA good response: I’m sorry you had to look for them. Where would you like me to leave things? I’ll ask before moving anything.\nWhat happens: Alex points to the side table. “That’s where I reach first.” You now have a specific preference to share.",
+        "Alex: “Could someone from the office call me about this? Taylor’s away this morning.”\nA good response: I’ll use the work contact list to reach the supervisor covering for Taylor and confirm who will get back to you.\nWhat happens: The covering supervisor accepts the request. You tell Alex who will follow up and record what you agreed."
+      ]
+    },
+    {
+      "id": "hear-a-concern-quiz",
+      "type": "quiz",
+      "title": "Check: When Alex speaks up",
+      "scenario_id": "hear-a-concern"
+    },
+    {
+      "id": "privacy-at-shift-change-read",
+      "type": "lesson",
+      "title": "Privacy at shift change",
+      "body": [
+        "Check who is authorized, respond to a relative, and give a private handoff.",
+        "Verify who is authorized before sharing client information. Use the approved work channel and a private setting for a handoff. If a client asks you to handle finances, gifts or property and the instruction is unclear, pause and check with your supervisor.",
+        "Relative Jamie: “I’m Alex’s cousin. Tell me what happened today.”\nA good response: Let me check the approved contact instructions first.\nWhat happens: Jamie waits while you review the contact list.",
+        "Contact instructions: “Jamie is not listed. Alex’s approved contact is Sam, for scheduling only. Care updates go to authorized care staff.”\nA good response: I can help you reach the office, but I can’t share private care details.\nWhat happens: Jamie: “Okay. I’ll ask the office.”",
+        "Morgan: “Let’s review Alex’s visit.”\nA good response: Move out of visitors’ hearing and share pending tasks and follow-up.\nWhat happens: Alex’s information stays within the care team.",
+        "Morgan: “Alex’s shower is still pending. Taylor will follow up, correct?”\nA good response: Yes. Please confirm the pending task and Taylor’s follow-up in your handoff.\nWhat happens: Morgan: “Confirmed. I’ll check that Taylor received the update.”"
+      ]
+    },
+    {
+      "id": "privacy-at-shift-change-quiz",
+      "type": "quiz",
+      "title": "Check: Privacy at shift change",
+      "scenario_id": "privacy-at-shift-change"
+    }
+  ]
+}

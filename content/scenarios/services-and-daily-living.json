@@ -1,0 +1,69 @@
+{
+  "id": "services-and-daily-living",
+  "title": "Recognize common home care services",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which activity is an example of basic daily self-care, often called an ADL?",
+        "options": {
+          "A": "Preparing a shopping list",
+          "B": "Paying a household bill",
+          "C": "Planning a meal",
+          "D": "Getting dressed"
+        },
+        "correct": "D",
+        "explanation": "Getting dressed is a basic self-care activity."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which activity is an example of an instrumental daily living activity, or IADL?",
+        "options": {
+          "A": "Bathing",
+          "B": "Planning or preparing a meal",
+          "C": "Dressing",
+          "D": "Brushing teeth"
+        },
+        "correct": "B",
+        "explanation": "Meal planning and preparation support independent household living."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is an example of companionship support?",
+        "options": {
+          "A": "Handling the client’s banking",
+          "B": "Adding a home repair because a tool is available",
+          "C": "Talking with the client or taking part in an agreed activity together",
+          "D": "Changing the visit schedule without checking"
+        },
+        "correct": "C",
+        "explanation": "Companionship centers on agreed social connection or activities."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is one purpose of respite care?",
+        "options": {
+          "A": "Give a regular caregiver a period of relief",
+          "B": "Take over all the client’s decisions",
+          "C": "Replace medical care",
+          "D": "Provide every possible household service"
+        },
+        "correct": "A",
+        "explanation": "Respite gives the usual caregiver time away while agreed support continues."
+      },
+      {
+        "id": "q5",
+        "prompt": "What tells you which services you are expected to provide on this visit?",
+        "options": {
+          "A": "The individual assignment and service plan, clarified with supervision if needed",
+          "B": "The list you used for another client",
+          "C": "Whatever happens to be in the home",
+          "D": "What the client’s neighbor suggests"
+        },
+        "correct": "A",
+        "explanation": "A service category describes a type of support. The individual plan defines what is assigned."
+      }
+    ]
+  }
+}

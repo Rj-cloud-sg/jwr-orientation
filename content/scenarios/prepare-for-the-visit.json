@@ -1,0 +1,69 @@
+{
+  "id": "prepare-for-the-visit",
+  "title": "Prepare before you leave",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should guide your preparation for today’s visit?",
+        "options": {
+          "A": "Yesterday’s routine alone",
+          "B": "A similar visit from last week",
+          "C": "The current assignment and service plan",
+          "D": "What you remember from training"
+        },
+        "correct": "C",
+        "explanation": "The current assignment and plan may reflect changes since the last visit."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should you verify before leaving for a new assignment?",
+        "options": {
+          "A": "The scheduled time, agreed tasks, and how to raise a question",
+          "B": "How long the last caregiver usually stayed",
+          "C": "Which tasks you could add if you finish early",
+          "D": "Only the client’s first name"
+        },
+        "correct": "A",
+        "explanation": "Preparation includes checking timing, tasks, and the approved communication route."
+      },
+      {
+        "id": "q3",
+        "prompt": "An assignment note is unclear. What should happen before you act on it?",
+        "options": {
+          "A": "Make the interpretation that saves the most time",
+          "B": "Ask the designated contact to clarify",
+          "C": "Skip that part of the visit and say nothing",
+          "D": "Ask the client to sign off on a new task"
+        },
+        "correct": "B",
+        "explanation": "Clarifying the instruction before acting helps keep the visit within the plan."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why is yesterday’s visit not enough to prepare for today?",
+        "options": {
+          "A": "Past notes never contain useful information",
+          "B": "A caregiver should use only verbal instructions",
+          "C": "The office prefers caregivers to forget past visits",
+          "D": "The current assignment may have changed"
+        },
+        "correct": "D",
+        "explanation": "Past visits provide context, but the current assignment and plan guide today’s work."
+      },
+      {
+        "id": "q5",
+        "prompt": "Which CARE standard is most directly visible in preparing before each visit?",
+        "options": {
+          "A": "None of the standards apply before the visit starts",
+          "B": "Empathetic",
+          "C": "Respectful",
+          "D": "Consistent"
+        },
+        "correct": "D",
+        "explanation": "Reliable preparation is a concrete way to show Consistent care."
+      }
+    ]
+  }
+}

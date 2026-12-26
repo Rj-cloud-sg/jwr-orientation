@@ -1,0 +1,69 @@
+{
+  "id": "privacy-at-shift-change",
+  "title": "Privacy at shift change",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A relative asks for care details. First…",
+        "options": {
+          "A": "Assume family is authorized",
+          "B": "Share just a little",
+          "C": "Ask the relative to guess first",
+          "D": "Check approved contact instructions"
+        },
+        "correct": "D",
+        "explanation": "Family status alone does not establish authorization."
+      },
+      {
+        "id": "q2",
+        "prompt": "Where should a care handoff occur?",
+        "options": {
+          "A": "Away from visitors’ hearing",
+          "B": "In the hallway while visitors are leaving",
+          "C": "At the open door",
+          "D": "On social media"
+        },
+        "correct": "A",
+        "explanation": "Protect privacy and share only what is needed."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who can receive scheduling information in this sample plan?",
+        "options": {
+          "A": "Any relative",
+          "B": "Any caregiver from another agency",
+          "C": "Sam, the approved scheduling contact",
+          "D": "Every visitor"
+        },
+        "correct": "C",
+        "explanation": "The sample contact list limits Sam’s access to scheduling."
+      },
+      {
+        "id": "q4",
+        "prompt": "What closes a handoff?",
+        "options": {
+          "A": "A vague goodbye",
+          "B": "An unapproved text",
+          "C": "The incoming caregiver confirms the next step",
+          "D": "A note left on the kitchen table"
+        },
+        "correct": "C",
+        "explanation": "Confirmation makes responsibility clear."
+      },
+      {
+        "id": "q5",
+        "prompt": "An unauthorized request should get…",
+        "options": {
+          "A": "A respectful boundary and an office contact option",
+          "B": "No reply at all",
+          "C": "A private update",
+          "D": "An argument"
+        },
+        "correct": "A",
+        "explanation": "Courtesy and privacy can coexist."
+      }
+    ]
+  }
+}

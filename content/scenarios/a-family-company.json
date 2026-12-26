@@ -1,0 +1,69 @@
+{
+  "id": "a-family-company",
+  "title": "A family company",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What does JWR stand for?",
+        "options": {
+          "A": "Joint Workforce Resources",
+          "B": "Johnson with Riley",
+          "C": "Johnson Wellness and Recovery",
+          "D": "Joint Wellbeing Resources"
+        },
+        "correct": "B",
+        "explanation": "JWR stands for Johnson with Riley."
+      },
+      {
+        "id": "q2",
+        "prompt": "How did the company get started?",
+        "options": {
+          "A": "A single household named a caregiver service",
+          "B": "Two hospitals merged their home visit teams",
+          "C": "Two client households combined their service plans",
+          "D": "The Johnson and Riley families came together"
+        },
+        "correct": "D",
+        "explanation": "The Johnson and Riley families joined to start JWR Health Services."
+      },
+      {
+        "id": "q3",
+        "prompt": "What belongs in your first introduction at a client’s door?",
+        "options": {
+          "A": "Your name, role, company, and why you’re there",
+          "B": "A detailed list of everything on your schedule",
+          "C": "The fastest route to the first task",
+          "D": "Your opinion of the caregiver who came before you"
+        },
+        "correct": "A",
+        "explanation": "A clear introduction helps a client understand who is at the door and the purpose of the visit."
+      },
+      {
+        "id": "q4",
+        "prompt": "What does representing JWR during a home visit look like?",
+        "options": {
+          "A": "Finishing early whenever the client seems comfortable",
+          "B": "Promising whatever will satisfy the client that day",
+          "C": "Completing agreed services with dependability and respect",
+          "D": "Setting aside the client’s routine so the visit runs faster"
+        },
+        "correct": "C",
+        "explanation": "Dependability and respect are visible in the way you carry out the agreed visit."
+      },
+      {
+        "id": "q5",
+        "prompt": "Alex says they were expecting someone else. What should you do?",
+        "options": {
+          "A": "Begin with the tasks written on your schedule",
+          "B": "Tell Alex the office must have made a mistake and leave",
+          "C": "Pause, clarify your role, and check the assignment if there is uncertainty",
+          "D": "Ask Alex to tell you about the other caregiver"
+        },
+        "correct": "C",
+        "explanation": "Clarify who you are and confirm the assignment before starting care."
+      }
+    ]
+  }
+}

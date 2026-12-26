@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { getQuestionStats, ApiError } from "../../api.js";
 
-export default function QuestionStats({ token, scenarioIds, onExpired }) {
-  const [scenarioId, setScenarioId] = useState(scenarioIds[0]);
+export default function QuestionStats({ token, quizzes, onExpired }) {
+  const [scenarioId, setScenarioId] = useState(quizzes[0]?.[0]);
   const [stats, setStats] = useState(null);
   const [error, setError] = useState("");
 
@@ -20,17 +20,17 @@ export default function QuestionStats({ token, scenarioIds, onExpired }) {
     return () => { cancelled = true; };
   }, [scenarioId, token, onExpired]);
 
-  if (!scenarioId) return <p>No scenarios yet.</p>;
+  if (!scenarioId) return <p>No quizzes yet.</p>;
 
   return (
     <div>
       <h2>Most-missed questions</h2>
       <p className="note">Counts each person's first attempt only, before they have seen the review.</p>
-      {scenarioIds.length > 1 && (
+      {quizzes.length > 1 && (
         <label>
-          Scenario
+          Quiz
           <select value={scenarioId} onChange={(e) => setScenarioId(e.target.value)}>
-            {scenarioIds.map((id) => <option key={id} value={id}>{id}</option>)}
+            {quizzes.map(([id, title]) => <option key={id} value={id}>{title}</option>)}
           </select>
         </label>
       )}

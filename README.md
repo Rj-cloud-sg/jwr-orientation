@@ -19,37 +19,47 @@ not in use, and all names, scores, and employee numbers in it are fictional.
   `content/`
 - Saved progress: finished readings and videos, unsubmitted quiz answers, and
   where to pick up; steps unlock in order, checked by the server
+- JWR's 13-module orientation: 20 chapters with a reading and a quiz, then a
+  final assessment; modules unlock in order
+- Orientation sign-off: the learner acknowledges, HR approves or sends them for
+  coaching, and training stays locked until approval
 - Scene questions: a picture with clue hotspots, instant coaching on a wrong
   choice, choose again (the first choice is the one graded)
-- React frontend: a hub with a progress bar per track, a module screen that
-  walks through each step, the quiz with review, and the HR dashboard
+- React frontend in JWR's look: start page, orientation, my progress, the quiz
+  with review, information pages, and the HR dashboard with a track filter
 
 ## Planned (not built yet)
 
-- Real scene photos, and the clue-finding practice
-- A track filter on the HR view
+- Safety flags that block approval, and coaching comments
+- Interactive conversation scenes and the clue-finding practice
 - Docker Compose for the whole app, and a CI pipeline
 
 ## Run it
 
-Requires Python 3 and git.
+Requires Python 3, Node 22, Docker and git. Copy `.env.example` to `.env` and
+fill it in first.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest
+docker compose up -d
+alembic upgrade head
+python -m scripts.create_hr_user hr-demo <password> --name "Demo HR"
+python -m scripts.seed_demo          # five fictional people; prints their codes
 uvicorn app.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000/docs.
+In a second terminal: `cd frontend && npm install && npm run dev`, then open
+http://localhost:5173. Run the tests with `pytest` and `npm test`.
 
 ## Layout
 
 ```
 app/            application code (imported as app.something)
 app/services/   business rules, kept separate from HTTP code
-tests/          pytest tests
+content/        the course: modules, quizzes and pictures
+frontend/       the React app
+tests/          pytest tests, with their own small course in tests/content
 docs/           design decisions and project notes
 ```
 

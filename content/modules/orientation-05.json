@@ -1,0 +1,61 @@
+{
+  "id": "orientation-05",
+  "track": "orientation",
+  "title": "Attendance, reliability and scheduling",
+  "order": 5,
+  "items": [
+    {
+      "id": "prepare-for-the-visit-read",
+      "type": "lesson",
+      "title": "Prepare before you leave",
+      "body": [
+        "Check what the visit requires before you arrive at the home.",
+        "Review the assignment and service plan. Prepare what the plan calls for, confirm you know how to reach the supervisor, and use the training clock-in when you actually arrive. Greet the client, explain what you plan to do and ask permission.",
+        "During the visit, follow the assigned plan, support independence and raise unexpected issues through the approved work process.",
+        "Taylor Reed: “The schedule has an updated assignment. You worked with Alex yesterday. How will you prepare today?”\nA good response: I’ll open the current assignment and service plan, check the time and tasks, and clarify anything I don’t understand.\nWhat happens: You spot a change before leaving and can confirm what to bring and what to do.",
+        "Taylor Reed: “One note on the new assignment is unclear. What will you do with it?”\nA good response: I’ll ask the designated work contact to clarify the instruction before I attempt it.\nWhat happens: The instruction can be clarified before the client is expecting the task."
+      ]
+    },
+    {
+      "id": "prepare-for-the-visit-quiz",
+      "type": "quiz",
+      "title": "Check: Prepare before you leave",
+      "scenario_id": "prepare-for-the-visit"
+    },
+    {
+      "id": "communicate-a-delay-read",
+      "type": "lesson",
+      "title": "Running late",
+      "body": [
+        "Use the simulated phone to practice responding to a delay and reporting actual visit times.",
+        "On a workday, prepare to arrive by your scheduled start. If an unexpected delay changes your plan, tell the office early, use a safe place to communicate, and update the office if your estimate changes. A missed visit may leave the client waiting for needed support.",
+        "Road closure • 8:45 AM: “Your 9:00 visit will start late. You estimate 9:20.”\nA good response: Park safely and call the office using the practice phone.\nWhat happens: Office: “Message received. We’ll arrange coverage and update Alex.”",
+        "9:05 AM: “The detour adds ten minutes. Your new estimate is 9:30.”\nA good response: Safely stop and call with the revised 9:30 estimate.\nWhat happens: Office updates Alex. Alex can plan breakfast while waiting.",
+        "Alex • 9:32 AM: “You’ve arrived. Please use my phone for the practice clock-in.”\nA good response: Use the simulated client phone; clock in at the actual 9:32 arrival.\nWhat happens: Practice clock-in records 9:32. Alex: “Thank you for letting us know.”",
+        "Office: “Your visit ends at 11:00. What needs to happen?”\nA good response: Practice clock-out at 11:00; document arrival 9:32 and office updates.\nWhat happens: Office can reconcile the actual visit and the communication record."
+      ]
+    },
+    {
+      "id": "communicate-a-delay-quiz",
+      "type": "quiz",
+      "title": "Check: Running late",
+      "scenario_id": "communicate-a-delay"
+    },
+    {
+      "id": "coverage-when-plans-change-read",
+      "type": "lesson",
+      "title": "When you can’t cover a shift",
+      "body": [
+        "Practice communicating early when a client may be waiting for support.",
+        "Taylor Reed: “Imagine you already know you may be unable to cover an upcoming shift. What do you do first?”\nA good response: I’ll check the current process and let the office know through the designated channel so coverage can be arranged.\nWhat happens: The office has time to review the assignment and arrange help.",
+        "Taylor Reed: “Now imagine an unexpected problem means you can’t make an assigned visit today. What information would help the office?”\nA good response: I’ll let them know which assignment is affected, when the visit is due, and whether I can still cover any part of it.\nWhat happens: The office can identify the affected visit and respond without guessing what happened."
+      ]
+    },
+    {
+      "id": "coverage-when-plans-change-quiz",
+      "type": "quiz",
+      "title": "Check: When you can’t cover a shift",
+      "scenario_id": "coverage-when-plans-change"
+    }
+  ]
+}

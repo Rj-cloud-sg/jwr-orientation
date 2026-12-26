@@ -1,19 +1,21 @@
 import json
-import re
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
 from app.services.content import (
+    CONTENT_ROOT,
     DEFAULT_CONTENT_DIR as DEFAULT_SCENARIOS_DIR,
     MEDIA_PATH,
     SAFE_ID,
     InvalidContentError,
     list_scenario_ids,
+    load_scenario,
 )
 
-DEFAULT_MODULES_DIR = Path(__file__).resolve().parents[2] / "content" / "modules"
+DEFAULT_MODULES_DIR = CONTENT_ROOT / "modules"
 Track = Literal["orientation", "training"]
 TRACK_ORDER = {"orientation": 0, "training": 1}
 
@@ -123,3 +125,24 @@ def scenario_ids_in_track(
         if item.type == "quiz"
     }
     return sorted(ids)
+
+
+@dataclass(frozen=True)
+class QuizInfo:
+    title: str
+    module_order: int
+    position: int  # 1 for the first quiz a learner meets, 2 for the next, and so on
+
+
+def quiz_catalog(
+    modules_dir: Path = DEFAULT_MODULES_DIR,
+    scenarios_dir: Path = DEFAULT_SCENARIOS_DIR,
+) -> dict[str, QuizInfo]:
+    """Every quiz with its title and place in the course. A quiz used twice keeps its first place."""
+    catalog: dict[str, QuizInfo] = {}
+    for module in list_modules(modules_dir, scenarios_dir):
+        for item in module.items:
+            if item.type == "quiz" and item.scenario_id not in catalog:
+                title = load_scenario(item.scenario_id, scenarios_dir).title
+                catalog[item.scenario_id] = QuizInfo(title, module.order, len(catalog) + 1)
+    return catalog

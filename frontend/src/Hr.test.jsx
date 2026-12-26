@@ -53,12 +53,28 @@ describe("HR dashboard", () => {
     const user = userEvent.setup();
     await openDashboard(user);
     const done = (await screen.findByText("Done Person")).closest("tr");
-    expect(within(done).getByText("Passed")).toBeInTheDocument();
-    expect(within(done).getByText("Perfect")).toBeInTheDocument();
-    expect(within(done).getByText("5/5")).toBeInTheDocument();
+    expect(within(done).getByText("All passed")).toBeInTheDocument();
+    expect(within(done).getByText("1 of 1")).toBeInTheDocument();
     const fresh = screen.getByText("New Person").closest("tr");
     expect(within(fresh).getByText("Not started")).toBeInTheDocument();
     expect(calls.find((c) => c.url === "/hr/summary").headers.Authorization).toBe("Bearer hr-tok");
+  });
+
+  it("shows one line per person and opens their quizzes", async () => {
+    const second = { ...ROWS[1], learner_id: 1, employee_number: "E-1", full_name: "Done Person", scenario_id: "gift", title: "A gift" };
+    backend({ "GET /hr/summary": () => ({ body: [ROWS[0], second, ROWS[1]] }) });
+    const user = userEvent.setup();
+    await openDashboard(user);
+    const line = (await screen.findByText("Done Person")).closest("tr"); // found once, though they have two rows
+    expect(within(line).getByText("1 of 2")).toBeInTheDocument();
+    expect(within(line).getByText("In progress")).toBeInTheDocument();
+    expect(screen.queryByText("A gift")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Quizzes for Done Person" }));
+    const quiz = screen.getByText("scenario-1").closest("tr"); // no title: falls back to the id
+    expect(within(quiz).getByText("Perfect")).toBeInTheDocument();
+    expect(within(quiz).getByText("5/5")).toBeInTheDocument();
+    expect(within(screen.getByText("A gift").closest("tr")).getByText("Not started")).toBeInTheDocument();
   });
 
   it("asks the server for one track and shows only what it returns", async () => {

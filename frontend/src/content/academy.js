@@ -31,6 +31,15 @@ export const CARE = [
   },
 ];
 
+// Orientation modules grouped by topic: [title, first module, last module]
+export const TOPICS = [
+  ["Who is JWR?", 1, 3],
+  ["Preparing for work", 4, 6],
+  ["Working with clients", 7, 9],
+  ["Safety and handoff", 10, 11],
+  ["First shift and final assessment", 12, 13],
+];
+
 // The cards on the start page. "page" is the screen the card opens.
 export const AREAS = [
   { page: "orientation", title: "Employee orientation", image: "training", label: "Required",

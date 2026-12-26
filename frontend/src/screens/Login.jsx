@@ -34,34 +34,40 @@ export default function Login({ onLoggedIn }) {
   }
 
   return (
-    <main className="card">
-      <h1>JWR CARE Academy</h1>
-      <div className="tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={!isHr}
-          className={!isHr ? "tab active" : "tab"} onClick={() => switchRole("learner")}>
-          Caregiver
-        </button>
-        <button type="button" role="tab" aria-selected={isHr}
-          className={isHr ? "tab active" : "tab"} onClick={() => switchRole("hr")}>
-          HR
-        </button>
+    <main className="page signin">
+      <div className="signin-photo">
+        <img src="/brand/welcome.jpg" alt="" />
+        <p>Building better caregivers. Delivering better care.</p>
       </div>
+      <div className="signin-form">
+        <h1>JWR CARE Academy</h1>
+        <div className="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={!isHr}
+            className={!isHr ? "tab active" : "tab"} onClick={() => switchRole("learner")}>
+            Caregiver
+          </button>
+          <button type="button" role="tab" aria-selected={isHr}
+            className={isHr ? "tab active" : "tab"} onClick={() => switchRole("hr")}>
+            HR
+          </button>
+        </div>
 
-      <form onSubmit={handleSubmit}>
-        <label>
-          {isHr ? "Username" : "Employee number"}
-          <input value={first} onChange={(e) => setFirst(e.target.value)} autoComplete="username" />
-        </label>
-        <label>
-          {isHr ? "Password" : "Access code"}
-          <input type="password" value={second} onChange={(e) => setSecond(e.target.value)}
-            autoComplete="current-password" />
-        </label>
-        {error && <p role="alert" className="error">{error}</p>}
-        <button type="submit" className="primary" disabled={busy || !first || !second}>
-          {busy ? "Signing in..." : "Sign in"}
-        </button>
-      </form>
+        <form onSubmit={handleSubmit}>
+          <label>
+            {isHr ? "Username" : "Employee number"}
+            <input value={first} onChange={(e) => setFirst(e.target.value)} autoComplete="username" />
+          </label>
+          <label>
+            {isHr ? "Password" : "Access code"}
+            <input type="password" value={second} onChange={(e) => setSecond(e.target.value)}
+              autoComplete="current-password" />
+          </label>
+          {error && <p role="alert" className="error">{error}</p>}
+          <button type="submit" className="primary" disabled={busy || !first || !second}>
+            {busy ? "Signing in..." : "Sign in"}
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

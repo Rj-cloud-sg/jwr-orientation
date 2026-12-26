@@ -1,0 +1,69 @@
+{
+  "id": "read-the-service-plan",
+  "title": "Use the individual service plan",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Alex wants to change the order of two agreed tasks. What is a good first step?",
+        "options": {
+          "A": "Tell Alex to call the office without your help",
+          "B": "Reject every requested change",
+          "C": "Accept a new order without reviewing the plan",
+          "D": "Hear their preference and check what the plan allows"
+        },
+        "correct": "D",
+        "explanation": "Listening and checking the plan helps you respond to the preference while staying within the assignment."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should you do when a task description is unclear?",
+        "options": {
+          "A": "Treat it as permission to add related tasks",
+          "B": "Guess, based on a similar client’s plan",
+          "C": "Ask the designated supervisor for clarification",
+          "D": "Record it as complete and ask on your next shift"
+        },
+        "correct": "C",
+        "explanation": "Asking before acting helps avoid doing something outside the assigned plan."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which statement belongs in the visit record?",
+        "options": {
+          "A": "The client probably wanted all related tasks done",
+          "B": "What was requested, what happened, and what is still open",
+          "C": "Someone else usually handles it",
+          "D": "Only the tasks that went well"
+        },
+        "correct": "B",
+        "explanation": "A factual record enables the next caregiver or supervisor to follow up."
+      },
+      {
+        "id": "q4",
+        "prompt": "Does a request from the client automatically update the service plan?",
+        "options": {
+          "A": "Yes, if a family member agrees",
+          "B": "A request is information to consider and clarify through the approved process",
+          "C": "Yes, if the request feels reasonable",
+          "D": "Yes, once it is entered in the visit note"
+        },
+        "correct": "B",
+        "explanation": "Hear the request and check the current plan and authorization before acting."
+      },
+      {
+        "id": "q5",
+        "prompt": "When is a service plan especially useful?",
+        "options": {
+          "A": "Only at the end of the month",
+          "B": "Only when a supervisor is visiting",
+          "C": "Only during the very first visit",
+          "D": "When preparing, when a request changes, and when documenting the visit"
+        },
+        "correct": "D",
+        "explanation": "The plan guides preparation, decisions during the visit, and follow-up."
+      }
+    ]
+  }
+}

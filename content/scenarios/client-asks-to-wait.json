@@ -1,0 +1,69 @@
+{
+  "id": "client-asks-to-wait",
+  "title": "When a client asks to wait",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Who chooses when the shower happens within the plan?",
+        "options": {
+          "A": "The caregiver alone",
+          "B": "The office, by phone",
+          "C": "The incoming relative",
+          "D": "Alex, with support from the caregiver"
+        },
+        "correct": "D",
+        "explanation": "Person-centered planning starts with the client’s preferences."
+      },
+      {
+        "id": "q2",
+        "prompt": "Alex pulls away. What comes first?",
+        "options": {
+          "A": "Finish quickly",
+          "B": "Call it noncompliance",
+          "C": "Hold on more firmly so Alex does not fall",
+          "D": "Pause and ask permission"
+        },
+        "correct": "D",
+        "explanation": "Trauma-informed care gives control, explanation, and permission."
+      },
+      {
+        "id": "q3",
+        "prompt": "What belongs in the visit record?",
+        "options": {
+          "A": "Nothing, because no care was given",
+          "B": "Alex declined; alternative offered; shower pending",
+          "C": "Shower complete",
+          "D": "A guess about Alex’s motives"
+        },
+        "correct": "B",
+        "explanation": "Document observable events accurately."
+      },
+      {
+        "id": "q4",
+        "prompt": "What makes a useful handoff?",
+        "options": {
+          "A": "“All fine”",
+          "B": "A promise that tomorrow will be easier",
+          "C": "Pending task, next step, responsible person, confirmation",
+          "D": "Private update to any visitor"
+        },
+        "correct": "C",
+        "explanation": "A confirmed next step protects continuity."
+      },
+      {
+        "id": "q5",
+        "prompt": "How can you de-escalate when Alex pulls back?",
+        "options": {
+          "A": "Give space, acknowledge Alex’s concern, and offer a choice",
+          "B": "Repeat the demand louder",
+          "C": "Argue about the schedule",
+          "D": "Leave the home without saying anything"
+        },
+        "correct": "A",
+        "explanation": "Calmly acknowledging the concern and returning control can reduce tension."
+      }
+    ]
+  }
+}

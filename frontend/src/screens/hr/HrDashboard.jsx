@@ -56,7 +56,8 @@ export default function HrDashboard({ token, onLogout, onExpired }) {
     }
   }
 
-  const scenarioIds = rows ? [...new Set(rows.map((r) => r.scenario_id))] : [];
+  // Each quiz once, with its title: [id, title]
+  const quizzes = rows ? [...new Map(rows.map((r) => [r.scenario_id, r.title ?? r.scenario_id]))] : [];
   const tabs = [
     ["results", "Results"],
     ["reviews", "Reviews"],
@@ -101,7 +102,7 @@ export default function HrDashboard({ token, onLogout, onExpired }) {
       {tab === "reviews" && <Reviews token={token} onExpired={onExpired} />}
       {tab === "add" && <AddPerson token={token} onAdded={handleAdded} onExpired={onExpired} />}
       {tab === "questions" && rows && (
-        <QuestionStats token={token} scenarioIds={scenarioIds} onExpired={onExpired} />
+        <QuestionStats token={token} quizzes={quizzes} onExpired={onExpired} />
       )}
     </main>
   );

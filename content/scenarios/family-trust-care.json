@@ -1,0 +1,69 @@
+{
+  "id": "family-trust-care",
+  "title": "Family, Trust, and Care",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which example reflects Family during a visit?",
+        "options": {
+          "A": "Listen to the client’s routine and treat them with dignity",
+          "B": "Assume you know what the client prefers",
+          "C": "Offer extra help without asking",
+          "D": "Keep conversation to a minimum so the visit stays on time"
+        },
+        "correct": "A",
+        "explanation": "Family shows up as dignity, kindness, and attention to the person’s preferences."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which action builds Trust?",
+        "options": {
+          "A": "Agree with everything the client says",
+          "B": "Follow through on what you said and report what actually happened",
+          "C": "Promise a task will be done before you check the plan",
+          "D": "Say the visit went smoothly and leave out a missed task"
+        },
+        "correct": "B",
+        "explanation": "Consistent follow-through and accurate information help clients and coworkers trust your word."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which action reflects Care?",
+        "options": {
+          "A": "Take over because it is faster",
+          "B": "Do only the tasks that are quickest to finish",
+          "C": "Keep going when the client asks to pause",
+          "D": "Offer the agreed help while supporting what the client wants to do independently"
+        },
+        "correct": "D",
+        "explanation": "Care supports safety, independence, and well-being."
+      },
+      {
+        "id": "q4",
+        "prompt": "Alex chooses to leave one task for another visit. What should your record say?",
+        "options": {
+          "A": "Everything was completed",
+          "B": "The task was probably completed later",
+          "C": "Alex was not cooperative today",
+          "D": "Which task was left, what the client said, and what follow-up was arranged"
+        },
+        "correct": "D",
+        "explanation": "An accurate record tells the next caregiver what remains open and who will follow up."
+      },
+      {
+        "id": "q5",
+        "prompt": "What connects Family, Trust, and Care?",
+        "options": {
+          "A": "They are slogans used only in advertising",
+          "B": "They guide how JWR treats clients and delivers agreed services",
+          "C": "They define a list of tasks for every home",
+          "D": "They apply only when a visit is going as planned"
+        },
+        "correct": "B",
+        "explanation": "JWR’s values guide decisions during routine visits and unexpected changes."
+      }
+    ]
+  }
+}

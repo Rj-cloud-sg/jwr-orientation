@@ -1,0 +1,24 @@
+{
+  "id": "orientation-06",
+  "track": "orientation",
+  "title": "Clocking in and out",
+  "order": 6,
+  "items": [
+    {
+      "id": "missed-punch-read",
+      "type": "lesson",
+      "title": "The missing clock-in",
+      "body": [
+        "Help Taylor reconcile a visit record when your clock-in is missing and the handoff runs late.",
+        "Taylor Reed: “Your practice visit was scheduled for nine. You started at 9:06 but forgot to clock in. What do you tell me?”\nA good response: I started at 9:06 and noticed the missing entry at 9:18. How do I get it corrected?\nWhat happens: Taylor can tell which time belongs to the visit and which marks the discovery. You review the correction process together.",
+        "Taylor Reed: “You were scheduled to finish at eleven. The handoff just ended at 11:08. How will you finish the practice record?”\nA good response: I’ll record 11:08 through the approved process, explain the handoff and check on the missed start entry.\nWhat happens: Taylor can match the actual finish to your handoff and follow up on the missing start time."
+      ]
+    },
+    {
+      "id": "missed-punch-quiz",
+      "type": "quiz",
+      "title": "Check: The missing clock-in",
+      "scenario_id": "missed-punch"
+    }
+  ]
+}

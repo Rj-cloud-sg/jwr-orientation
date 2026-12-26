@@ -1,0 +1,69 @@
+{
+  "id": "coverage-when-plans-change",
+  "title": "When you can’t cover a shift",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "You may need time off for an upcoming shift. What should you do?",
+        "options": {
+          "A": "Mention it to the client during your last visit",
+          "B": "Ask a client to reschedule the visit directly",
+          "C": "Tell the office early through the current request process",
+          "D": "Wait until the day of the visit even if you already know"
+        },
+        "correct": "C",
+        "explanation": "Early notice gives the office time to arrange coverage."
+      },
+      {
+        "id": "q2",
+        "prompt": "What information helps the office act on a same-day absence?",
+        "options": {
+          "A": "A detailed personal explanation",
+          "B": "The affected assignment, when it is due, and whether you can cover it",
+          "C": "A promise that you will try to come later",
+          "D": "Only that you will not be available"
+        },
+        "correct": "B",
+        "explanation": "The office needs to identify the affected visit and decide what coverage is needed."
+      },
+      {
+        "id": "q3",
+        "prompt": "You tell a coworker you cannot make the visit. What still matters?",
+        "options": {
+          "A": "Assume that a coworker will always report it for you",
+          "B": "Notify the designated office contact through the current process",
+          "C": "Ask the client to check the schedule",
+          "D": "Post in a group chat and wait for a reply"
+        },
+        "correct": "B",
+        "explanation": "A coworker conversation may not reach the staff member who can arrange coverage."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why speak up when you first know coverage may change?",
+        "options": {
+          "A": "It means you will not need to give a reason",
+          "B": "It transfers your scheduled tasks to the client",
+          "C": "It makes a schedule update unnecessary",
+          "D": "It gives the office time to protect continuity of care"
+        },
+        "correct": "D",
+        "explanation": "Early communication helps minimize disruption to the client."
+      },
+      {
+        "id": "q5",
+        "prompt": "What determines the exact process for schedule changes?",
+        "options": {
+          "A": "The current JWR procedure and designated office instructions",
+          "B": "What another provider did at your last job",
+          "C": "Whatever the client says is easiest",
+          "D": "The first coworker available to respond"
+        },
+        "correct": "A",
+        "explanation": "Check the current approved process for exact steps, contacts and any required records."
+      }
+    ]
+  }
+}

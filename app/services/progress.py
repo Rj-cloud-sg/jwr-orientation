@@ -56,6 +56,7 @@ class ModuleStatus:
     quizzes_passed: int
     quizzes_total: int
     complete: bool
+    locked: bool  # an earlier chapter, or the sign-off for training, is not finished yet
     items: tuple[ItemStatus, ...]
 
 
@@ -115,6 +116,7 @@ def _status(
         quizzes_passed=sum(s.done for s in quizzes),
         quizzes_total=len(quizzes),
         complete=all(s.done for s in statuses),
+        locked=module_locked,
         items=tuple(statuses),
     )
 

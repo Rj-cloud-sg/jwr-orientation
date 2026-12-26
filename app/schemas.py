@@ -110,6 +110,26 @@ class SummaryRowOut(BaseModel):
     perfect: bool
     last_attempt_at: datetime | None
     started: bool
+    # From the content files. None when the quiz is no longer part of the course.
+    title: str | None = None
+    module_order: int | None = None
+
+    @classmethod
+    def from_rows(cls, rows, catalog) -> "list[SummaryRowOut]":
+        """Add each quiz's title, and put every learner's rows in course order."""
+        last = len(catalog) + 1
+        ordered = sorted(
+            rows,
+            key=lambda r: (r.employee_number, catalog[r.scenario_id].position if r.scenario_id in catalog else last),
+        )
+        result = []
+        for row in ordered:
+            out = cls.model_validate(row)
+            info = catalog.get(row.scenario_id)
+            if info:
+                out.title, out.module_order = info.title, info.module_order
+            result.append(out)
+        return result
 
 
 EmployeeNumber = Annotated[
@@ -192,6 +212,7 @@ class ModuleProgressOut(BaseModel):
     quizzes_passed: int
     quizzes_total: int
     complete: bool
+    locked: bool
 
 
 class ModuleProgressDetailOut(ModuleProgressOut):

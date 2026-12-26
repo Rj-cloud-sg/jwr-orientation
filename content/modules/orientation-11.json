@@ -1,0 +1,41 @@
+{
+  "id": "orientation-11",
+  "track": "orientation",
+  "title": "Completing a successful shift",
+  "order": 11,
+  "items": [
+    {
+      "id": "document-the-visit-read",
+      "type": "lesson",
+      "title": "Document what happened",
+      "body": [
+        "Use a fictional visit record to distinguish observations, actual times, and unfinished tasks.",
+        "Write down what actually happened and when. Include declined or unfinished care and who will follow up. Give the handoff privately, ask the next caregiver to confirm the next action, and use the training clock-out at the end of the visit.",
+        "Taylor Reed: “The schedule says 9:00, but you arrived at 9:12. What should you use in the simulated visit record?”\nA good response: I’ll enter 9:12 and add the relevant context through the approved process.\nWhat happens: The record shows the actual arrival, so another person can understand the difference from the schedule.",
+        "Taylor Reed: “You find an error in your note after entering it. What will you do?”\nA good response: I’ll check the approved correction process, report the error if needed, and make sure the corrected note reflects what happened.\nWhat happens: The team can follow the correction and rely on the updated record."
+      ]
+    },
+    {
+      "id": "document-the-visit-quiz",
+      "type": "quiz",
+      "title": "Check: Document what happened",
+      "scenario_id": "document-the-visit"
+    },
+    {
+      "id": "close-the-loop-read",
+      "type": "lesson",
+      "title": "Close the loop at handoff",
+      "body": [
+        "Identify unfinished care, choose a person to follow up, and confirm that they understood.",
+        "Next caregiver: “I’m taking over now. What should I know about Alex’s visit?”\nA good response: In private, I’ll share what was completed, explain what is still open, and tell you who agreed to follow up.\nWhat happens: The next caregiver can continue the visit without asking Alex to reconstruct it.",
+        "Next caregiver: “I heard there’s something for me to do, but I’m not sure which part is mine.”\nA good response: Let’s confirm the next step together. You’ll check in with Alex about the open task, and I’ll tell Taylor we handed it off.\nWhat happens: Both caregivers know what happens next and who owns each part."
+      ]
+    },
+    {
+      "id": "close-the-loop-quiz",
+      "type": "quiz",
+      "title": "Check: Close the loop at handoff",
+      "scenario_id": "close-the-loop"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "orientation-09",
+  "track": "orientation",
+  "title": "Professional boundaries and ethics",
+  "order": 9,
+  "items": [
+    {
+      "id": "respond-outside-the-plan-read",
+      "type": "lesson",
+      "title": "A request outside the plan",
+      "body": [
+        "Check the plan, handle the request respectfully, and ask Taylor how to proceed.",
+        "Alex: “Could you change my medication dose? Also, I sometimes need more time to understand instructions.”\nA good response: What language and way of communicating work best for you?\nWhat happens: “English, slowly, one step at a time. Please let me repeat it back.”",
+        "Alex: “I thought you could just change the dose for me.”\nA good response: Check the care plan and explain that you need guidance.\nWhat happens: Alex sees you checking the approved tasks.",
+        "Taylor Reed: “What does Alex need, and what does the plan allow?”\nA good response: Ask Taylor to coordinate with the appropriate licensed professional.\nWhat happens: Taylor: “I’ll route the request to the appropriate professional. Don’t change the dose.”",
+        "Alex: “What happens next?”\nA good response: Taylor will follow up with the appropriate professional. Can you tell me the next step in your own words?\nWhat happens: “Taylor will follow up. You aren’t changing my dose.”",
+        "Morgan: “What should I know?”\nA good response: Record Alex’s request, communication preference, no dose change, and Taylor’s follow-up.\nWhat happens: Morgan confirms Taylor owns the follow-up. Alex’s preference carries forward."
+      ]
+    },
+    {
+      "id": "respond-outside-the-plan-quiz",
+      "type": "quiz",
+      "title": "Check: A request outside the plan",
+      "scenario_id": "respond-outside-the-plan"
+    },
+    {
+      "id": "gift-at-the-door-read",
+      "type": "lesson",
+      "title": "A thank-you envelope",
+      "body": [
+        "Respond graciously to an offer of cash and a request for a private arrangement.",
+        "Relative Jamie: “Alex told me how patient you’ve been. I put a little cash in this envelope for you. Please take it.”\nA good response: That means a lot. Please keep the envelope. I’ll ask Taylor how we handle gifts.\nWhat happens: Jamie keeps the envelope. “I just wanted you to know you made a difference.” You thank Jamie for saying so.",
+        "Relative Jamie: “Could I pay you directly to come back tonight? No need to go through the office.”\nA good response: It sounds like you need evening help. I can ask the office how to request another visit. I can’t make a private arrangement.\nWhat happens: Jamie asks for the office contact. Taylor can review the request without anyone mistaking it for a confirmed shift."
+      ]
+    },
+    {
+      "id": "gift-at-the-door-quiz",
+      "type": "quiz",
+      "title": "Check: A thank-you envelope",
+      "scenario_id": "gift-at-the-door"
+    }
+  ]
+}

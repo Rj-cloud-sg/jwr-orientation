@@ -3,6 +3,7 @@ import Login from "./screens/Login.jsx";
 import Hub from "./screens/Hub.jsx";
 import Module from "./screens/Module.jsx";
 import Orientation from "./screens/Orientation.jsx";
+import Progress from "./screens/Progress.jsx";
 import InfoPage from "./screens/InfoPage.jsx";
 import { Resources, CareGuide } from "./screens/Resources.jsx";
 import Shell from "./components/Shell.jsx";
@@ -52,7 +53,9 @@ export default function App() {
           />
         );
       case "orientation":
-        return <Orientation token={token} onOpenModule={openModule} onExpired={handleLogout} />;
+        return <Orientation token={token} onOpenModule={openModule} onNavigate={goTo} onExpired={handleLogout} />;
+      case "progress":
+        return <Progress token={token} onExpired={handleLogout} />;
       case "resources":
         return <Resources onNavigate={goTo} />;
       case "care":

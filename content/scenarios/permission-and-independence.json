@@ -1,0 +1,69 @@
+{
+  "id": "permission-and-independence",
+  "title": "Ask before you help",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Alex can do part of the task independently. What should you do?",
+        "options": {
+          "A": "Ask what help they want and let them do what they can",
+          "B": "Take over so the schedule stays on track",
+          "C": "Assume they need no support at all",
+          "D": "Wait outside until Alex is finished"
+        },
+        "correct": "A",
+        "explanation": "Supporting independence includes asking where help is wanted."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should happen before you begin hands-on support?",
+        "options": {
+          "A": "Ask a family member instead of Alex",
+          "B": "Begin and explain only if Alex objects",
+          "C": "Explain what you are offering and ask permission",
+          "D": "Ask when the previous caregiver did the same task"
+        },
+        "correct": "C",
+        "explanation": "An explanation and permission give the client a chance to choose and ask questions."
+      },
+      {
+        "id": "q3",
+        "prompt": "Alex asks you to check back later. Which response respects that?",
+        "options": {
+          "A": "Continue because the task is on the plan",
+          "B": "Remind Alex every few minutes until the task is done",
+          "C": "Acknowledge the request and agree on a check-in if appropriate",
+          "D": "Leave without telling anyone the task remains open"
+        },
+        "correct": "C",
+        "explanation": "A check-in can preserve the client’s choice and keep care needs visible."
+      },
+      {
+        "id": "q4",
+        "prompt": "Which choice best supports dignity?",
+        "options": {
+          "A": "Speak directly to Alex and let them describe their preferences",
+          "B": "Discuss Alex’s routine as if they were not in the room",
+          "C": "Tell Alex that their request will make your shift harder",
+          "D": "Finish Alex’s sentences to save time"
+        },
+        "correct": "A",
+        "explanation": "Speak to the client directly and include them in decisions about their care."
+      },
+      {
+        "id": "q5",
+        "prompt": "Why explain each step before helping?",
+        "options": {
+          "A": "It is only needed the first time you meet a client",
+          "B": "It gives the client an opportunity to understand, ask, and decide",
+          "C": "It removes the need to listen once the task starts",
+          "D": "It lets you use the same pace for everyone"
+        },
+        "correct": "B",
+        "explanation": "Explaining help makes it easier for the client to choose and stay involved."
+      }
+    ]
+  }
+}

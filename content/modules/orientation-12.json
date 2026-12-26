@@ -1,0 +1,31 @@
+{
+  "id": "orientation-12",
+  "track": "orientation",
+  "title": "Interactive first-shift simulation",
+  "order": 12,
+  "items": [
+    {
+      "id": "first-shift-read",
+      "type": "lesson",
+      "title": "A morning with Alex",
+      "body": [
+        "Support Alex with breakfast and a choice about personal care. Handle a surprise at the door and a delay at shift change.",
+        "Taylor Reed: “You’re with Alex from nine to eleven. Today’s plan covers breakfast and an offer of help with a shower. Alex needs continuous coverage until Morgan takes over. What will you check before leaving?”\nA good response: I’ll check the updated plan, Morgan’s start time and how to reach you if anything changes.\nWhat happens: You notice a note in the plan. Alex likes to make the toast. Morgan is due at eleven, and Taylor is covering the office phone.",
+        "Alex: “Good morning. I was expecting someone from JWR, but I don’t think we’ve met.”\nA good response: I’ll introduce myself by name. “I’m your caregiver from JWR. May I come in and hear how you’d like to start?”\nWhat happens: Alex opens the door wider. “Of course. I’m glad you asked.” You record the start in the practice clock.",
+        "Alex: “I’d like breakfast first. I’m unsure about a shower today.”\nA good response: Breakfast first sounds good. Would you like me to check back about the shower afterward?\nWhat happens: Alex smiles. “Yes, please. I’d like a few minutes to wake up.”",
+        "Alex: “I’m ready to make the toast. Is the way to the counter clear?”\nA good response: There’s water by the sink. Let’s pause here while I check the safety instructions and get help if needed.\nWhat happens: Alex stays clear of the wet area. You follow the agreed steps and confirm the route is clear before breakfast.",
+        "Alex: “The floor is clear now. I’m glad I got to make my toast. I’ve decided against a shower this morning. Could Morgan ask again this afternoon?”\nA good response: Of course. I’ll record your choice and ask Morgan to check in this afternoon.\nWhat happens: Alex nods. “That’s all I needed.” You have a specific request to share with Morgan.",
+        "Relative Jamie: “I’m Alex’s cousin. Did Alex have a shower? And can you run to the store for me? I’m in a hurry.”\nA good response: I hear you’re short on time. I need to protect Alex’s privacy and stay here. I can help you reach the office about your request.\nWhat happens: Jamie takes the office contact. You stay with Alex and keep care details private.",
+        "Taylor Reed: “Your practice note has “shower completed” checked. Can you walk me through what happened?”\nA good response: That’s an error. Alex declined this morning and wants Morgan to ask later. I’ll follow the correction process and flag the follow-up.\nWhat happens: The corrected entry now matches Alex’s choice. Taylor asks you to confirm the follow-up directly with Morgan.",
+        "Alex: “Morgan isn’t here yet. You said your shift ends at eleven. Am I going to be on my own?”\nA good response: I’ll stay with you and contact Taylor now so we know who’s taking over and when.\nWhat happens: Taylor reaches Morgan, who is delayed by roadwork. You tell Alex about the updated arrival and stay until Morgan takes over.",
+        "Morgan: “I’m here to take over. We can speak privately now. What does Alex need from me?”\nA good response: Breakfast is done. Alex declined the shower this morning and asked you to check back this afternoon. Can you take that on?\nWhat happens: Morgan confirms the request. You let Alex know Morgan has taken over and record the actual finish after the handoff."
+      ]
+    },
+    {
+      "id": "first-shift-quiz",
+      "type": "quiz",
+      "title": "Check: A morning with Alex",
+      "scenario_id": "first-shift"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "gift-at-the-door",
+  "title": "A thank-you envelope",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A family member offers cash and you are unsure of the gift procedure. What is the best response?",
+        "options": {
+          "A": "Thank them, leave the cash with them and check the guidance",
+          "B": "Accept it and share it with the next caregiver",
+          "C": "Accept the sealed envelope for now",
+          "D": "Decide based on the amount"
+        },
+        "correct": "A",
+        "explanation": "You can appreciate the gesture while keeping money in the family’s possession and asking for direction."
+      },
+      {
+        "id": "q2",
+        "prompt": "Jamie wants to pay you directly for another visit. What can you offer?",
+        "options": {
+          "A": "Help reaching the office to discuss the request",
+          "B": "A personal price for the evening",
+          "C": "Your personal phone number for next time",
+          "D": "A promise that a coworker will cover it"
+        },
+        "correct": "A",
+        "explanation": "A service request needs review before anyone can promise an additional visit."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why can a private agreement create a problem for Alex?",
+        "options": {
+          "A": "The family would have to use an envelope",
+          "B": "It makes the original shift shorter",
+          "C": "Alex would have to write a new service plan",
+          "D": "Alex may expect coverage that the care team has never confirmed"
+        },
+        "correct": "D",
+        "explanation": "The team needs to know which visits are authorized and who has accepted responsibility."
+      },
+      {
+        "id": "q4",
+        "prompt": "Taylor asks what happened. Which account is most helpful?",
+        "options": {
+          "A": "Someone at the house offered me something, but I forget who",
+          "B": "Jamie was trying to cause trouble",
+          "C": "Jamie offered cash and asked about an evening visit. I left the envelope with Jamie and referred the request to the office.",
+          "D": "There was nothing worth discussing"
+        },
+        "correct": "C",
+        "explanation": "Describe the offer, your response and any open request without guessing at motives."
+      },
+      {
+        "id": "q5",
+        "prompt": "Where should you look for current rules about gifts and money?",
+        "options": {
+          "A": "The amount another caregiver remembers",
+          "B": "Approved JWR guidance and the designated supervisor",
+          "C": "An online caregiver forum",
+          "D": "A family member’s usual practice"
+        },
+        "correct": "B",
+        "explanation": "A previous experience or informal custom does not establish the rules for your assignment."
+      }
+    ]
+  }
+}

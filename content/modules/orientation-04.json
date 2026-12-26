@@ -1,0 +1,24 @@
+{
+  "id": "orientation-04",
+  "track": "orientation",
+  "title": "Professional appearance and conduct",
+  "order": 4,
+  "items": [
+    {
+      "id": "ready-for-work-read",
+      "type": "lesson",
+      "title": "Ready for the door",
+      "body": [
+        "Choose how to handle a spill on your work clothes and a personal call during a visit.",
+        "Taylor Reed: “That coffee caught the front of your shirt. You have time to change before you leave. What’s your plan?”\nA good response: I’ll change into my clean spare, freshen up and check that I’m ready for today’s tasks.\nWhat happens: You’re ready with time to spare. Taylor shows you where to check the current dress guidance before your next shift.",
+        "Alex: “Your phone keeps buzzing. Should I finish telling you about my morning later?”\nA good response: Sorry about the interruption. I’ll silence my personal alerts. You were telling me about this morning?\nWhat happens: Alex picks up where they left off and mentions a change they’d like to make to breakfast."
+      ]
+    },
+    {
+      "id": "ready-for-work-quiz",
+      "type": "quiz",
+      "title": "Check: Ready for the door",
+      "scenario_id": "ready-for-work"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "communicate-a-delay",
+  "title": "Running late",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "When a road closure delays you…",
+        "options": {
+          "A": "Call while driving",
+          "B": "Stop safely and call the office with an estimate",
+          "C": "Text the client from the road at the next red light",
+          "D": "Wait until arrival"
+        },
+        "correct": "B",
+        "explanation": "Early communication helps arrange coverage; leave a message if unanswered."
+      },
+      {
+        "id": "q2",
+        "prompt": "Your arrival estimate changes. You should…",
+        "options": {
+          "A": "Keep the first estimate",
+          "B": "Ask Alex to guess",
+          "C": "Update the office safely",
+          "D": "Wait to see whether you make up the time"
+        },
+        "correct": "C",
+        "explanation": "Updated estimates reduce uncertainty for clients."
+      },
+      {
+        "id": "q3",
+        "prompt": "Arrived at 9:32 for a 9:00 shift. Record…",
+        "options": {
+          "A": "9:32",
+          "B": "9:15, halfway between the two",
+          "C": "9:00",
+          "D": "9:20"
+        },
+        "correct": "A",
+        "explanation": "Use actual arrival time, never the scheduled time."
+      },
+      {
+        "id": "q4",
+        "prompt": "Planned time off requires…",
+        "options": {
+          "A": "At least two weeks’ notice and an office request form",
+          "B": "A last-minute text only",
+          "C": "Asking another caregiver to cover without telling the office",
+          "D": "No communication"
+        },
+        "correct": "A",
+        "explanation": "For an absence call the office; leave a message if nobody answers."
+      },
+      {
+        "id": "q5",
+        "prompt": "Emergency absence requires…",
+        "options": {
+          "A": "Waiting until the shift ends",
+          "B": "Only telling a coworker",
+          "C": "Sending an email the next day",
+          "D": "You or someone else calls as soon as possible"
+        },
+        "correct": "D",
+        "explanation": "JWR needs prompt notice to arrange client coverage."
+      }
+    ]
+  }
+}

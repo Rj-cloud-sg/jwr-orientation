@@ -2,6 +2,7 @@
 const LINKS = [
   ["hub", "Employee hub"],
   ["orientation", "Orientation"],
+  ["progress", "My progress"],
   ["simulations", "Simulations"],
   ["resources", "Resources"],
 ];

@@ -1,0 +1,27 @@
+{
+  "id": "orientation-10",
+  "track": "orientation",
+  "title": "Safety awareness and accountability",
+  "order": 10,
+  "items": [
+    {
+      "id": "notice-a-kitchen-hazard-read",
+      "type": "lesson",
+      "title": "Kitchen safety check",
+      "body": [
+        "Notice what is in Alex’s walking area, consult the fictional safety instructions, and decide how to proceed.",
+        "Practice recognizing spills, used supplies, blocked paths and unsafe equipment. Pause when something is unsafe or you do not have the training or supplies for the assigned task. Use the approved safety instructions in the service plan and request help.",
+        "Alex: “There’s water by the sink. My walker needs to go through there.”\nA good response: Ask Alex to wait safely; check the safety checklist.\nWhat happens: Alex stays seated while you plan a clear walking path.",
+        "You notice: “Used care supplies sit beside the breakfast dishes.”\nA good response: Use appropriate protection; dispose of supplies as instructed, clean, and wash hands.\nWhat happens: Used supplies are separated from food and hands are clean.",
+        "Alex: “Could you clear the spill now?”\nA good response: Clean and dry the spill; recheck the walking path.\nWhat happens: Alex: “I feel safer getting up now.”",
+        "Alex: “What if I fell and couldn’t get up?”\nA good response: I’d get emergency help as needed, stay with you, and notify the office.\nWhat happens: Alex knows you will stay and seek appropriate help."
+      ]
+    },
+    {
+      "id": "notice-a-kitchen-hazard-quiz",
+      "type": "quiz",
+      "title": "Check: Kitchen safety check",
+      "scenario_id": "notice-a-kitchen-hazard"
+    }
+  ]
+}

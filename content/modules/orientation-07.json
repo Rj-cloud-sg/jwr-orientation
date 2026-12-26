@@ -1,0 +1,79 @@
+{
+  "id": "orientation-07",
+  "track": "orientation",
+  "title": "Person-centered care",
+  "order": 7,
+  "items": [
+    {
+      "id": "services-and-daily-living-read",
+      "type": "lesson",
+      "title": "Recognize common home care services",
+      "body": [
+        "Distinguish support with self-care, household routines, companionship, and other assigned services.",
+        "Personal care supports everyday self-care. Homemaking supports household routines. Companionship means social contact and activities. Respite gives a regular caregiver time away. Friendly reassurance is a check-in. Chore services address designated household upkeep.",
+        "Activities of daily living, or ADLs, are basic self-care activities such as bathing and dressing. Instrumental activities of daily living, or IADLs, are activities such as planning meals and managing household routines.",
+        "Taylor Reed: “Alex’s plan lists help getting dressed and help with breakfast preparation. What kind of daily activities are these?”\nA good response: Getting dressed is basic self-care. Breakfast preparation supports the household routine. I’ll check how Alex wants each task done.\nWhat happens: The two tasks support different needs. The plan and Alex’s preferences guide what help you offer.",
+        "Alex: “My last caregiver helped a different client with a big outdoor project. Can you do the same here?”\nA good response: Let’s check what’s assigned for your visit. If it isn’t clear, I’ll ask Taylor to clarify.\nWhat happens: Alex sees that you are taking the request seriously and checking what can be arranged."
+      ]
+    },
+    {
+      "id": "services-and-daily-living-quiz",
+      "type": "quiz",
+      "title": "Check: Recognize common home care services",
+      "scenario_id": "services-and-daily-living"
+    },
+    {
+      "id": "read-the-service-plan-read",
+      "type": "lesson",
+      "title": "Use the individual service plan",
+      "body": [
+        "Choose how to handle an incomplete instruction or a change in the client’s preference.",
+        "These descriptions help you recognize the categories. A service label does not establish your assignment. Check the individual plan and ask your supervisor if a requested task is missing or unclear.",
+        "Alex: “Can we do the meal prep first today instead of starting the other task?”\nA good response: Let’s look at the plan and see what can be done in a different order. What’s important to you this morning?\nWhat happens: Alex can explain their preference while you check what the visit allows.",
+        "Taylor Reed: “The plan lists support, but the exact task you were asked to do is unclear. What are you going to record?”\nA good response: What Alex asked for, what we actually did, and what is still waiting for clarification.\nWhat happens: The record distinguishes a request from care that was actually delivered."
+      ]
+    },
+    {
+      "id": "read-the-service-plan-quiz",
+      "type": "quiz",
+      "title": "Check: Use the individual service plan",
+      "scenario_id": "read-the-service-plan"
+    },
+    {
+      "id": "permission-and-independence-read",
+      "type": "lesson",
+      "title": "Ask before you help",
+      "body": [
+        "Practice offering help in a way that gives Alex control over their routine.",
+        "Ask permission, explain what you are offering and listen to the client’s answer. If a client wants to wait or decline, acknowledge their choice and check the service plan for the next step. Document what happened, including care still pending, so the next caregiver can follow through.",
+        "Ask what the client prefers to do independently and where they want help. A request for a task involving special training, a change in the plan or unclear authorization goes to the supervisor.",
+        "Alex: “I can button my own shirt. It just takes me longer.”\nA good response: Take your time. Would you like help with any part of getting ready?\nWhat happens: Alex stays involved and can ask for the help they prefer.",
+        "Alex: “I’m fine for now. Could you check back in a bit?”\nA good response: Of course. I’ll give you some space and check back when you’re ready.\nWhat happens: Alex knows the offer still stands and that you heard their preference."
+      ]
+    },
+    {
+      "id": "permission-and-independence-quiz",
+      "type": "quiz",
+      "title": "Check: Ask before you help",
+      "scenario_id": "permission-and-independence"
+    },
+    {
+      "id": "client-asks-to-wait-read",
+      "type": "lesson",
+      "title": "When a client asks to wait",
+      "body": [
+        "Respond to a declined shower, check back, and carry any unfinished care into the handoff.",
+        "Alex: “Come in. I felt rushed last time. I’d rather wait on the shower.”\nA good response: What time would feel better for you?\nWhat happens: Alex relaxes. “After breakfast.”",
+        "Alex: “I want to know what you’re going to do before you touch my arm.”\nA good response: May I help you stand? We can pause whenever you want.\nWhat happens: “Yes. Thank you for asking.”",
+        "Alex: “Breakfast was good. I’m still not ready for a shower today.”\nA good response: Ask if the shower works now, and offer to stop at any point.\nWhat happens: Alex declines today but appreciates being asked.",
+        "Incoming caregiver Morgan: “What is left to do, and who is following up?”\nA good response: Alex declined the shower. A washcloth was offered. Taylor will review the plan with Alex.\nWhat happens: Morgan: “Shower is pending. I’ll confirm Taylor has the update.”"
+      ]
+    },
+    {
+      "id": "client-asks-to-wait-quiz",
+      "type": "quiz",
+      "title": "Check: When a client asks to wait",
+      "scenario_id": "client-asks-to-wait"
+    }
+  ]
+}

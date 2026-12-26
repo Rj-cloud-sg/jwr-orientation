@@ -1,0 +1,69 @@
+{
+  "id": "missed-punch",
+  "title": "The missing clock-in",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Your shift was scheduled for 9:00. You started at 9:06 and noticed the missed entry at 9:18. Which is the actual start?",
+        "options": {
+          "A": "9:18",
+          "B": "9:00",
+          "C": "9:06",
+          "D": "9:12"
+        },
+        "correct": "C",
+        "explanation": "You began at 9:06. The other times describe the schedule and when you discovered the problem."
+      },
+      {
+        "id": "q2",
+        "prompt": "A clock-in is missing. What information should you give the designated contact?",
+        "options": {
+          "A": "Nothing, because the schedule already shows the visit",
+          "B": "Only your next scheduled visit",
+          "C": "The affected visit, actual start if known and what went wrong",
+          "D": "The usual time another caregiver starts"
+        },
+        "correct": "C",
+        "explanation": "The office needs enough information to identify the right visit and help correct the record."
+      },
+      {
+        "id": "q3",
+        "prompt": "You cannot recall the exact minute you started. What would be an honest response?",
+        "options": {
+          "A": "Explain the uncertainty and ask how to verify the time",
+          "B": "Use the nearest scheduled time as a fact",
+          "C": "Leave the start time blank and say nothing",
+          "D": "Ask a coworker to enter their own start time for you"
+        },
+        "correct": "A",
+        "explanation": "Flag the uncertainty so it can be checked. A guess can create an inaccurate record."
+      },
+      {
+        "id": "q4",
+        "prompt": "The handoff ends at 11:08. Your schedule says 11:00. Which finish belongs in this practice record?",
+        "options": {
+          "A": "11:00",
+          "B": "11:08",
+          "C": "11:04",
+          "D": "11:15"
+        },
+        "correct": "B",
+        "explanation": "Use the actual finish and explain the change through the approved process."
+      },
+      {
+        "id": "q5",
+        "prompt": "Does completing this exercise update a live AxisCare visit?",
+        "options": {
+          "A": "Only if the client signs it",
+          "B": "Yes, once Taylor responds",
+          "C": "Yes, if the clock times are correct",
+          "D": "No, it only records Academy practice"
+        },
+        "correct": "D",
+        "explanation": "The simulation has no connection to live visit verification. Use JWR’s authorized system for a real visit."
+      }
+    ]
+  }
+}

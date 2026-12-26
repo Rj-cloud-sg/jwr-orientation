@@ -1,0 +1,69 @@
+{
+  "id": "respond-outside-the-plan",
+  "title": "A request outside the plan",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A request is outside the plan. You should…",
+        "options": {
+          "A": "Do it anyway",
+          "B": "Listen, check the plan, and consult Taylor",
+          "C": "Agree now and tell Taylor next week",
+          "D": "Ignore Alex"
+        },
+        "correct": "B",
+        "explanation": "Respect the request while staying within authorized tasks."
+      },
+      {
+        "id": "q2",
+        "prompt": "How do you learn communication preferences?",
+        "options": {
+          "A": "Assume from their name",
+          "B": "Speak louder automatically",
+          "C": "Copy what the last caregiver did",
+          "D": "Ask the client respectfully"
+        },
+        "correct": "D",
+        "explanation": "Cultural competency means asking rather than assuming."
+      },
+      {
+        "id": "q3",
+        "prompt": "If language support is needed…",
+        "options": {
+          "A": "Ask a neighbor to interpret private details",
+          "B": "Guess the meaning",
+          "C": "Skip the explanation",
+          "D": "Ask the office for approved language assistance"
+        },
+        "correct": "D",
+        "explanation": "Use approved assistance; confirm understanding."
+      },
+      {
+        "id": "q4",
+        "prompt": "Who follows up on the dose request in this scene?",
+        "options": {
+          "A": "The caregiver changes it",
+          "B": "Taylor coordinates with the appropriate professional",
+          "C": "Alex’s cousin Jamie",
+          "D": "An unapproved visitor"
+        },
+        "correct": "B",
+        "explanation": "The caregiver does not independently change a medication dose."
+      },
+      {
+        "id": "q5",
+        "prompt": "A useful record includes…",
+        "options": {
+          "A": "An action that never happened",
+          "B": "Only “done”",
+          "C": "Request, actual action, preferences, and follow-up owner",
+          "D": "How you felt about the request"
+        },
+        "correct": "C",
+        "explanation": "Accurate records preserve continuity and accountability."
+      }
+    ]
+  }
+}

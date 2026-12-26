@@ -1,0 +1,28 @@
+{
+  "id": "orientation-03",
+  "track": "orientation",
+  "title": "The JWR CARE standard",
+  "order": 3,
+  "items": [
+    {
+      "id": "jwr-care-standards-read",
+      "type": "lesson",
+      "title": "CARE in practice",
+      "body": [
+        "Apply Consistent, Accountable, Respectful, and Empathetic to everyday choices.",
+        "Consistent. Arrive prepared, follow the service plan and provide dependable care every shift. Ask yourself: Can my client depend on me?",
+        "Accountable. Communicate, document accurately, take responsibility and follow through. Ask yourself: Am I doing what I said I would do?",
+        "Respectful. Protect client dignity, privacy, preferences and independence. Ask yourself: Am I treating my client with the dignity they deserve?",
+        "Empathetic. Listen, demonstrate patience and understand each client’s individual needs. Ask yourself: How would I feel in their situation?",
+        "Alex: “I’m taking a little longer today. Are you in a hurry?”\nA good response: We can take this one step at a time. What would make this easier for you?\nWhat happens: Alex has time to explain what they need. Listening supports a calmer visit.",
+        "Taylor Reed: “I heard you offered to check on a question for Alex. What happens next?”\nA good response: I’ll confirm who can answer, tell Alex what follow-up was arranged, and hand it off if it’s still open.\nWhat happens: Taylor knows who owns the next step and Alex can tell when to expect an update."
+      ]
+    },
+    {
+      "id": "jwr-care-standards-quiz",
+      "type": "quiz",
+      "title": "Check: CARE in practice",
+      "scenario_id": "jwr-care-standards"
+    }
+  ]
+}

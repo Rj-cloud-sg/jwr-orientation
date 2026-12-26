@@ -1,0 +1,69 @@
+{
+  "id": "document-the-visit",
+  "title": "Document what happened",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which arrival time belongs in the simulated record if you got there at 9:12 for a 9:00 visit?",
+        "options": {
+          "A": "9:12",
+          "B": "9:00",
+          "C": "9:30, to allow time for settling in",
+          "D": "The midpoint between 9:00 and 9:12"
+        },
+        "correct": "A",
+        "explanation": "The record should reflect the time you actually arrived."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which note is most useful to the next caregiver?",
+        "options": {
+          "A": "Pretty good visit. Everything was probably handled.",
+          "B": "Meal preparation completed. Alex declined the shower. Taylor will follow up.",
+          "C": "Alex was difficult, so I moved on.",
+          "D": "See yesterday’s note."
+        },
+        "correct": "B",
+        "explanation": "The first note describes observable facts, the unfinished task, and who is following up."
+      },
+      {
+        "id": "q3",
+        "prompt": "What should you do if a visit note contains an error?",
+        "options": {
+          "A": "Delete the whole note and start over without telling anyone",
+          "B": "Leave it so the original entry stays consistent",
+          "C": "Ask the next caregiver to guess what you meant",
+          "D": "Use the approved correction process and seek help if it is unclear"
+        },
+        "correct": "D",
+        "explanation": "Corrections should reflect what happened and follow JWR’s approved process."
+      },
+      {
+        "id": "q4",
+        "prompt": "You offered a task and Alex declined. How should you record it?",
+        "options": {
+          "A": "The task was completed because you offered it",
+          "B": "The task was not on the plan",
+          "C": "Leave it out because there was no care to record",
+          "D": "The task was offered and declined, with any follow-up that was arranged"
+        },
+        "correct": "D",
+        "explanation": "Accurately recording a refusal keeps pending care visible."
+      },
+      {
+        "id": "q5",
+        "prompt": "What are the clock and visit notes in this chapter?",
+        "options": {
+          "A": "Live client records that can be submitted to the office",
+          "B": "Fictional practice for documenting actual work",
+          "C": "A replacement for approved visit verification",
+          "D": "A test of how fast you can write"
+        },
+        "correct": "B",
+        "explanation": "These are fictional examples. Use approved work systems and instructions for real visits."
+      }
+    ]
+  }
+}

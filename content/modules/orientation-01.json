@@ -1,0 +1,26 @@
+{
+  "id": "orientation-01",
+  "track": "orientation",
+  "title": "Welcome to JWR",
+  "order": 1,
+  "items": [
+    {
+      "id": "a-family-company-read",
+      "type": "lesson",
+      "title": "A family company",
+      "body": [
+        "Meet JWR and practice introducing yourself on a first visit.",
+        "JWR means Johnson with Riley. The Johnson and Riley families joined together to create JWR Health Services. Entering someone’s home means representing that family company and its commitment to dependable, compassionate care.",
+        "Home care supports people in the places and routines that matter to them. Our goal is for every client to feel comfortable recommending JWR to someone who needs care.",
+        "Taylor Reed: “Your first assignment is with Alex. Before you ring the bell, tell me how you’ll introduce yourself.”\nA good response: I’m your caregiver from JWR Health Services. Is this still a good time to go over today’s visit?\nWhat happens: Alex knows who is at the door and can tell you whether it is a good time to get started.",
+        "Alex: “I haven’t worked with JWR before. What does the name stand for?”\nA good response: Johnson with Riley. The two families came together to start JWR Health Services.\nWhat happens: Alex connects your introduction to the company name and has an opening to ask about the visit."
+      ]
+    },
+    {
+      "id": "a-family-company-quiz",
+      "type": "quiz",
+      "title": "Check: A family company",
+      "scenario_id": "a-family-company"
+    }
+  ]
+}

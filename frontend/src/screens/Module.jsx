@@ -190,7 +190,7 @@ export default function Module({ moduleId, startItemId, token, onHub, onExpired 
       <p className="progress">Step {index + 1} of {module.items.length} · {TYPE_NAMES[item.type] ?? item.type}</p>
       <h1>{item.title}</h1>
 
-      {item.type === "lesson" && item.body?.map((para, i) => <p key={i}>{para}</p>)}
+      {item.type === "lesson" && item.body?.map((para, i) => <p key={i} className="para">{para}</p>)}
 
       {item.type === "video" && (
         <>

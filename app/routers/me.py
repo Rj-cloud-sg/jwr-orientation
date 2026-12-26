@@ -13,7 +13,7 @@ from app.schemas import (
 )
 from app.services.content import list_scenario_ids
 from app.services.hr import hr_summary
-from app.services.modules import UnknownModuleError
+from app.services.modules import UnknownModuleError, quiz_catalog
 from app.services.signoff import OrientationIncompleteError, WrongStepError, acknowledge, signoff_status
 from app.services.progress import (
     InvalidDraftError,
@@ -34,10 +34,8 @@ router = APIRouter(prefix="/me")
 @router.get("/results", response_model=list[SummaryRowOut])
 def my_results(db: Session = Depends(get_db), learner: Learner = Depends(get_current_learner)):
     """The signed-in learner's own results, one row per scenario (never anyone else's)."""
-    return [
-        SummaryRowOut.model_validate(row)
-        for row in hr_summary(db, list_scenario_ids(), learner_id=learner.id)
-    ]
+    rows = hr_summary(db, list_scenario_ids(), learner_id=learner.id)
+    return SummaryRowOut.from_rows(rows, quiz_catalog())
 
 
 @router.get("/progress", response_model=ProgressOut)

@@ -1,0 +1,26 @@
+{
+  "id": "orientation-02",
+  "track": "orientation",
+  "title": "Company culture and core values",
+  "order": 2,
+  "items": [
+    {
+      "id": "family-trust-care-read",
+      "type": "lesson",
+      "title": "Family, Trust, and Care",
+      "body": [
+        "Practice showing JWR’s values in an ordinary conversation at home.",
+        "Family means treating clients with dignity and making them feel valued. Trust means being dependable, honest, prepared and professional. Care means supporting safety, independence and well-being.",
+        "Family, Trust and Care are who we are. JWR CARE is how we show it. Use the working standards to notice how a choice may affect the client.",
+        "Alex: “Everyone has their own way of making breakfast. I’d like to tell you how I do mine.”\nA good response: I’d like to hear it. What would you like to do yourself, and where would you like help?\nWhat happens: Alex explains their routine. You can provide the support they want while leaving room for independence.",
+        "Alex: “Could you tell Taylor we finished everything? It’s okay if we leave the rest today.”\nA good response: I can tell Taylor what we did and what we left for later. That helps the next person know what you need.\nWhat happens: Alex understands that the record will reflect their choice and that unfinished care can be followed up."
+      ]
+    },
+    {
+      "id": "family-trust-care-quiz",
+      "type": "quiz",
+      "title": "Check: Family, Trust, and Care",
+      "scenario_id": "family-trust-care"
+    }
+  ]
+}

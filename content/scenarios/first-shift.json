@@ -1,0 +1,69 @@
+{
+  "id": "first-shift",
+  "title": "A morning with Alex",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which detail in Alex’s plan matters most when Morgan is delayed?",
+        "options": {
+          "A": "Alex likes to make the toast",
+          "B": "Coverage must continue until another caregiver takes over",
+          "C": "The visit usually starts at nine",
+          "D": "Alex has a cousin named Jamie"
+        },
+        "correct": "B",
+        "explanation": "The coverage requirement makes a delay something to raise with the designated contact right away."
+      },
+      {
+        "id": "q2",
+        "prompt": "You see water across Alex’s route to the counter. Which response fits this visit?",
+        "options": {
+          "A": "Put a loose towel over it and carry on",
+          "B": "Pause, alert Alex and follow the agreed safety steps before using the route",
+          "C": "Deal with it after Alex has walked across",
+          "D": "Assume Alex sees it too"
+        },
+        "correct": "B",
+        "explanation": "Point out the hazard and keep the route out of use until it is safe. Ask for help when needed."
+      },
+      {
+        "id": "q3",
+        "prompt": "Jamie wants care details and an errand. What should guide your answer?",
+        "options": {
+          "A": "The amount of time left before Morgan arrives",
+          "B": "Which answer will end the conversation fastest",
+          "C": "How often Jamie visits",
+          "D": "Verified permission to share information and the limits of Alex’s assignment"
+        },
+        "correct": "D",
+        "explanation": "A family connection alone does not settle what can be shared or added to an assignment."
+      },
+      {
+        "id": "q4",
+        "prompt": "Which correction matches Alex’s choice about the shower?",
+        "options": {
+          "A": "Shower declined this morning. Alex asked Morgan to check back this afternoon.",
+          "B": "Shower completed during morning care",
+          "C": "Shower removed from all future plans",
+          "D": "Leave the shower line blank and move on"
+        },
+        "correct": "A",
+        "explanation": "The revised entry should reflect the choice Alex made today and the agreed follow-up."
+      },
+      {
+        "id": "q5",
+        "prompt": "Morgan arrives after eleven. What closes this visit?",
+        "options": {
+          "A": "Clocking out at eleven and waiting in the car",
+          "B": "A wave from the door and the planned finish time",
+          "C": "A private handoff, confirmation Morgan has taken over and a record of the actual finish",
+          "D": "A message asking Alex to explain the morning to Morgan"
+        },
+        "correct": "C",
+        "explanation": "Confirming responsibility prevents a gap, and the actual finish keeps the visit record accurate."
+      }
+    ]
+  }
+}

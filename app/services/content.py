@@ -1,11 +1,15 @@
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
-DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "content" / "scenarios"
+# Where the content files live. Tests set CONTENT_DIR to a small sample set, so changing the real
+# lessons and quizzes never breaks them.
+CONTENT_ROOT = Path(os.environ.get("CONTENT_DIR") or Path(__file__).resolve().parents[2] / "content")
+DEFAULT_CONTENT_DIR = CONTENT_ROOT / "scenarios"
 SAFE_ID = re.compile(r"^[a-z0-9-]+$")
 DEFAULT_PASS_THRESHOLD = 0.8
 # Pictures and videos are served by the app itself, so their path must stay under /media/.

@@ -1,0 +1,69 @@
+{
+  "id": "ready-for-work",
+  "title": "Ready for the door",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "You’re unsure whether an outfit is appropriate for a visit. Where can you check?",
+        "options": {
+          "A": "Photos other caregivers have posted online",
+          "B": "The current JWR dress guidance or a supervisor",
+          "C": "A friend who works at a different agency",
+          "D": "The client’s family at the door"
+        },
+        "correct": "B",
+        "explanation": "Check the guidance that applies to your assignment before you arrive. A supervisor can help interpret it."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which preparation shows respect for a client’s personal space?",
+        "options": {
+          "A": "Leave preparation until you reach the client’s home",
+          "B": "Check personal hygiene and wear clean clothes suited to the assignment",
+          "C": "Ask the client whether your clothes are acceptable once you are inside",
+          "D": "Use a strong fragrance to cover odors"
+        },
+        "correct": "B",
+        "explanation": "Clients may spend much of the visit close to you. A clean, work-ready appearance supports their comfort."
+      },
+      {
+        "id": "q3",
+        "prompt": "A personal message interrupts Alex mid-sentence. What can help Alex feel heard?",
+        "options": {
+          "A": "Read it while Alex talks",
+          "B": "Explain the entire personal situation",
+          "C": "Step outside to reply and leave Alex waiting without a word",
+          "D": "Set it aside, apologize and ask Alex to continue"
+        },
+        "correct": "D",
+        "explanation": "Giving Alex your full attention helps you hear preferences and concerns."
+      },
+      {
+        "id": "q4",
+        "prompt": "You need to check an authorized work message about the visit. What is a thoughtful approach?",
+        "options": {
+          "A": "Explain the brief pause and check privately through the approved channel",
+          "B": "Ask Alex to read the message to you",
+          "C": "Read the message aloud so everyone knows why you stopped",
+          "D": "Forward it to your personal account for later"
+        },
+        "correct": "A",
+        "explanation": "Explain why your attention shifted while keeping work information private."
+      },
+      {
+        "id": "q5",
+        "prompt": "A clothing problem might delay your arrival. What should you do?",
+        "options": {
+          "A": "Wait to see if Alex calls",
+          "B": "Go straight to the visit without telling anyone about the problem",
+          "C": "Update the designated contact early and ask how to proceed",
+          "D": "Promise an arrival time before checking what you can manage"
+        },
+        "correct": "C",
+        "explanation": "An early, realistic update helps the office plan for the visit."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "close-the-loop",
+  "title": "Close the loop at handoff",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What should a private shift handoff include?",
+        "options": {
+          "A": "Only the tasks that went well",
+          "B": "Everything you know about the client, whether relevant or not",
+          "C": "Completed care, open items, and who owns the next step",
+          "D": "Only the tasks listed on the schedule"
+        },
+        "correct": "C",
+        "explanation": "An effective handoff is specific, relevant, and gives each open item an owner."
+      },
+      {
+        "id": "q2",
+        "prompt": "When is an unfinished task clearly handed off?",
+        "options": {
+          "A": "The receiving person confirms the next action and who will take it",
+          "B": "You briefly mention that something remains",
+          "C": "The task appears on tomorrow’s schedule",
+          "D": "You write “see notes” without telling anyone"
+        },
+        "correct": "A",
+        "explanation": "Confirmation makes it clear that both people understand what happens next."
+      },
+      {
+        "id": "q3",
+        "prompt": "Where should you discuss relevant private client information with an authorized coworker?",
+        "options": {
+          "A": "In a private setting or through an approved work channel",
+          "B": "At the front door if someone is waiting",
+          "C": "In a shared social chat",
+          "D": "On speakerphone while you drive home"
+        },
+        "correct": "A",
+        "explanation": "Use the approved channel or a private setting to protect the client’s information."
+      },
+      {
+        "id": "q4",
+        "prompt": "A next caregiver misunderstands who will follow up. What should you do?",
+        "options": {
+          "A": "Finish the task yourself after your shift without telling anyone",
+          "B": "Assume they will work it out later",
+          "C": "Remove the item from the record",
+          "D": "Clarify the owner and ask them to confirm their understanding"
+        },
+        "correct": "D",
+        "explanation": "Clarifying and confirming prevents a missed or duplicated follow-up."
+      },
+      {
+        "id": "q5",
+        "prompt": "Finishing the orientation simulation prepares you to do what in the hub?",
+        "options": {
+          "A": "Count every standard training as already completed",
+          "B": "Work without a supervisor from now on",
+          "C": "Start the separate standard training area and find other employee resources",
+          "D": "Skip future in-services or compliance updates"
+        },
+        "correct": "C",
+        "explanation": "Orientation and standard training are separate. The hub gives you access to training, in-services, compliance, policies, forms, and videos."
+      }
+    ]
+  }
+}

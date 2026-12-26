@@ -1,0 +1,69 @@
+{
+  "id": "hear-a-concern",
+  "title": "When Alex speaks up",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Alex says you keep moving things. What should you do first?",
+        "options": {
+          "A": "Acknowledge the frustration and ask what Alex wants changed",
+          "B": "Tell Alex that everything is where it belongs",
+          "C": "Explain which coworker might be responsible",
+          "D": "Promise the office will reassign the previous caregiver"
+        },
+        "correct": "A",
+        "explanation": "Acknowledge the experience and learn Alex’s preference before proposing a solution."
+      },
+      {
+        "id": "q2",
+        "prompt": "Taylor is away and Alex asks for a callback. How do you find the right person?",
+        "options": {
+          "A": "Ask a relative to choose someone",
+          "B": "Post the question in a group chat",
+          "C": "Wait until your next shift to check",
+          "D": "Use current JWR instructions to identify the covering contact"
+        },
+        "correct": "D",
+        "explanation": "The person assigned to provide coverage can receive and coordinate the request."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which note is most useful to the covering supervisor?",
+        "options": {
+          "A": "Alex complains about everything",
+          "B": "Someone on the evening shift hid the glasses",
+          "C": "Alex asked that glasses stay on the side table and requested a call",
+          "D": "Alex is having a bad day"
+        },
+        "correct": "C",
+        "explanation": "Use the client’s stated preference and request. Judgments and guesses can distort a concern."
+      },
+      {
+        "id": "q4",
+        "prompt": "Who should receive the details of this concern?",
+        "options": {
+          "A": "The next client you visit",
+          "B": "The authorized people handling the concern, through a private work channel",
+          "C": "Everyone who has ever visited the home",
+          "D": "A friend who can offer an opinion"
+        },
+        "correct": "B",
+        "explanation": "Share relevant details with the people authorized to handle the request."
+      },
+      {
+        "id": "q5",
+        "prompt": "How can you show Alex that you took the request seriously?",
+        "options": {
+          "A": "Promise a specific callback time before reaching anyone",
+          "B": "Confirm who accepted the follow-up and tell Alex what was agreed",
+          "C": "Tell Alex you are too busy to follow up",
+          "D": "Assume sending the request settles it"
+        },
+        "correct": "B",
+        "explanation": "A confirmed next step helps Alex know what to expect and who is responsible."
+      }
+    ]
+  }
+}

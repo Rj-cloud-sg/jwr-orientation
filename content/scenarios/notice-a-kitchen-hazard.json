@@ -1,0 +1,108 @@
+{
+  "id": "notice-a-kitchen-hazard",
+  "title": "Kitchen safety check",
+  "pass_correct": 4,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q2",
+        "prompt": "Used supplies near food require…",
+        "options": {
+          "A": "Moving the food to another counter and leaving the supplies",
+          "B": "Bare-hand handling",
+          "C": "Only a photo",
+          "D": "Standard precautions, proper disposal, cleaning, hand hygiene"
+        },
+        "correct": "D",
+        "explanation": "Infection control prevents contamination; follow approved instructions."
+      },
+      {
+        "id": "q3",
+        "prompt": "A serious fall with possible injury calls for…",
+        "options": {
+          "A": "Emergency help as needed and no unsafe lift",
+          "B": "Pulling on the client’s arms",
+          "C": "Asking the client to try standing up again first",
+          "D": "Leaving the client alone"
+        },
+        "correct": "A",
+        "explanation": "Stay with the client, seek emergency help, and follow your training."
+      },
+      {
+        "id": "q4",
+        "prompt": "A safe path is…",
+        "options": {
+          "A": "Covered in loose towels",
+          "B": "Someone else’s responsibility",
+          "C": "Clear and dry before walking",
+          "D": "Safe as long as the client wears shoes"
+        },
+        "correct": "C",
+        "explanation": "Recheck the environment after cleaning."
+      },
+      {
+        "id": "q5",
+        "prompt": "What should be documented?",
+        "options": {
+          "A": "Only the time you left the kitchen",
+          "B": "Invented details",
+          "C": "The hazard and the action actually taken",
+          "D": "“Nothing happened”"
+        },
+        "correct": "C",
+        "explanation": "Accurate documentation supports compliance and continuity."
+      },
+      {
+        "id": "q1",
+        "prompt": "First action for a spill in the walking path?",
+        "options": {
+          "A": "Continue care across it",
+          "B": "Keep the client safely away and address the hazard",
+          "C": "Hide it with a loose towel",
+          "D": "Ask Alex to walk around it carefully"
+        },
+        "correct": "B",
+        "explanation": "Prevent exposure to the hazard before care.",
+        "image": {
+          "src": "/media/kitchen.jpg",
+          "alt": "A kitchen with water on the floor in front of the sink, a walker by the wall, a loose mat, and used gloves next to breakfast dishes."
+        },
+        "clues": [
+          {
+            "id": "water",
+            "x": 60,
+            "y": 84,
+            "label": "Floor by the sink",
+            "text": "There is water on the floor, right where Alex would walk."
+          },
+          {
+            "id": "walker",
+            "x": 91,
+            "y": 58,
+            "label": "Walker",
+            "text": "Alex uses a walker. Wet floor under it can make it slide."
+          },
+          {
+            "id": "gloves",
+            "x": 18,
+            "y": 57,
+            "label": "Counter",
+            "text": "Used gloves are sitting beside the breakfast dishes."
+          },
+          {
+            "id": "mat",
+            "x": 38,
+            "y": 94,
+            "label": "Mat",
+            "text": "This mat is loose. It could slide or catch a foot."
+          }
+        ],
+        "coaching": {
+          "A": "Alex’s walker could slip on the wet floor. Keep Alex safely away first.",
+          "C": "A loose towel becomes another trip hazard. The path needs to be clean and dry.",
+          "D": "That leaves the hazard in place and puts the risk on Alex. Deal with it before anyone uses the path."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "orientation-final",
+  "title": "Final orientation assessment",
+  "pass_correct": 8,
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "A new client asks what “a family company” means at JWR. Which introduction puts the values into practice?",
+        "options": {
+          "A": "“I’ll do things the way I would at home.”",
+          "B": "“It’s our slogan. Let’s get started on your tasks.”",
+          "C": "“Two families started JWR. I’m here to help. What’s important to you today?”",
+          "D": "“It means family members decide how your visit goes.”"
+        },
+        "correct": "C",
+        "explanation": "Johnson with Riley brings two families together. Kindness, dependability and attention to the client’s own priorities show Family, Trust and Care."
+      },
+      {
+        "id": "q2",
+        "prompt": "You promised to check on a missing entry. Which action best demonstrates Accountable care?",
+        "options": {
+          "A": "Report the issue, verify the correction and follow up as promised",
+          "B": "Wait to see if it appears on its own",
+          "C": "Ask the client to remember it for your next visit",
+          "D": "Tell the client the entry has probably been fixed by now"
+        },
+        "correct": "A",
+        "explanation": "Accountability includes taking ownership of a problem and following through on your commitment."
+      },
+      {
+        "id": "q3",
+        "prompt": "You begin a visit in clean work clothes. A nonurgent personal call interrupts the client’s story. What helps restore their trust?",
+        "options": {
+          "A": "Take the call on speaker so the client can hear it too",
+          "B": "Set the call aside, acknowledge the interruption and listen",
+          "C": "Answer and ask the client to start over later",
+          "D": "Read messages while the client continues"
+        },
+        "correct": "B",
+        "explanation": "Professional conduct includes attention to the person in front of you throughout the shift."
+      },
+      {
+        "id": "q4",
+        "prompt": "You learn you cannot cover tomorrow’s assignment. What gives the office a chance to respond?",
+        "options": {
+          "A": "Mention it privately to a friend at work",
+          "B": "Ask the client to find someone else for tomorrow",
+          "C": "Wait until tomorrow’s visit starts",
+          "D": "Notify the designated contact promptly with the assignment and timing through the current process"
+        },
+        "correct": "D",
+        "explanation": "Early notice through the designated route helps the office identify the affected visit and arrange coverage."
+      },
+      {
+        "id": "q5",
+        "prompt": "Your scheduled start is 8:00. You begin at 8:12 and discover a missing clock-in at 8:30. What should you report?",
+        "options": {
+          "A": "An 8:00 start to match the schedule",
+          "B": "An 8:30 start because that is when you checked",
+          "C": "8:21, halfway between the two times",
+          "D": "The 8:12 start and the missing entry, using the approved correction process"
+        },
+        "correct": "D",
+        "explanation": "The actual start, scheduled time and time you noticed the error describe different events. Record what happened."
+      },
+      {
+        "id": "q6",
+        "prompt": "A client who values independence says, “You keep taking over.” Which response shows empathy and respect?",
+        "options": {
+          "A": "“Other clients never complain about this.”",
+          "B": "“I’m sorry I rushed you. Which part would you like to do yourself?”",
+          "C": "“You’ll see how much faster this is.”",
+          "D": "“I’ll stop offering any help.”"
+        },
+        "correct": "B",
+        "explanation": "Listening to the criticism and asking where help is wanted gives the client a real choice."
+      },
+      {
+        "id": "q7",
+        "prompt": "A visitor offers cash for an extra errand and asks about today’s care. What should you do?",
+        "options": {
+          "A": "Accept the money while you ask permission",
+          "B": "Take the money and pass it to the office later",
+          "C": "Leave the cash with the visitor, protect care details and refer the request to the designated contact",
+          "D": "Explain the care in detail to show why you are too busy"
+        },
+        "correct": "C",
+        "explanation": "Keep financial boundaries clear, verify who may receive information and check requests against the assignment."
+      },
+      {
+        "id": "q8",
+        "prompt": "You notice a spill across the client’s path. What is the first priority?",
+        "options": {
+          "A": "Pause, alert the client and follow the agreed safety process before using that path",
+          "B": "Tell the next caregiver to check it later",
+          "C": "Finish the task before mentioning the spill",
+          "D": "Lay a loose towel over it and carry on"
+        },
+        "correct": "A",
+        "explanation": "Recognize the immediate hazard, speak up and seek help within the scope of your assignment."
+      },
+      {
+        "id": "q9",
+        "prompt": "The plan requires uninterrupted coverage. The next caregiver has not arrived and your usual supervisor is unavailable. What now?",
+        "options": {
+          "A": "Stay with the client, follow the current escalation route and confirm coverage before leaving",
+          "B": "Ask a neighbor to sit with the client while you leave",
+          "C": "Clock out and leave a voicemail on your way home",
+          "D": "Assume the next caregiver is close enough and leave"
+        },
+        "correct": "A",
+        "explanation": "When continuous coverage is required, communicate the gap to the designated backup and confirm a safe transition."
+      },
+      {
+        "id": "q10",
+        "prompt": "You passed the Academy assessment. A new assignment includes a task requiring a separate skills check. What should you do?",
+        "options": {
+          "A": "Treat a high score as proof you can do the task",
+          "B": "Watch a video and try the task on the client",
+          "C": "Ask the client to approve the task instead",
+          "D": "Check with your supervisor and complete the required verification before performing it"
+        },
+        "correct": "D",
+        "explanation": "Orientation covers employee expectations. Training, hands-on verification and external credentials have separate requirements."
+      }
+    ]
+  }
+}
