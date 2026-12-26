@@ -85,3 +85,7 @@ td.detail { background: #f5f7fb; padding: 8px 16px 16px; }
 @media (min-width: 721px) {
   :root { zoom: 0.9; }
 }
+textarea { display: block; width: 100%; margin-top: 6px; padding: 12px; font: inherit; font-weight: 400; border: 2px solid #b9c9df; border-radius: 8px; }
+textarea:focus { outline: 3px solid var(--gold); border-color: var(--blue); }
+input[type="checkbox"] { display: inline-block; width: 20px; height: 20px; margin: 0 6px 0 0; vertical-align: middle; accent-color: var(--blue); }
+.topbar { margin-bottom: 14px; }

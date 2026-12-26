@@ -28,6 +28,13 @@ export default function SignoffCard({ token, signoff, onChanged, onExpired }) {
       <h2 id="signoff-heading">Orientation sign-off</h2>
       {error && <p role="alert" className="error">{error}</p>}
 
+      {signoff.safety_flags?.length > 0 && (
+        <div className="coach">
+          <strong>Talk these through with your supervisor</strong>
+          <ul>{signoff.safety_flags.map((text, i) => <li key={i}>{text}</li>)}</ul>
+        </div>
+      )}
+
       {signoff.state === "approved" && (
         <p><span className="pill ok">Approved</span> Your supervisor approved your orientation. Training is now open to you.</p>
       )}
@@ -39,7 +46,10 @@ export default function SignoffCard({ token, signoff, onChanged, onExpired }) {
       {(signoff.state === "ready" || signoff.state === "coaching") && (
         <>
           {signoff.state === "coaching" && (
-            <p><span className="pill warn">Coaching</span> Your supervisor asked for more coaching. When you have finished it, acknowledge again.</p>
+            <>
+              <p><span className="pill warn">Coaching</span> Your supervisor asked for more coaching. When you have finished it, acknowledge again.</p>
+              {signoff.comment && <p className="coach"><strong>From your supervisor:</strong> {signoff.comment}</p>}
+            </>
           )}
           <label>
             <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />{" "}

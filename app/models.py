@@ -94,6 +94,28 @@ class SignoffEvent(Base):
     learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"), index=True)
     kind: Mapped[str] = mapped_column(String(24))
     hr_user_id: Mapped[int | None] = mapped_column(ForeignKey("hr_users.id"))  # who reviewed; NULL for the learner's own step
+    comment: Mapped[str | None] = mapped_column(String(400))  # what to practice; set when coaching is requested
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+
+class SafetyFlag(Base):
+    """An unsafe answer that an HR user must review before approving the learner.
+
+    The description is copied from the quiz when the flag is raised, so editing the quiz later
+    does not change what an old flag says. Passing a later try does not clear a flag.
+    """
+
+    __tablename__ = "safety_flags"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"), index=True)
+    attempt_id: Mapped[int] = mapped_column(ForeignKey("attempts.id"))
+    question_id: Mapped[str] = mapped_column(String(64))
+    description: Mapped[str] = mapped_column(String(400))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    reviewed_by: Mapped[int | None] = mapped_column(ForeignKey("hr_users.id"))  # NULL until reviewed
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

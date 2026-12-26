@@ -23,6 +23,8 @@ not in use, and all names, scores, and employee numbers in it are fictional.
   final assessment; modules unlock in order
 - Orientation sign-off: the learner acknowledges, HR approves or sends them for
   coaching, and training stays locked until approval
+- Safety flags: an unsafe answer must be reviewed by HR before approval, and
+  coaching comes with a comment
 - Scene questions: a picture with clue hotspots, instant coaching on a wrong
   choice, choose again (the first choice is the one graded)
 - React frontend in JWR's look: start page, orientation, my progress, the quiz
@@ -30,7 +32,6 @@ not in use, and all names, scores, and employee numbers in it are fictional.
 
 ## Planned (not built yet)
 
-- Safety flags that block approval, and coaching comments
 - Interactive conversation scenes and the clue-finding practice
 - Docker Compose for the whole app, and a CI pipeline
 

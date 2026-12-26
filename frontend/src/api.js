@@ -96,5 +96,11 @@ export const getWaitingSignoffs = (token) => request("/hr/signoffs", { token });
 export const approveSignoff = (learnerId, token) =>
   request(`/hr/learners/${learnerId}/signoff/approve`, { method: "POST", token });
 
-export const requestCoaching = (learnerId, token) =>
-  request(`/hr/learners/${learnerId}/signoff/coaching`, { method: "POST", token });
+export const requestCoaching = (learnerId, comment, token) =>
+  request(`/hr/learners/${learnerId}/signoff/coaching`, { method: "POST", body: { comment }, token });
+
+// Safety flags: unsafe answers HR must review before approving
+export const getOpenFlags = (token) => request("/hr/flags", { token });
+
+export const reviewFlag = (flagId, token) =>
+  request(`/hr/flags/${flagId}/review`, { method: "POST", token });

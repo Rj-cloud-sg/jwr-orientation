@@ -61,6 +61,8 @@ class Question(BaseModel):
     options: dict[str, str]
     correct: str
     explanation: str
+    # Set on a question where a wrong answer is a safety concern. Says what was missed; HR reads it.
+    critical: str | None = None
     # Optional "scene" fields. A plain quiz question leaves them out.
     image: Picture | None = None
     clues: list[Clue] | None = None  # things to look at in the picture

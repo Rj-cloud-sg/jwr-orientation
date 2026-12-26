@@ -370,7 +370,18 @@ EOF
 **Decision:** The sample course moved to `tests/content`. The `CONTENT_DIR` setting tells the app where its content is, and the tests point it at the sample. `tests/test_real_content.py` is the only file that checks the real content.
 **Reason:** Adding a second quiz had already broken eight tests that were not about content. Now JWR can change lessons and quizzes without breaking tests of the grader, the locks or the sign-off.
 
+### An unsafe answer raises a safety flag that HR must review
+**Decision:** A question can be marked `critical` with a sentence saying what was missed. A wrong answer to it adds a row to `safety_flags`, saved together with the attempt. HR cannot approve a learner who has an open flag; the server refuses with 409. Marking a flag reviewed records who and when. Passing a later try does not clear a flag. JWR's prototype marks two questions in the final this way: the spill in the client's path, and leaving before the next caregiver takes over.
+**Options considered:** (1) save each flag as a row; (2) work flags out from attempts and store only the reviews.
+**My reason:** Saved rows let past flags keep the rule they were raised under, while new rules apply to new answers.
+**Reason:** The description is copied onto the flag, so editing the quiz later cannot change what an old flag says. The cost is a new table and a migration.
+
+### Sending someone for coaching needs a comment
+**Decision:** HR must say what to practice (up to 400 characters). It is stored on the sign-off event, and the learner sees it.
+**Reason:** JWR's prototype requires feedback for coaching, and a learner told only "needs coaching" does not know what to work on.
+
 ## Open questions (updated Dec 18)
+- If an approved learner retakes the final and gives an unsafe answer, should training lock again? Today HR sees the flag and the approval stays.
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.
 - Will JWR treat the app as the official training record? If so, audit-grade records are a deployment requirement. Their examples say official tests are on another system.
@@ -382,7 +393,8 @@ EOF
 - A code reset does not end sessions that already exist, up to 60 minutes.
 - Any HR user can approve any learner; there is no separate supervisor role or per-supervisor list.
 - An approval stays valid if new orientation chapters are added later.
-- A coaching decision records who made it but not why.
+- Coaching decisions made before Dec 26 have no comment.
+- Only the two questions JWR marked raise safety flags. The unsafe choices in their conversation scenes will need them once scenes are interactive.
 - Scene questions ask the server about one choice at a time, but the server does not enforce "first choice only": someone calling the API directly could check every option and then submit the right ones. It is a practice tool, so this is accepted for the demo. A server-kept first choice is the fix if results become official.
 - The added fourth answers, picture clues and coaching messages have not been approved by JWR.
 - The right answer is the longest one in 85 of 110 questions, so a learner could guess by length. JWR should reword some answers before real use.

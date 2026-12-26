@@ -251,6 +251,8 @@ class SignoffStatusOut(BaseModel):
 
     state: str  # "not_ready", "ready", "waiting", "coaching" or "approved"
     can_acknowledge: bool
+    comment: str | None = None  # what to practice, while in coaching
+    safety_flags: list[str] = []
 
 
 class SignoffStateOut(BaseModel):
@@ -264,3 +266,18 @@ class WaitingReviewOut(BaseModel):
     employee_number: str
     full_name: str | None
     acknowledged_at: datetime
+
+
+class CoachingIn(BaseModel):
+    comment: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)]
+
+
+class OpenFlagOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    learner_id: int
+    employee_number: str
+    full_name: str | None
+    description: str
+    created_at: datetime

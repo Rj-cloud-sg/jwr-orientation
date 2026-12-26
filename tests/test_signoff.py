@@ -78,7 +78,7 @@ def test_coaching_needs_a_fresh_acknowledgment_and_the_history_is_kept(env, hr):
     db, mods, scens = env
     finish_orientation(db, mods, scens)
     acknowledge(db, 1, mods, scens)
-    assert request_coaching(db, 1, hr) == "coaching"
+    assert request_coaching(db, 1, hr, "Practice handoffs") == "coaching"
     status = signoff_status(db, 1, mods, scens)
     assert (status.state, status.can_acknowledge) == ("coaching", True)
     assert all(item.locked for item in module_status(db, 1, "t-1", mods, scens).items)  # training stays closed
@@ -94,7 +94,7 @@ def test_a_review_needs_an_acknowledgment_first(env, hr):
     with pytest.raises(WrongStepError):
         approve(db, 1, hr)
     with pytest.raises(WrongStepError):
-        request_coaching(db, 1, hr)
+        request_coaching(db, 1, hr, "Practice handoffs")
     with pytest.raises(LearnerNotFoundError):
         approve(db, 999, hr)
     assert kinds(db) == []
@@ -108,7 +108,7 @@ def test_waiting_reviews_lists_only_learners_whose_newest_step_is_an_acknowledgm
     assert [w.employee_number for w in waiting_reviews(db)] == ["E-1", "E-2"]
     approve(db, 1, hr)
     assert [w.employee_number for w in waiting_reviews(db)] == ["E-2"]
-    request_coaching(db, 2, hr)
+    request_coaching(db, 2, hr, "Practice handoffs")
     assert waiting_reviews(db) == []
 
 

@@ -13,7 +13,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal, engine
-from app.models import Attempt, HrUser, ItemProgress, Learner, SignoffEvent
+from app.models import Attempt, HrUser, ItemProgress, Learner, SafetyFlag, SignoffEvent
 from app.services.attempts import submit_attempt
 from app.services.content import answer_key, load_scenario
 from app.services.learners import register_learner
@@ -26,17 +26,24 @@ PEOPLE = [
     ("DEMO-1", "Avery Sample", 0, ()),
     ("DEMO-2", "Blake Sample", 6, ()),
     ("DEMO-3", "Casey Sample", -1, ()),  # everything except the final assessment
-    ("DEMO-4", "Drew Sample", None, ("acknowledge",)),
+    ("DEMO-4", "Drew Sample", None, ("unsafe", "acknowledge")),  # has a safety flag to review
     ("DEMO-5", "Emery Sample", None, ("acknowledge", "approve")),
 ]
 
 
 def _answers(scenario_id: str, wrong: int) -> dict[str, str]:
+    """The right answers with some made wrong, but never on a safety question: that would raise a flag."""
     scenario = load_scenario(scenario_id)
     answers = answer_key(scenario)
-    for question in scenario.quiz.questions[:wrong]:
+    ordinary = [q for q in scenario.quiz.questions if not q.critical]
+    for question in ordinary[:wrong]:
         answers[question.id] = next(o for o in question.options if o != question.correct)
     return answers
+
+
+def _last_quiz() -> str:
+    modules = [m for m in list_modules() if m.track == "orientation"]
+    return [i.scenario_id for m in modules for i in m.items if i.type == "quiz"][-1]
 
 
 def _work_through(db: Session, learner_id: int, quizzes: int | None) -> None:
@@ -61,6 +68,11 @@ def seed(db: Session, hr_user: HrUser) -> list[tuple[str, str, str]]:
     for number, name, quizzes, steps in PEOPLE:
         learner, code = register_learner(db, number, name)
         _work_through(db, learner.id, quizzes)
+        if "unsafe" in steps:  # one more try at the final, with a safety question wrong
+            final = load_scenario(_last_quiz())
+            question = next(q for q in final.quiz.questions if q.critical)
+            wrong = next(o for o in question.options if o != question.correct)
+            submit_attempt(db, learner.id, final.id, {**answer_key(final), question.id: wrong})
         if "acknowledge" in steps:
             acknowledge(db, learner.id)
         if "approve" in steps:
@@ -70,7 +82,7 @@ def seed(db: Session, hr_user: HrUser) -> list[tuple[str, str, str]]:
 
 
 def reset(db: Session) -> None:
-    for model in (SignoffEvent, ItemProgress, Attempt, Learner):
+    for model in (SignoffEvent, SafetyFlag, ItemProgress, Attempt, Learner):
         db.execute(delete(model))
     db.commit()
 

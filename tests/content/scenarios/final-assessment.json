@@ -14,7 +14,8 @@
           "D": "Placeholder option D"
         },
         "correct": "B",
-        "explanation": "Placeholder explanation."
+        "explanation": "Placeholder explanation.",
+        "critical": "Sample safety concern."
       },
       {
         "id": "q2",

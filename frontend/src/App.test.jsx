@@ -188,12 +188,14 @@ describe("orientation sign-off", () => {
   });
 
   it("asks for a fresh acknowledgment after coaching", async () => {
-    signoff = { state: "coaching", can_acknowledge: true };
+    signoff = { state: "coaching", can_acknowledge: true, comment: "Practice handoffs", safety_flags: ["Missed a hazard."] };
     mockFetch(handler);
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
     expect(await screen.findByText(/asked for more coaching/)).toBeInTheDocument();
+    expect(screen.getByText("Practice handoffs", { exact: false })).toBeInTheDocument();
+    expect(screen.getByText("Missed a hazard.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Acknowledge" })).toBeInTheDocument();
   });
 

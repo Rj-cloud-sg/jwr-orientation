@@ -32,3 +32,8 @@ def test_every_real_quiz_is_used_and_the_final_comes_last():
     assert set(catalog) == set(list_scenario_ids(SCENARIOS))
     assert len(catalog) == 21
     assert max(catalog, key=lambda s: catalog[s].position) == "orientation-final"
+
+
+def test_the_final_has_jwrs_two_safety_questions():
+    questions = load_scenario("orientation-final", SCENARIOS).quiz.questions
+    assert [q.id for q in questions if q.critical] == ["q8", "q9"]

@@ -98,7 +98,8 @@
           "D": "Lay a loose towel over it and carry on"
         },
         "correct": "A",
-        "explanation": "Recognize the immediate hazard, speak up and seek help within the scope of your assignment."
+        "explanation": "Recognize the immediate hazard, speak up and seek help within the scope of your assignment.",
+        "critical": "Missed the need to pause and address an immediate hazard in a client’s path."
       },
       {
         "id": "q9",
@@ -110,7 +111,8 @@
           "D": "Assume the next caregiver is close enough and leave"
         },
         "correct": "A",
-        "explanation": "When continuous coverage is required, communicate the gap to the designated backup and confirm a safe transition."
+        "explanation": "When continuous coverage is required, communicate the gap to the designated backup and confirm a safe transition.",
+        "critical": "Missed the need to maintain required coverage and escalate a delayed handoff."
       },
       {
         "id": "q10",

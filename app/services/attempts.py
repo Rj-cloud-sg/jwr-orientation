@@ -6,6 +6,7 @@ from app.models import Attempt
 from app.services.content import DEFAULT_CONTENT_DIR, answer_key, load_scenario, pass_threshold
 from app.services.grading import GradeResult, InvalidSubmissionError, grade_quiz
 from app.services.progress import clear_drafts
+from app.services.safety import raise_flags
 from app.services.review import ReviewItem, build_review
 from app.services.snapshots import ensure_snapshot, snapshot_scenario
 
@@ -42,6 +43,7 @@ def submit_attempt(
         content_hash=content_hash,
     )
     db.add(attempt)
+    raise_flags(db, attempt, scenario, result.missed)
     clear_drafts(db, learner_id, scenario_id)  # the saved draft is now a real attempt
     db.commit()
     return attempt, result

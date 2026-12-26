@@ -25,6 +25,7 @@ function backend(overrides = {}) {
     const handlers = {
       "POST /hr/login": () => ({ body: { access_token: "hr-tok" } }),
       "GET /hr/summary": () => ({ body: ROWS }),
+      "GET /hr/flags": () => ({ body: [] }),
       "POST /hr/learners": () => ({ status: 201, body: { id: 3, employee_number: "E-3", full_name: "Third Person", access_code: "ABCD2345" } }),
       "POST /hr/learners/2/reset-code": () => ({ body: { id: 2, employee_number: "E-2", full_name: "New Person", access_code: "WXYZ6789" } }),
       "GET /hr/scenarios/scenario-1/question-stats": () => ({ body: STATS }),
@@ -120,8 +121,13 @@ describe("HR dashboard", () => {
     await openDashboard(user);
     await user.click(screen.getByRole("tab", { name: "Reviews" }));
     await user.click(await screen.findByRole("button", { name: "Send E-1 for coaching" })); // no name: uses the number
+    const send = screen.getByRole("button", { name: "Send for coaching" });
+    expect(send).toBeDisabled(); // a comment is required
+    await user.type(screen.getByLabelText("What should E-1 practice?"), "Handoffs");
+    await user.click(send);
     expect(await screen.findByText("No one is waiting for review.")).toBeInTheDocument();
-    expect(calls.some((c) => c.url === "/hr/learners/1/signoff/coaching" && c.method === "POST")).toBe(true);
+    const post = calls.find((c) => c.url === "/hr/learners/1/signoff/coaching");
+    expect(JSON.parse(post.body)).toEqual({ comment: "Handoffs" });
   });
 
   it("shows the server's message and refreshes when a review is refused", async () => {
@@ -135,6 +141,24 @@ describe("HR dashboard", () => {
     await user.click(await screen.findByRole("button", { name: "Approve Done Person" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("This learner is not waiting for review.");
     expect(calls.filter((c) => c.url === "/hr/signoffs").length).toBe(2); // loaded again after the refusal
+  });
+
+  it("keeps Approve off until the person's safety flag is reviewed", async () => {
+    let flags = [{ id: 7, learner_id: 1, employee_number: "E-1", full_name: "Done Person", description: "Missed a hazard.", created_at: "2026-12-26T15:00:00Z" }];
+    backend({
+      "GET /hr/signoffs": () => ({ body: [{ learner_id: 1, employee_number: "E-1", full_name: "Done Person", acknowledged_at: "2026-12-26T15:00:00Z" }] }),
+      "GET /hr/flags": () => ({ body: flags }),
+      "POST /hr/flags/7/review": () => { flags = []; return { status: 204 }; },
+    });
+    const user = userEvent.setup();
+    await openDashboard(user);
+    await user.click(screen.getByRole("tab", { name: "Reviews" }));
+    expect(await screen.findByText("Missed a hazard.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Approve Done Person" })).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: /Mark reviewed: Done Person/ }));
+    expect(await screen.findByText("No safety flags to review.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Approve Done Person" })).toBeEnabled();
   });
 
   it("adds a person and shows the code once", async () => {
