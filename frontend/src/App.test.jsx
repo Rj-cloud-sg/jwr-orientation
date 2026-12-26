@@ -128,6 +128,7 @@ describe("hub", () => {
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Orientation" }));
     const bar = await screen.findByRole("progressbar", { name: "Orientation" });
     expect(bar).toHaveAttribute("aria-valuenow", "0");
     expect(screen.getByText(/0 of 1 quizzes passed/)).toBeInTheDocument();
@@ -286,6 +287,7 @@ describe("module", () => {
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Orientation" }));
     await user.click(await screen.findByRole("button", { name: "Open Welcome" }));
     expect(await screen.findByRole("button", { name: /About us/ })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Video/ })).toBeDisabled();
@@ -298,6 +300,7 @@ describe("module", () => {
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Orientation" }));
     await user.click(await screen.findByRole("button", { name: "Open Welcome" }));
     expect(await screen.findByText(/Best score 5\/5 · latest 3\/5 · 3 tries/)).toBeInTheDocument();
     expect(screen.getByText("Perfect Score!")).toBeInTheDocument();
@@ -352,6 +355,7 @@ describe("quiz", () => {
     const user = userEvent.setup();
     render(<App />);
     await logIn(user);
+    await user.click(await screen.findByRole("button", { name: "Orientation" }));
     await user.click(await screen.findByRole("button", { name: "Open Welcome" }));
     await user.click(await screen.findByRole("button", { name: /Check.*Answers saved/ }));
 

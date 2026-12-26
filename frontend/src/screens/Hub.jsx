@@ -1,115 +1,73 @@
-import { useEffect, useState } from "react";
-import { getProgress, getSignoff, ApiError } from "../api.js";
 import SignoffCard from "./SignoffCard.jsx";
+import { AREAS, PROMISE, QUICK_LINKS } from "../content/academy.js";
+import { useLearnerProgress } from "../useLearnerProgress.js";
 
-const TRACK_NAMES = { orientation: "Orientation", training: "Training" };
-export const trackName = (track) => TRACK_NAMES[track] ?? track;
+// The learner's start page: where to pick up, the sign-off, and a card for each area.
+export default function Hub({ token, onOpenModule, onNavigate, onExpired }) {
+  const { progress, signoff, setSignoff, error } = useLearnerProgress(token, onExpired);
 
-// The learner's start page: one progress bar per track, where to pick up,
-// and the modules in order.
-export default function Hub({ token, onOpenModule, onLogout, onExpired }) {
-  const [progress, setProgress] = useState(null);
-  const [signoff, setSignoff] = useState(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let cancelled = false;
-    getProgress(token)
-      .then((data) => !cancelled && setProgress(data))
-      .catch((err) => {
-        if (cancelled) return;
-        if (err instanceof ApiError && err.status === 401) onExpired();
-        else setError(err.message);
-      });
-    return () => { cancelled = true; };
-  }, [token, onExpired]);
-
-  useEffect(() => {
-    let cancelled = false;
-    getSignoff(token)
-      .then((data) => !cancelled && setSignoff(data))
-      .catch((err) => {
-        if (cancelled) return;
-        if (err instanceof ApiError && err.status === 401) onExpired();
-        else setError(err.message);
-      });
-    return () => { cancelled = true; };
-  }, [token, onExpired]);
-
+  const orientation = progress?.tracks.find((t) => t.track === "orientation");
   const modules = progress ? progress.tracks.flatMap((t) => t.modules) : [];
-  const resumeModule = progress?.resume && modules.find((m) => m.module_id === progress.resume.module_id);
+  const resume = progress?.resume;
+  const resumeModule = resume && modules.find((m) => m.module_id === resume.module_id);
+  const allDone = progress && modules.length > 0 && !resume && signoff?.state === "approved";
+
+  function labelFor(area) {
+    return area.page === "training" && signoff?.state === "approved" ? "Approved" : area.label;
+  }
 
   return (
-    <main className="card">
-      <h1>Welcome</h1>
+    <main className="page">
+      <section className="cover">
+        <img src="/brand/welcome.jpg" alt="" />
+        <div className="cover-text">
+          <p className="eyebrow">Employee learning center</p>
+          <h1>JWR <em>CARE</em> Academy</h1>
+          {!progress && !error && <p>Loading your progress...</p>}
+          {progress && modules.length === 0 && <p>There is nothing assigned to you yet.</p>}
+          {orientation && (
+            <>
+              <div className="bar" role="progressbar" aria-label="Orientation"
+                aria-valuemin={0} aria-valuemax={100} aria-valuenow={orientation.percent}>
+                <div style={{ width: `${orientation.percent}%` }} />
+              </div>
+              <p className="note">{orientation.quizzes_passed} of {orientation.quizzes_total} quizzes passed</p>
+            </>
+          )}
+          {resumeModule && (
+            <button type="button" className="gold" onClick={() => onOpenModule(resume.module_id, resume.item_id)}>
+              Continue: {resumeModule.title}
+            </button>
+          )}
+          {allDone && <p><span className="pill ok">All done</span> You have finished everything assigned to you.</p>}
+        </div>
+      </section>
+
       {error && <p role="alert" className="error">{error}</p>}
-      {!progress && !error && <p>Loading your progress...</p>}
-
-      {progress && progress.tracks.length === 0 && <p>There is nothing assigned to you yet.</p>}
-
-      {resumeModule && (
-        <button
-          type="button"
-          className="primary continue"
-          onClick={() => onOpenModule(progress.resume.module_id, progress.resume.item_id)}
-        >
-          Continue: {resumeModule.title}
-        </button>
-      )}
-      {progress && progress.tracks.length > 0 && !progress.resume && signoff?.state === "approved" && (
-        <p><span className="pill ok">All done</span> You have finished everything assigned to you.</p>
-      )}
-
       {signoff && <SignoffCard token={token} signoff={signoff} onChanged={setSignoff} onExpired={onExpired} />}
 
-      {progress && progress.tracks.map((track) => (
-        <section key={track.track} className="scenario">
-          <h2 id={`track-${track.track}`}>{trackName(track.track)}</h2>
-          <div
-            className="bar"
-            role="progressbar"
-            aria-labelledby={`track-${track.track}`}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={track.percent}
-          >
-            <div style={{ width: `${track.percent}%` }} />
-          </div>
-          <p className="note">
-            {track.percent}% · {track.quizzes_passed} of {track.quizzes_total} quizzes passed
-          </p>
+      <h2>Learning center</h2>
+      <div className="areas">
+        {AREAS.map((area) => (
+          <button key={area.page} type="button" className="area" onClick={() => onNavigate(area.page)}>
+            {area.image && <img src={`/brand/${area.image}.jpg`} alt="" />}
+            <span className="area-copy">
+              {area.label && <span className="pill idle">{labelFor(area)}</span>}
+              <strong>{area.title}</strong>
+              {area.text}
+            </span>
+          </button>
+        ))}
+      </div>
 
-          <ul className="modules">
-            {track.modules.map((m) => (
-              <li key={m.module_id}>
-                <div>
-                  <strong>{m.title}</strong>
-                  <p className="note">
-                    {m.complete ? (
-                      <span className="pill ok">Complete</span>
-                    ) : m.items_done === 0 ? (
-                      <span className="pill idle">Not started</span>
-                    ) : (
-                      <span className="pill warn">In progress</span>
-                    )}
-                    {m.items_done} of {m.items_total} steps done
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  className="small"
-                  aria-label={`Open ${m.title}`}
-                  onClick={() => onOpenModule(m.module_id)}
-                >
-                  Open
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <h2>Updates and resources</h2>
+      <div className="quick">
+        {QUICK_LINKS.map(([page, label]) => (
+          <button key={page} type="button" onClick={() => onNavigate(page)}>{label}</button>
+        ))}
+      </div>
 
-      <button type="button" className="secondary" onClick={onLogout}>Sign out</button>
+      <section className="promise"><h3>The JWR Promise</h3><p>{PROMISE}</p></section>
     </main>
   );
 }

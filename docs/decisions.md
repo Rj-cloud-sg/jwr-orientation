@@ -350,6 +350,12 @@ EOF
 **Reason:** It is the same pattern as quiz attempts: facts are only added and the state is derived, so the history of who acknowledged, who approved and who sent someone for coaching is kept for free. That matters if JWR treats the app as the official record. The cost is a small function that reads the newest event, and tests for odd sequences such as approving twice.
 **Planned later:** a note on why someone was sent for coaching; a separate supervisor role if the company needs one; deciding what happens to an approval when orientation content changes.
 
+### The front end follows JWR's prototype, rebuilt in React
+**Decision:** JWR shared a front-end prototype on Dec 22 and asked for the app to look and be organized like it. The look, menu, start page and information pages are rebuilt as React screens on top of the existing server. Sections that are not built yet say "Coming soon", and policies and proposed topics say "Pending JWR review". JWR gave permission to use its logo, photos and text, including in this public repository.
+**Options considered:** (1) rebuild the look in the React app; (2) connect the prototype's own files to the server.
+**Reason:** The prototype keeps scores and quiz answers in the browser and has no real sign-in. Rebuilding keeps the server rules, login and tests. The cost is recreating each screen.
+**Planned next:** a progress page, the supervisor dashboard layout, safety flags that block approval, coaching comments, then conversation scenes and the Tuesday visit.
+
 ## Open questions (updated Dec 18)
 - Kindle and e-ink: needed, nice to have, or dropped?
 - Where videos live, and whether captions and transcripts are required.

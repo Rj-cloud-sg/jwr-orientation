@@ -1,0 +1,63 @@
+/* The JWR CARE Academy look: top menu, cover photo, cards and information pages. */
+h1, h2 { font-family: Georgia, serif; letter-spacing: -0.02em; line-height: 1.15; }
+.mast { background: #fff; border-bottom: 1px solid #dbe2ec; }
+.mast-in, .page, .foot { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.mast-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 76px; }
+.brand { background: none; padding: 8px 0; }
+.brand img { display: block; width: 210px; height: auto; }
+.mast nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.mast nav button { background: none; color: #41536b; font-size: 16px; font-weight: 600; padding: 12px; border-radius: 0; border-bottom: 3px solid transparent; }
+.mast nav button[aria-current="page"] { color: var(--blue); border-bottom-color: var(--blue); }
+.mast button.signout { background: #fff; color: var(--blue); border: 1px solid #b9c9df; font-size: 16px; padding: 8px 16px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 20px; padding-bottom: 28px; margin-top: 24px; font-size: 14px; font-weight: 700; border-top: 1px solid #dbe2ec; }
+.page { padding-top: 28px; padding-bottom: 32px; }
+.page > h1 { font-size: clamp(32px, 4vw, 46px); color: var(--text); margin-bottom: 10px; }
+.page h2 { font-size: 28px; color: var(--text); margin: 30px 0 14px; }
+.eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+
+.cover { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 340px; background: #0c2852; color: #fff; border-radius: 20px; margin-bottom: 20px; }
+.cover img { position: absolute; right: 0; top: 0; width: 59%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0c2852 41%, rgba(12, 40, 82, 0.7) 49%, transparent 70%); }
+.cover-text { position: relative; z-index: 1; width: 52%; padding: 32px 48px; }
+.cover .eyebrow { color: #f6d58c; }
+.cover h1 { color: #fff; font-size: clamp(34px, 4.4vw, 56px); font-weight: 500; margin: 0 0 12px; }
+.cover em { color: #ffda81; }
+.cover .bar { background: #4d6585; height: 9px; max-width: 300px; }
+.cover .bar > div { background: var(--gold); }
+.cover .note { color: #eff5ff; margin: 8px 0 0; }
+.cover button.gold { background: var(--gold); color: #102745; margin-top: 18px; }
+
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.area { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 0; overflow: hidden; text-align: left; background: #fff; color: var(--text); border: 1px solid #dbe2ec; border-radius: 16px; font-weight: 400; }
+.area:hover { border-color: #a7bbd5; box-shadow: 0 7px 23px rgba(22, 47, 86, 0.1); }
+.area img { display: block; width: 100%; aspect-ratio: 2.3; object-fit: cover; object-position: 50% 13%; }
+.area-copy { display: block; padding: 18px 20px 20px; color: #51627a; font-size: 16px; }
+.area-copy strong { display: block; color: var(--text); font-size: 19px; margin-bottom: 6px; }
+.area-copy .pill { margin-bottom: 8px; }
+.quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.quick button { background: #fff; color: var(--text); border: 1px solid #dbe2ec; text-align: left; font-size: 16px; }
+.promise { background: #eaf0fa; border-left: 4px solid var(--gold); border-radius: 6px 13px 13px 6px; padding: 18px 24px; margin-top: 24px; }
+.promise p { margin: 0; }
+.promise h3 { margin: 0 0 6px; }
+
+.panel { background: #fff; border: 1px solid #dbe2ec; border-radius: 13px; padding: 20px 24px; margin: 16px 0; }
+.panel h2 { font-size: 22px; margin: 0 0 8px; }
+.panel li { margin-bottom: 6px; }
+.panel a { color: var(--blue); font-weight: 700; }
+.page > .scenario { background: #fff; }
+.page > .scenario h2 { font-size: 22px; margin-top: 0; }
+.care { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.care .panel { margin: 0; }
+.letter { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 9px; background: #ecf0fa; color: var(--blue); font-weight: 800; font-size: 21px; }
+
+@media (max-width: 720px) {
+  .cover { display: block; min-height: 0; }
+  .cover img { position: static; width: 100%; height: 210px; display: block; }
+  .cover::after { display: none; }
+  .cover-text { width: 100%; padding: 22px; }
+  .areas { grid-template-columns: 1fr; }
+  .mast-in { padding-top: 6px; }
+  .brand img { width: 170px; }
+  .mast nav { order: 3; width: 100%; justify-content: space-between; gap: 0; }
+  .mast nav button { padding: 8px 2px; font-size: 14px; }
+}

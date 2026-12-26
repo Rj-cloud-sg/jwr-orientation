@@ -2,13 +2,17 @@ import { useState, useCallback } from "react";
 import Login from "./screens/Login.jsx";
 import Hub from "./screens/Hub.jsx";
 import Module from "./screens/Module.jsx";
+import Orientation from "./screens/Orientation.jsx";
+import InfoPage from "./screens/InfoPage.jsx";
+import { Resources, CareGuide } from "./screens/Resources.jsx";
+import Shell from "./components/Shell.jsx";
 import HrDashboard from "./screens/hr/HrDashboard.jsx";
 import { loadSession, saveSession, clearSession } from "./session.js";
 
 // One page; which screen shows depends on state, not on the URL.
 export default function App() {
   const [session, setSession] = useState(() => loadSession());
-  const [view, setView] = useState({ name: "hub" }); // hub | module
+  const [view, setView] = useState({ name: "hub" }); // hub, module, or another page name
 
   function handleLoggedIn(next) {
     saveSession(next);
@@ -24,31 +28,41 @@ export default function App() {
     setView({ name: "hub" });
   }, []);
 
-  if (!session) return <Login onLoggedIn={handleLoggedIn} />;
+  if (!session) return <Shell><Login onLoggedIn={handleLoggedIn} /></Shell>;
 
   if (session.role === "hr") {
-    return <HrDashboard token={session.token} onLogout={handleLogout} onExpired={handleLogout} />;
+    return <Shell><HrDashboard token={session.token} onLogout={handleLogout} onExpired={handleLogout} /></Shell>;
   }
 
-  if (view.name === "module") {
-    return (
-      <Module
-        key={`${view.moduleId}-${view.opened}`}
-        moduleId={view.moduleId}
-        startItemId={view.itemId}
-        token={session.token}
-        onHub={() => setView({ name: "hub" })}
-        onExpired={handleLogout}
-      />
-    );
+  const { token } = session;
+  const goTo = (name) => setView({ name });
+  const openModule = (moduleId, itemId) => setView({ name: "module", moduleId, itemId, opened: Date.now() });
+
+  function screen() {
+    switch (view.name) {
+      case "module":
+        return (
+          <Module
+            key={`${view.moduleId}-${view.opened}`}
+            moduleId={view.moduleId}
+            startItemId={view.itemId}
+            token={token}
+            onHub={() => goTo("hub")}
+            onExpired={handleLogout}
+          />
+        );
+      case "orientation":
+        return <Orientation token={token} onOpenModule={openModule} onExpired={handleLogout} />;
+      case "resources":
+        return <Resources onNavigate={goTo} />;
+      case "care":
+        return <CareGuide />;
+      case "hub":
+        return <Hub token={token} onOpenModule={openModule} onNavigate={goTo} onExpired={handleLogout} />;
+      default:
+        return <InfoPage key={view.name} page={view.name} />; // the pages listed in content/academy.js
+    }
   }
 
-  return (
-    <Hub
-      token={session.token}
-      onOpenModule={(moduleId, itemId) => setView({ name: "module", moduleId, itemId, opened: Date.now() })}
-      onLogout={handleLogout}
-      onExpired={handleLogout}
-    />
-  );
+  return <Shell page={view.name} onNavigate={goTo} onLogout={handleLogout}>{screen()}</Shell>;
 }

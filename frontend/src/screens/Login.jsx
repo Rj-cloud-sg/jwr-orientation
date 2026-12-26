@@ -35,7 +35,7 @@ export default function Login({ onLoggedIn }) {
 
   return (
     <main className="card">
-      <h1>JWR Caregiver Orientation Practice</h1>
+      <h1>JWR CARE Academy</h1>
       <div className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={!isHr}
           className={!isHr ? "tab active" : "tab"} onClick={() => switchRole("learner")}>
