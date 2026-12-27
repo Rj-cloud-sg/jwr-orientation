@@ -1,79 +1,91 @@
-# JWR Orientation Practice
+# JWR CARE Academy
 
-A practice app for new home care caregivers. A caregiver plays through a
-realistic home visit, makes a few decisions with supervisor coaching, then
-takes a short quiz. The server grades it and keeps each attempt, and HR can
-see who has started, who needs a retry, and who has passed.
+[![CI](https://github.com/Rj-cloud-sg/jwr-orientation/actions/workflows/ci.yml/badge.svg)](https://github.com/Rj-cloud-sg/jwr-orientation/actions/workflows/ci.yml)
 
-**Status: work in progress.** This is a demo for a home care company. It is
-not in use, and all names, scores, and employee numbers in it are fictional.
+An orientation and training web app for new home care caregivers, built as a demo for JWR Health Services in Lansing, Michigan. Caregivers work through 13 modules and take graded quizzes. Supervisors see everyone's progress, review unsafe answers and approve people for training.
 
-## What exists today
+**FastAPI · PostgreSQL · SQLAlchemy · React · pytest · Vitest · GitHub Actions**
 
-- FastAPI backend with PostgreSQL (SQLAlchemy and Alembic)
-- Learner and HR logins with role-checked tokens; HR adds people and gets a
-  one-time access code
-- Quiz grading on the server, with a pass mark per quiz; every attempt is
-  kept, with the quiz version it was graded against
-- Tracks, modules and items (reading, video, quiz) loaded from files in
-  `content/`
-- Saved progress: finished readings and videos, unsubmitted quiz answers, and
-  where to pick up; steps unlock in order, checked by the server
-- JWR's 13-module orientation: 20 chapters with a reading and a quiz, then a
-  final assessment; modules unlock in order
-- Orientation sign-off: the learner acknowledges, HR approves or sends them for
-  coaching, and training stays locked until approval
-- Safety flags: an unsafe answer must be reviewed by HR before approval, and
-  coaching comes with a comment
-- Scene questions: a picture with clue hotspots, instant coaching on a wrong
-  choice, choose again (the first choice is the one graded)
-- React frontend in JWR's look: start page, orientation, my progress, the quiz
-  with review, information pages, and the HR dashboard with a track filter
+![Start page](docs/screenshots/start-page.jpg)
 
-## Planned (not built yet)
+| Modules unlock in order | Find the hazards, then answer |
+|---|---|
+| ![Orientation modules](docs/screenshots/orientation.jpg) | ![Kitchen safety question with clues](docs/screenshots/clue-question.jpg) |
 
-- Interactive conversation scenes and the clue-finding practice
-- Docker Compose for the whole app, and a CI pipeline
+| A safety flag blocks approval until it is reviewed |
+|---|
+| ![HR review screen](docs/screenshots/hr-review.jpg) |
+
+## What it does
+
+**Caregivers**
+- Sign in with an employee number and an access code
+- Read each chapter, pass its quiz at 80%, and unlock the next module
+- Leave a quiz and come back to their saved answers
+- Look for clues in a picture question and get coaching on a wrong choice
+- Acknowledge orientation, then wait for a supervisor's approval
+
+**HR and supervisors**
+- Add people and issue or reset access codes, which are shown once
+- See each person's progress and the most-missed questions
+- Review safety flags, then approve someone or send them for coaching with a comment
+
+## Design decisions worth a look
+
+- **The server decides everything that matters.** Grades, locked modules and permissions are checked on the server, and correct answers are never sent to the browser before a quiz is submitted.
+- **History is added, not overwritten.** Every quiz attempt and sign-off step is a new row. Best score, pass status and approval are worked out from those rows, so a later low score never erases a pass.
+- **Old results stay accurate.** Each attempt points to the exact version of the quiz it was graded against, so editing a quiz does not change past reviews.
+- **Unsafe answers need a person.** Missing a safety question raises a flag even if the learner passes. Retrying does not clear it, and the server refuses approval until it is reviewed.
+- **Course content lives in files.** Modules and quizzes are JSON, checked by Pydantic when they load. Tests use their own small course, so changing a lesson does not break them.
+
+The options considered and the trade-offs are in [docs/decisions.md](docs/decisions.md).
+
+## How it is organized
+
+```mermaid
+flowchart LR
+  UI[React app] -->|JSON and JWT| R[Routers: HTTP only]
+  R --> S[Services: rules]
+  S --> M[SQLAlchemy models] --> DB[(PostgreSQL)]
+  S --> C[Content files, checked by Pydantic]
+```
+
+```
+app/routers/    HTTP: read the request, call a service, return a response
+app/services/   the rules: grading, progress, sign-off, safety flags
+content/        modules, quizzes and pictures
+frontend/       the React app
+migrations/     Alembic database migrations
+tests/          backend tests, with a small sample course
+```
 
 ## Run it
 
-Requires Python 3, Node 22, Docker and git. Copy `.env.example` to `.env` and
-fill it in first.
+You need Python 3.12 or newer, Node 22 and Docker. Copy `.env.example` to `.env` and fill it in.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+(cd frontend && npm install)
 docker compose up -d
 alembic upgrade head
 python -m scripts.create_hr_user hr-demo <password> --name "Demo HR"
-python -m scripts.seed_demo          # five fictional people; prints their codes
-uvicorn app.main:app --reload
+bash scripts/start_demo.sh
 ```
 
-In a second terminal: `cd frontend && npm install && npm run dev`, then open
-http://localhost:5173. Run the tests with `pytest` and `npm test`.
+`start_demo.sh` clears the local learners, adds five fictional ones, prints their access codes and starts both servers. Then open http://localhost:5173. The API documentation is at http://127.0.0.1:8000/docs.
 
-## Layout
+## Tests
 
-```
-app/            application code (imported as app.something)
-app/services/   business rules, kept separate from HTTP code
-content/        the course: modules, quizzes and pictures
-frontend/       the React app
-tests/          pytest tests, with their own small course in tests/content
-docs/           design decisions and project notes
+```bash
+python -m pytest             # backend
+cd frontend && npm test      # frontend
 ```
 
-## Intended design
+GitHub Actions runs both on every push, applies the migrations to an empty PostgreSQL database, checks that they match the models, and builds the frontend.
 
-Routers handle HTTP only. Services hold the rules (grading, pass status,
-badges) and know nothing about HTTP or the database, so they can be tested
-alone. Models and the database come after that.
+## Status
 
-## Limitations
+This is a demo and is not in use. All people and scores in it are fictional, and the people in the photos are AI-generated. Logo, text and photos are used with JWR's permission. Some quiz answers were added for the demo and are waiting for JWR's approval.
 
-- Demo only. No real employee or client data.
-- It is a practice tool. It does not claim to satisfy any Michigan or CMH
-  training requirement.
-- Where real results would be stored is the company's decision and has not
-  been made.
+**Next:** Docker for the whole app, interactive conversation scenes, and login rate limits, HTTPS and backups before any real use. Known limitations are listed in [docs/decisions.md](docs/decisions.md).
