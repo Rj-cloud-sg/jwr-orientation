@@ -6,16 +6,6 @@ An orientation and training web app for new home care caregivers, built as a dem
 
 **FastAPI · PostgreSQL · SQLAlchemy · React · pytest · Vitest · GitHub Actions**
 
-![Start page](docs/screenshots/start-page.jpg)
-
-| Modules unlock in order | Find the hazards, then answer |
-|---|---|
-| ![Orientation modules](docs/screenshots/orientation.jpg) | ![Kitchen safety question with clues](docs/screenshots/clue-question.jpg) |
-
-| A safety flag blocks approval until it is reviewed |
-|---|
-| ![HR review screen](docs/screenshots/hr-review.jpg) |
-
 ## What it does
 
 **Caregivers**
@@ -32,7 +22,7 @@ An orientation and training web app for new home care caregivers, built as a dem
 
 ## Design decisions worth a look
 
-- **The server decides everything that matters.** Grades, locked modules and permissions are checked on the server, and correct answers are never sent to the browser before a quiz is submitted.
+- **The server decides what matters.** Grades, locked modules and roles are checked on the server. The quiz sent to the browser does not include the correct answers.
 - **History is added, not overwritten.** Every quiz attempt and sign-off step is a new row. Best score, pass status and approval are worked out from those rows, so a later low score never erases a pass.
 - **Old results stay accurate.** Each attempt points to the exact version of the quiz it was graded against, so editing a quiz does not change past reviews.
 - **Unsafe answers need a person.** Missing a safety question raises a flag even if the learner passes. Retrying does not clear it, and the server refuses approval until it is reviewed.
@@ -42,45 +32,43 @@ The options considered and the trade-offs are in [docs/decisions.md](docs/decisi
 
 ## How it is organized
 
-```mermaid
+~~~mermaid
 flowchart LR
   UI[React app] -->|JSON and JWT| R[Routers: HTTP only]
   R --> S[Services: rules]
   S --> M[SQLAlchemy models] --> DB[(PostgreSQL)]
   S --> C[Content files, checked by Pydantic]
-```
+~~~
 
-```
-app/routers/    HTTP: read the request, call a service, return a response
-app/services/   the rules: grading, progress, sign-off, safety flags
-content/        modules, quizzes and pictures
-frontend/       the React app
-migrations/     Alembic database migrations
-tests/          backend tests, with a small sample course
-```
+- `app/routers/`: read the request, call a service, return a response
+- `app/services/`: the rules for grading, progress, sign-off and safety flags
+- `content/`: modules, quizzes and pictures
+- `frontend/`: the React app
+- `migrations/`: Alembic database migrations
+- `tests/`: backend tests, with a small sample course
 
 ## Run it
 
 You need Python 3.12 or newer, Node 22 and Docker. Copy `.env.example` to `.env` and fill it in.
 
-```bash
+~~~bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-(cd frontend && npm install)
 docker compose up -d
 alembic upgrade head
 python -m scripts.create_hr_user hr-demo <password> --name "Demo HR"
-bash scripts/start_demo.sh
-```
+python -m scripts.seed_demo          # five fictional people; prints their codes
+uvicorn app.main:app --reload
+~~~
 
-`start_demo.sh` clears the local learners, adds five fictional ones, prints their access codes and starts both servers. Then open http://localhost:5173. The API documentation is at http://127.0.0.1:8000/docs.
+In a second terminal, run `cd frontend && npm install && npm run dev`, then open http://localhost:5173. The API documentation is at http://127.0.0.1:8000/docs.
 
 ## Tests
 
-```bash
+~~~bash
 python -m pytest             # backend
 cd frontend && npm test      # frontend
-```
+~~~
 
 GitHub Actions runs both on every push, applies the migrations to an empty PostgreSQL database, checks that they match the models, and builds the frontend.
 
